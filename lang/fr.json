@@ -3,25 +3,23 @@
  "locale": "fr_FR",
  "path": "fr/",
  "example": "pere-noel",
- "title": "Créer un poème à offrir, gratuit | Fabrique à poèmes",
- "desc": "Transforme ton poème en page animée pour Noël, un anniversaire ou une déclaration. Les dessins viennent tout seuls. Offre-le avec un lien ou un QR code.",
+ "title": "Créer un poème avec des rimes, gratuit | Atelier de poèmes",
+ "desc": "Crée un poème pour Noël, un anniversaire ou ton amour. Avec dictionnaire de rimes, dessins animés et QR code pour le cadeau. Gratuit et sans compte.",
  "ui": {
   "brand": "Fabrique à poèmes",
-  "navMake": "Créer",
-  "navExamples": "Exemples",
+  "navMake": "Écrire",
   "navHelp": "Aide",
-  "navPoem": "Le poème de Noël",
   "menu": "Menu",
   "language": "Langue",
   "head": "Crée un poème à offrir",
-  "lead": "Écris ou colle ton texte. Les dessins, l’ambiance et les majuscules viennent tout seuls.",
+  "lead": "Écris ligne par ligne, avec des rimes à choisir. Chaque strophe reçoit un dessin qui bouge. Offre-le en lien, en carte, en film ou en QR code sur le cadeau.",
   "poem": "Ton poème",
   "hint": "Laisse une ligne vide pour un nouvel écran. Les longs textes sont découpés pour toi.",
   "example": "Commencer avec cet exemple",
   "load": "Ouvrir un poème enregistré",
   "clear": "Effacer",
   "title": "Titre",
-  "to": "C’est pour qui ?",
+  "to": "Pour",
   "closing": "Formule de fin",
   "name": "De la part de",
   "wrap": "Emballe-le comme un cadeau. On touche le papier pour l’ouvrir.",
@@ -68,11 +66,7 @@
   "cut": "Cela fait {n} écrans. Seuls les {max} premiers tiennent.",
   "fix": "Le retirer",
   "fixed": "Corrigé.",
-  "exHead": "Des exemples pour commencer",
-  "exLead": "Choisis-en un et fais-en le tien.",
   "useIt": "Utiliser ce poème",
-  "drawHead": "80 dessins qui reconnaissent tes mots",
-  "drawLead": "Écris chien et un chien apparaît. Écris Noël et les cloches se balancent. Ça marche en cinq langues.",
   "faqHead": "Questions",
   "foot": "Gratuit et dans le domaine public : chacun peut en faire ce qu’il veut. Sans compte, sans publicité, sans cookies.",
   "code": "Code sur GitHub",
@@ -93,32 +87,319 @@
    "threat": "Une menace ne peut pas être dans un poème",
    "terror": "La haine et la violence n’ont pas leur place dans un poème",
    "adult": "Le contenu pour adultes n’a pas sa place dans un poème"
-  }
+  },
+  "navStart": "Accueil",
+  "navIdeas": "Idées",
+  "navRhyme": "Rimes",
+  "navMine": "Mes poèmes",
+  "tabMine": "Gardés",
+  "install": "Installer l’appli",
+  "tryLabel": "Essaie. Écris une phrase sur quelqu’un :",
+  "tryText": "Mon chien veut aussi du gâteau",
+  "tryGo": "Fais-en un poème",
+  "seeOne": "Voir un exemple",
+  "again": "Continuer « {title} »",
+  "occHead": "C’est pour quoi ?",
+  "occLead": "Choisis une ambiance et tu peux commencer.",
+  "howHead": "Prêt en trois étapes",
+  "how": [
+   [
+    "Choisis l’occasion",
+    "Noël, un anniversaire, un mariage ou juste comme ça. Les couleurs, les dessins et la musique suivent."
+   ],
+   [
+    "Écris avec de l’aide",
+    "Une ou deux lignes par écran. Tu vois tout de suite ce qui rime et combien de syllabes a ta ligne. En panne d’idées ? Demande une première ligne."
+   ],
+   [
+    "Offre-le",
+    "Le poème est dans le lien lui-même. Imprime le QR code pour le cadeau, ou envoie le lien dans un message."
+   ]
+  ],
+  "giveHead": "Six façons de l’offrir",
+  "gives": [
+   [
+    "Lien",
+    "Marche sur tous les téléphones. Rien à installer."
+   ],
+   [
+    "QR code",
+    "Colle-le sur le cadeau. On le scanne et le papier se déchire."
+   ],
+   [
+    "Carte",
+    "Imprime une feuille, plie-la deux fois, et voilà une vraie carte."
+   ],
+   [
+    "Film",
+    "Pour une story ou un groupe, avec de la musique si tu veux."
+   ],
+   [
+    "Image",
+    "Tout le poème sur une longue image."
+   ],
+   [
+    "Autocollant NFC",
+    "On approche le téléphone et le poème s’ouvre."
+   ]
+  ],
+  "factsHead": "Il est à tout le monde",
+  "facts": [
+   [
+    "Ton poème reste à toi",
+    "Il n’y a pas de base de données. Ce que tu écris est dans ton navigateur et dans le lien que tu partages."
+   ],
+   [
+    "Gratuit, sans petites lignes",
+    "Pas de compte, pas de pub, pas de cookies. Le code est dans le domaine public, chacun en fait ce qu’il veut."
+   ],
+   [
+    "Marche aussi dans le train",
+    "Après la première visite, tout fonctionne sans internet, même les dictionnaires de rimes en cinq langues."
+   ]
+  ],
+  "goHead": "Pour qui écris-tu aujourd’hui ?",
+  "go": "Commencer un poème",
+  "stepBy": "Pas à pas",
+  "allAt": "Tout d’un coup",
+  "steps": [
+   "Ambiance",
+   "Pour qui",
+   "Écrire",
+   "Finir",
+   "Offrir"
+  ],
+  "s1": "C’est pour quoi ?",
+  "s2": "C’est pour qui ?",
+  "s2hint": "Le nom apparaît sur la première page. Tu peux passer cette étape.",
+  "s3": "Écris ton poème",
+  "s4": "Termine-le",
+  "s5": "Offre-le",
+  "next": "Suivant",
+  "prev": "Retour",
+  "per": "Lignes par écran",
+  "counts": [
+   "1 ligne",
+   "2 lignes",
+   "4 lignes"
+  ],
+  "line": "Ligne {n}",
+  "verse": "Strophe {n}",
+  "nextVerse": "Strophe suivante",
+  "done": "Fini",
+  "earlier": "Avancer",
+  "later": "Reculer",
+  "remove": "Supprimer cette strophe",
+  "removed": "Strophe supprimée.",
+  "first1": "Écris ta première ligne ici",
+  "rhymesWith": "Rime avec « {w} »",
+  "rhymeOk": "« {a} » rime avec « {b} ». Joli.",
+  "rhymeFew": "Presque rien ne rime avec « {w} ». Termine plutôt par un autre mot.",
+  "rhymeMany": "{n} mots riment avec « {w} ». Bon choix.",
+  "rhymeTip": "Termine ta ligne par un mot qui a beaucoup de rimes.",
+  "near": "Rime presque",
+  "rhymeLoad": "Le dictionnaire de rimes arrive",
+  "rhymeFail": "Le dictionnaire de rimes n’est pas encore là. Il faut internet une fois.",
+  "more": "Voir plus",
+  "syll": "syllabes",
+  "stuck": "En panne d’idées ?",
+  "opener": "Donne-moi une première ligne",
+  "couplet": "Donne-moi une strophe entière",
+  "ai": "Demande à ton IA",
+  "aiCopied": "La question est copiée. Colle-la dans ton IA, puis colle la réponse ici dans une ligne.",
+  "aiPrompt": "Écris un poème en français. Occasion : {occasion}. Pour : {to}. Demande-moi d’abord trois choses sur cette personne et attends ma réponse. Écris ensuite 5 strophes de 2 lignes qui riment, avec à peu près le même nombre de syllabes par ligne et une ligne vide entre les strophes. Donne seulement le poème, sans titre ni commentaire.",
+  "drawing": "Dessin",
+  "allDrawings": "Tous les dessins",
+  "addVerse": "Encore une strophe",
+  "font": "Écriture",
+  "fonts": {
+   "book": "Livre",
+   "hand": "Plume",
+   "play": "Joueuse",
+   "fairy": "Conte de fées",
+   "type": "Machine à écrire"
+  },
+  "music": "Ajouter une boîte à musique. Elle démarre quand on touche l’écran.",
+  "extras": "En plus",
+  "titles": {
+   "christmas": [
+    "Joyeux Noël, {to}",
+    "Joyeux Noël"
+   ],
+   "sinterklaas": [
+    "Pour {to}, de Saint Nicolas",
+    "Une lettre de Saint Nicolas"
+   ],
+   "birthday": [
+    "Joyeux anniversaire, {to}",
+    "Joyeux anniversaire"
+   ],
+   "love": [
+    "Pour {to}, avec amour",
+    "Pour toi"
+   ],
+   "night": [
+    "Dors bien, {to}",
+    "Bonne nuit"
+   ],
+   "spring": [
+    "Merci, {to}",
+    "Un bouquet pour toi"
+   ],
+   "newyear": [
+    "Bonne année, {to}",
+    "Bonne année"
+   ],
+   "memory": [
+    "Pour {to}",
+    "Toujours avec nous"
+   ]
+  },
+  "greets": [
+   "Avec tout mon amour,",
+   "Bien affectueusement,",
+   "Gros bisous de",
+   "À bientôt,"
+  ],
+  "ideas": "Idées",
+  "giveLink": "Lien",
+  "giveCode": "QR code",
+  "giveCard": "Carte",
+  "givePicture": "Image",
+  "giveFilm": "Film",
+  "giveTag": "Autocollant NFC",
+  "giveFile": "Fichier",
+  "printCode": "Imprimer le QR code",
+  "cardHow": "Imprime une feuille A4 à 100 %, sans marges. Plie la moitié du haut vers l’arrière, puis la moitié gauche vers l’arrière. La couverture est devant, le poème à l’intérieur et le QR code au dos.",
+  "saveCard": "Imprimer la carte",
+  "cardLong": "Une carte contient {n} strophes. Le reste est derrière le QR code.",
+  "pictureHow": "Tout le poème sur une longue image.",
+  "savePicture": "Garder l’image",
+  "sendPicture": "Partager l’image",
+  "filmHow": "On joue ton poème et on l’enregistre. Cela prend {n} secondes. Garde cet écran ouvert.",
+  "makeFilm": "Créer le film",
+  "filming": "Encore {n} secondes",
+  "filmReady": "Ton film est prêt.",
+  "saveFilm": "Garder le film",
+  "sendFilm": "Partager le film",
+  "filmMusic": "Avec musique",
+  "noFilm": "Ce navigateur ne sait pas enregistrer de film. Une version récente de Chrome, Edge, Firefox ou Safari le peut.",
+  "stopFilm": "Arrêter",
+  "tagHow": "Un autocollant NFC vide coûte quelques centimes. Touche le bouton et approche ton téléphone de l’autocollant.",
+  "writeTag": "Écrire l’autocollant",
+  "tagHold": "Approche maintenant l’autocollant du téléphone",
+  "tagDone": "C’est fait. Approche un téléphone de l’autocollant pour essayer.",
+  "tagFail": "Ça n’a pas marché. Le NFC est-il activé, et l’autocollant assez grand ? Ce poème demande {n} octets.",
+  "mineHead": "Mes poèmes",
+  "mineLead": "Ils se gardent tout seuls, sur cet appareil seulement. Garde un fichier de temps en temps, par sécurité.",
+  "newPoem": "Nouveau poème",
+  "openIt": "Ouvrir",
+  "copyIt": "Copier",
+  "del": "Supprimer",
+  "deleted": "Poème supprimé.",
+  "empty": "Tes poèmes seront ici. Tu n’as rien à enregistrer.",
+  "backup": "Tout garder dans un fichier",
+  "restore": "Ouvrir un fichier",
+  "restored": "{n} poèmes ajoutés.",
+  "untitled": "Pas encore de titre",
+  "isOpen": "Tu y travailles",
+  "copyName": "{title} (copie)",
+  "appHead": "Mets-le avec tes applis",
+  "appLead": "Il s’ouvre alors dans sa propre fenêtre et marche sans internet.",
+  "appHow": {
+   "ready": "Une seule touche suffit.",
+   "ios": "Dans Safari, touche le bouton de partage et choisis « Sur l’écran d’accueil ».",
+   "mac": "Dans Safari, choisis Fichier puis « Ajouter au Dock ».",
+   "firefoxWin": "Dans Firefox, clique sur le bouton d’appli dans la barre d’adresse, à côté de l’étoile.",
+   "firefoxAndroid": "Dans Firefox, touche les trois points et choisis « Ajouter l’application à l’écran d’accueil ».",
+   "android": "Touche les trois points de ton navigateur et choisis « Ajouter à l’écran d’accueil ».",
+   "other": "Ouvre cette page dans Chrome, Edge ou Safari pour la garder comme appli.",
+   "done": "Il est déjà avec tes applis."
+  },
+  "offline": "Tu es hors ligne. Tout continue de marcher.",
+  "fresh": "Il y a une nouvelle version.",
+  "reload": "Actualiser",
+  "canHead": "Ce que sait faire ton navigateur",
+  "canLead": "Tous les navigateurs ne savent pas tout faire. Ce qui manque ici n’apparaît pas dans les menus.",
+  "can": {
+   "offline": "Marcher sans internet",
+   "share": "Partager avec tes autres applis",
+   "files": "Partager images et films directement",
+   "film": "Faire un film de ton poème",
+   "voice": "Lire les poèmes à voix haute",
+   "awake": "Garder l’écran allumé pendant la lecture",
+   "float": "Aperçu dans une fenêtre à part",
+   "tag": "Écrire des autocollants NFC",
+   "install": "S’installer avec un bouton"
+  },
+  "yes": "Oui",
+  "no": "Non",
+  "rhymeHead": "Dictionnaire de rimes",
+  "rhymeLead": "Écris un mot et vois ce qui rime avec. Les mots les plus courants viennent d’abord.",
+  "rhymeWord": "Mot",
+  "rhymeIn": "Langue",
+  "rhymeNo": "Rien trouvé qui rime avec « {w} ». Essaie un autre mot.",
+  "syllable": "1 syllabe",
+  "syllables": "{n} syllabes",
+  "guess": "On ne connaît pas « {w} », mais ça sonne comme « {like} ».",
+  "wordCopied": "« {w} » copié",
+  "wordAdded": "« {w} » est dans ton poème",
+  "ideasHead": "Des idées pour commencer",
+  "ideasLead": "Prends un poème entier et fais-le tien, ou choisis des strophes.",
+  "loose": "Strophes à prendre",
+  "addIt": "Ajouter",
+  "added": "Ajoutée à ton poème.",
+  "readMore": "En savoir plus : {name}",
+  "whole": "Poèmes entiers",
+  "float": "Fenêtre à part",
+  "drop": "Lâche pour ouvrir",
+  "legend": "Ton poème sur un téléphone",
+  "sections": [
+   "Texte",
+   "Style",
+   "Dessins"
+  ],
+  "tips": "Conseils",
+  "verses": "Des vers à utiliser",
+  "exampleHead": "Un exemple",
+  "startWith": "Commencer avec ce poème",
+  "others": "D’autres occasions",
+  "home": "Accueil",
+  "popular": "Souvent cherchés",
+  "rhymeCta": "Fais-en un poème",
+  "cardScan": "Scanne-moi et le poème prend vie",
+  "filmFast": "Ton film durera {n} secondes. Le créer va souvent plus vite.",
+  "filmVoice": "Avec une voix qui le lit. La voix est téléchargée une fois, {n} Mo.",
+  "voiceLoad": "La voix répète ton poème"
  },
  "faq": [
   [
    "Comment créer un poème numérique ?",
-   "Écris ou colle ton texte et laisse une ligne vide entre les strophes. Chaque strophe a son propre écran, avec un dessin qui va avec les mots. Terminé ? Partage le lien."
+   "Choisis l’occasion, écris une ou deux lignes par écran et prends un dessin. Des rimes apparaissent pendant que tu écris. Tu as déjà un texte ? Colle-le d’un coup, il est découpé pour toi."
   ],
   [
    "Comment mettre un poème sur un cadeau ?",
-   "Choisis « Offrir le poème » et enregistre le QR code. Imprime-le et colle-le sur le cadeau. Il suffit de le scanner avec un téléphone pour voir le poème."
+   "Choisis « Offrir ton poème » puis QR code. Imprime-le et colle-le sur le cadeau. Qui le scanne avec un téléphone voit le poème."
+  ],
+  [
+   "Comment marche le dictionnaire de rimes ?",
+   "Il cherche par le son, en français, anglais, néerlandais, allemand et espagnol. Les mots les plus courants viennent d’abord. Après ta première visite, il marche aussi sans internet."
   ],
   [
    "Est-ce gratuit ?",
-   "Oui, entièrement. Il ne faut pas de compte et il n’y a pas de publicité."
+   "Oui, entièrement. Il n’y a pas de compte et pas de publicité."
   ],
   [
-   "Où mon poème est-il enregistré ?",
-   "Nulle part sur internet. Tout le poème est dans le lien lui-même. Seules les personnes qui ont le lien peuvent le lire."
+   "Où est gardé mon poème ?",
+   "Dans ton navigateur, et dans le lien que tu partages. Il n’y a pas de base de données. Seul celui qui a le lien peut le lire."
   ],
   [
-   "Puis-je modifier mon poème plus tard ?",
-   "Oui. Il reste dans ton navigateur et tu peux l’enregistrer comme fichier. Après une modification, tu obtiens un nouveau lien."
+   "Puis-je changer mon poème plus tard ?",
+   "Oui, il est dans « Mes poèmes ». Après un changement, tu reçois un nouveau lien. L’ancien lien montre toujours l’ancienne version."
   ],
   [
    "Le poème peut-il être lu à voix haute ?",
-   "Oui. Touche le bouton de lecture dans le poème. Ton téléphone le lit et fait défiler les écrans."
+   "Oui. Touche le bouton de lecture dans le poème. Ton téléphone le lit et tourne les pages, avec la boîte à musique en fond si tu veux."
   ]
  ],
  "poems": [
@@ -304,5 +585,338 @@
    "closing": "Tu nous manques,",
    "name": "nous tous"
   }
- ]
+ ],
+ "lines": {
+  "christmas": [
+   [
+    "Le sapin brille dans le salon",
+    "Et les enfants chantent une chanson"
+   ],
+   [
+    "La neige tombe sur le chemin",
+    "Un renne attend dans le jardin"
+   ],
+   [
+    "Les cloches sonnent dans la nuit",
+    "Et tout le monde se réjouit"
+   ],
+   [
+    "Le chocolat est encore chaud",
+    "Et sous le sapin, un beau cadeau"
+   ],
+   [
+    "Le bonhomme de neige a froid au nez",
+    "Invitons-le près de la cheminée"
+   ],
+   [
+    "Une étoile brille tout là-haut",
+    "Elle veille sur tes cadeaux"
+   ]
+  ],
+  "sinterklaas": [
+   [
+    "Saint Nicolas passe ce soir",
+    "Fais-lui coucou dans le couloir"
+   ],
+   [
+    "Son âne marche dans la cour",
+    "Avec des cadeaux tout autour"
+   ],
+   [
+    "Il a ouvert son grand livre d’or",
+    "Ton nom y brille comme un trésor"
+   ],
+   [
+    "Mets une carotte dans ton soulier",
+    "L’âne sera content de la manger"
+   ],
+   [
+    "Pain d’épices et chocolat",
+    "C’est bien signé Saint Nicolas"
+   ],
+   [
+    "Il est passé sans faire de bruit",
+    "Et t’a laissé ceci cette nuit"
+   ]
+  ],
+  "birthday": [
+   [
+    "Souffle tes bougies d’un seul coup",
+    "Et fais un vœu un petit peu fou"
+   ],
+   [
+    "Le gâteau est là, la table est mise",
+    "Et sous la nappe, une surprise"
+   ],
+   [
+    "Un an de plus, ça te va bien",
+    "On dirait presque que ce n’est rien"
+   ],
+   [
+    "La musique joue, tout le monde danse",
+    "C’est ton jour, quelle belle chance"
+   ],
+   [
+    "On chante faux, mais de bon cœur",
+    "Et on te souhaite plein de bonheur"
+   ],
+   [
+    "Ouvre vite ton paquet",
+    "On a bien gardé le secret"
+   ]
+  ],
+  "love": [
+   [
+    "Mon cœur fait un petit saut",
+    "Quand tu me dis juste un mot"
+   ],
+   [
+    "Deux cafés dans le petit matin",
+    "Et ta main posée sur ma main"
+   ],
+   [
+    "Qu’il pleuve ou bien qu’il fasse beau",
+    "Avec toi, tout est un cadeau"
+   ],
+   [
+    "Tu es l’étoile de mes nuits",
+    "Et le soleil de toute ma vie"
+   ],
+   [
+    "On vieillira, main dans la main",
+    "Et je t’aimerai encore demain"
+   ],
+   [
+    "Je t’écris ces mots tout doux",
+    "Parce que je suis fou de nous"
+   ]
+  ],
+  "night": [
+   [
+    "La lune veille sur ton lit",
+    "Et te souhaite une douce nuit"
+   ],
+   [
+    "Le hibou chante dans le noir",
+    "Ferme les yeux, il se fait tard"
+   ],
+   [
+    "Ton ours est là, tout contre toi",
+    "Il n’a plus peur quand tu es là"
+   ],
+   [
+    "Les étoiles dansent tout là-haut",
+    "Et te bercent comme un bateau"
+   ],
+   [
+    "Demain le soleil reviendra",
+    "Mais cette nuit, repose-toi"
+   ],
+   [
+    "Un rêve t’attend sous l’oreiller",
+    "Il suffit de t’y glisser"
+   ]
+  ],
+  "spring": [
+   [
+    "Les fleurs s’ouvrent dans le jardin",
+    "Je t’en ai cueilli ce matin"
+   ],
+   [
+    "Merci pour tous tes bons conseils",
+    "Tu es mon rayon de soleil"
+   ],
+   [
+    "Un papillon s’est posé là",
+    "Pour te dire merci tout bas"
+   ],
+   [
+    "Tu m’as soigné, tu m’as porté",
+    "Tu ne m’as jamais laissé tomber"
+   ],
+   [
+    "Les oiseaux chantent un air joyeux",
+    "Pour faire briller tes jolis yeux"
+   ],
+   [
+    "Le printemps arrive à grands pas",
+    "Et ce bouquet est fait pour toi"
+   ]
+  ],
+  "newyear": [
+   [
+    "Minuit sonne, on lève son verre",
+    "À une année douce et légère"
+   ],
+   [
+    "Le feu d’artifice éclaire la nuit",
+    "L’année nouvelle nous sourit"
+   ],
+   [
+    "Dix, neuf, huit, on compte en chœur",
+    "Je te souhaite mille bonheurs"
+   ],
+   [
+    "Au revoir à l’année passée",
+    "Et bonjour aux nouvelles idées"
+   ],
+   [
+    "De grands rêves, des jours heureux",
+    "Voilà pour toi mes plus beaux vœux"
+   ],
+   [
+    "Que chaque jour soit une fête",
+    "Avec des chansons plein la tête"
+   ]
+  ],
+  "memory": [
+   [
+    "Ta chaise est vide, ton rire est là",
+    "Et chacun de nous pense à toi"
+   ],
+   [
+    "Les feuilles tombent, doucement",
+    "On pense à toi tout le temps"
+   ],
+   [
+    "Une chanson, un vieux refrain",
+    "Et tu reviens, la main dans la main"
+   ],
+   [
+    "Tu nous as appris à aimer",
+    "On ne pourra jamais l’oublier"
+   ],
+   [
+    "Une bougie brille pour toi ce soir",
+    "Petite lumière pleine d’espoir"
+   ],
+   [
+    "Une étoile brille un peu plus fort",
+    "On sait que tu nous aimes encore"
+   ]
+  ]
+ },
+ "occasions": {
+  "christmas": {
+   "slug": "poeme-de-noel",
+   "title": "Poème de Noël à créer et envoyer, gratuit",
+   "desc": "Écris un poème de Noël avec l’aide des rimes et envoie-le en carte animée. Avec des vers pour commencer, de la neige et une boîte à musique.",
+   "h1": "Créer un poème de Noël",
+   "intro": "Une carte de Noël avec un poème à toi reste sur l’étagère jusqu’en février. Deux ou trois petites strophes suffisent. Parle d’un moment vécu ensemble cette année, et il est tout de suite à vous.",
+   "tips": [
+    "Pense aux odeurs et aux bruits : le sapin, la bougie, la neige qui craque. C’est plus chaleureux que « bonnes fêtes ».",
+    "Écris à une seule personne, même si la carte va à toute la famille.",
+    "Imprime-le en carte et pose-la près de l’assiette au repas de Noël."
+   ]
+  },
+  "birthday": {
+   "slug": "poeme-anniversaire",
+   "title": "Poème d’anniversaire drôle ou tendre, gratuit",
+   "desc": "Crée un poème d’anniversaire avec gâteau, ballons et confettis. Avec des rimes et des vers pour commencer. En lien, en carte ou en film.",
+   "h1": "Créer un poème d’anniversaire",
+   "intro": "Un poème est le seul cadeau que personne d’autre n’a acheté. Commence par l’âge ou par une phrase que la personne dit toujours, puis fais entrer le gâteau.",
+   "tips": [
+    "Une blague sur l’âge est permise, si quelque chose de gentil vient après.",
+    "Choisis des rimes faciles : « jour », « an » et « toi » en ont beaucoup.",
+    "Emballe-le : le poème ne s’ouvre que si l’on touche le nœud."
+   ]
+  },
+  "love": {
+   "slug": "poeme-d-amour",
+   "title": "Poème d’amour à créer pour ton amour, gratuit",
+   "desc": "Écris un poème d’amour pour la Saint-Valentin, un mariage ou un mardi ordinaire. Avec des rimes et des cœurs. Seul celui qui a le lien le lit.",
+   "h1": "Créer un poème d’amour",
+   "intro": "Pas besoin de grands mots. Le plus beau poème d’amour parle d’une petite chose que vous seuls connaissez : sa façon de faire le café, ou de chanter sous la douche.",
+   "tips": [
+    "Choisis un seul souvenir et reste avec lui. Cela touche plus que tout à la fois.",
+    "Lis-le à voix haute. Si tu trébuches, la ligne est trop longue.",
+    "Pour un mariage : demande une strophe à quelques invités."
+   ]
+  },
+  "spring": {
+   "slug": "poeme-merci",
+   "title": "Poème de remerciement pour maman ou la maîtresse",
+   "desc": "Dis merci avec un poème à toi. Avec des fleurs, des papillons et des rimes. Pour la fête des Mères, une maîtresse, des voisins ou un collègue.",
+   "h1": "Créer un poème pour dire merci",
+   "intro": "Dire merci prend une seconde, un poème reste. Écris ce que la personne a fait pour toi, et ce que cela t’a fait. Il n’en faut pas plus.",
+   "tips": [
+    "Sois précis : pas « ton aide », mais « la fois où tu as réparé mon vélo sous la pluie ».",
+    "Pour la maîtresse ou le maître : chaque enfant invente une ligne.",
+    "Accroche le QR code à un bouquet avec un ruban."
+   ]
+  },
+  "newyear": {
+   "slug": "poeme-nouvel-an",
+   "title": "Poème de bonne année à envoyer, gratuit",
+   "desc": "Souhaite la bonne année avec un poème à toi. Avec un feu d’artifice, des rimes et des vers pour commencer. À partager à minuit.",
+   "h1": "Créer un poème de bonne année",
+   "intro": "À minuit, tout le monde envoie le même message. Un poème, lui, est lu. Écris-le maintenant, garde le lien et partage-le aux douze coups.",
+   "tips": [
+    "Regarde en arrière pendant une strophe et en avant pendant deux.",
+    "Souhaite quelque chose que l’on peut imaginer : un long petit déjeuner, une mer sans vent.",
+    "Fais-en un film pour ta story."
+   ]
+  },
+  "night": {
+   "slug": "poeme-bonne-nuit",
+   "title": "Poème pour dormir, lu à voix haute, gratuit",
+   "desc": "Crée un poème du soir avec le prénom de ton enfant. Avec la lune, des étoiles et une berceuse. Le téléphone le lit, même sans internet.",
+   "h1": "Créer un poème pour dormir",
+   "intro": "Un petit poème de quatre lignes devient vite un rituel. Donne un rôle au doudou, parle du lit, de la fenêtre, de la lune. Et termine chaque soir par la même ligne.",
+   "tips": [
+    "Des lignes courtes et des sons doux : lune, rêve, doux, dodo.",
+    "Allume la boîte à musique pour la berceuse de Brahms.",
+    "Tu es loin ? Envoie le lien juste avant le coucher."
+   ]
+  },
+  "memory": {
+   "slug": "poeme-deces",
+   "title": "Poème pour un décès ou un hommage, gratuit",
+   "desc": "Écris un poème en souvenir de quelqu’un. Une présentation calme, une bougie, des lumières douces et des vers pour commencer. Pour une carte ou un adieu.",
+   "h1": "Créer un poème d’hommage",
+   "intro": "Tu n’as pas à consoler. Écris ce qui te manque : une chaise, une voix, la même vieille blague. Quelques lignes sincères disent plus qu’un long poème.",
+   "tips": [
+    "Écris à la personne qui n’est plus là, avec « tu ». Elle devient proche.",
+    "Cela n’a pas besoin de rimer. Une ligne peut rester seule.",
+    "Imprime-le en carte, avec le QR code au dos, pour que la famille le garde."
+   ]
+  },
+  "sinterklaas": {
+   "slug": "poeme-saint-nicolas",
+   "title": "Poème de Saint Nicolas à créer, gratuit",
+   "desc": "Crée un poème de Saint Nicolas en quelques minutes. Avec des rimes, des vers pour commencer et un QR code pour le cadeau. Sans compte.",
+   "h1": "Créer un poème de Saint Nicolas",
+   "intro": "Le 6 décembre, Saint Nicolas passe, et un petit poème signé de sa main fait toujours rire. Choisis une ligne, ajoute ce que seule ta famille connaît, et laisse les rimes faire le reste.",
+   "tips": [
+    "Commence par ce que tout le monde reconnaît : un loisir, une gaffe, une phrase favorite.",
+    "Ne révèle pas le cadeau, mais donne un indice dans les deux dernières lignes.",
+    "Taquine avec tendresse, et finis toujours par un compliment."
+   ]
+  }
+ },
+ "rhyme": {
+  "slug": "dictionnaire-de-rimes",
+  "title": "Dictionnaire de rimes : trouve une rime, gratuit",
+  "desc": "Écris un mot et vois tout de suite ce qui rime avec. Dictionnaire de rimes gratuit pour poèmes, cartes et chansons. Marche aussi sans internet.",
+  "h1": "Dictionnaire de rimes",
+  "intro": "Il cherche par le son, pas par l’orthographe : « cadeau » rime avec « chaud », et « nuit » avec « ami ». Les mots les plus courants viennent d’abord, pour trouver vite quelque chose que l’on dirait vraiment.",
+  "words": [
+   "amour",
+   "cœur",
+   "toi",
+   "jour",
+   "vie",
+   "nuit",
+   "maman",
+   "Noël",
+   "bonheur",
+   "fête",
+   "temps",
+   "étoile",
+   "ami",
+   "soleil",
+   "merci",
+   "chanson"
+  ]
+ }
 }

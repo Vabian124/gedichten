@@ -69,3 +69,15 @@ function repair(text) {
   }
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
+
+// Words that give away the occasion. The mood follows them until somebody picks one.
+const OCCASION = [
+  ['memory', /overleden|overlijden|begrafenis|afscheid van|in memoriam|rust zacht|we missen je|wij missen je|passed away|funeral|rest in peace|we miss you|verstorben|gestorben|beerdigung|ruhe in frieden|wir vermissen|décédé|enterrement|repose en paix|tu nous manques|falleci|funeral|descansa en paz|te echamos de menos/],
+  ['newyear', /nieuwjaar|nieuw jaar|oud en nieuw|jaarwisseling|new year|neujahr|neues jahr|silvester|bonne année|nouvel an|nouvelle année|año nuevo|nochevieja/],
+  ['sinterklaas', /sint(?!\p{L})|sinterklaas|pepernoot|pepernoten|stoomboot|mijter|schimmel|saint nicholas|nikolaus|saint[ -]nicolas|san nicolás/u],
+  ['christmas', /kerst|rendier|santa|christmas|xmas|reindeer|weihnacht|christkind|rentier|noël|navidad|reyes magos/],
+  ['birthday', /jarig|verjaardag|gefeliciteerd|hoera|birthday|geburtstag|alles gute|glückwunsch|anniversaire|cumpleaños|felicidades/],
+  ['love', /liefste|verliefd|valentijn|hou van|houd van|bruiloft|bruid|valentine|love you|in love|wedding|liebe dich|verliebt|valentinstag|hochzeit|je t'aime|je t’aime|amoureu|mariage|saint-valentin|te quiero|te amo|enamorad|boda/],
+  ['night', /droom|dromen|slaap|slapen|welterusten|sterren|dream|sleep|good ?night|lullaby|stars|schlaf|gute nacht|träum|sterne|bonne nuit|dors |rêve|étoiles|buenas noches|duerm|sueñ|estrellas/],
+  ['spring', /lente|bloem|tuin|moeder|mama|bedankt|zomer|vakantie|spring|flower|garden|mother|summer|thank|frühling|blume|garten|mutter|danke|sommer|printemps|fleur|jardin|maman|merci|été|primavera|flor|mamá|gracias|verano/]];
+const moodOf = text => { const t = text.toLowerCase(), o = OCCASION.find(o => o[1].test(t)); return o ? o[0] : ''; };

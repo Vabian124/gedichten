@@ -1,13 +1,24 @@
 {
+ "id": "/de/",
  "name": "Gedichtemacher",
  "short_name": "Gedichtemacher",
- "description": "Mach aus deinem Gedicht eine bewegte Seite, zu Weihnachten, zum Geburtstag oder aus Liebe. Die Bilder kommen von selbst. Per Link oder QR-Code verschenken.",
+ "description": "Schreib ein Gedicht zu Weihnachten, zum Geburtstag oder für die Liebe. Mit Reimwörterbuch, bewegten Zeichnungen und QR-Code fürs Geschenk. Ohne Konto.",
  "lang": "de",
- "start_url": "./",
+ "dir": "ltr",
+ "start_url": "./#start",
  "scope": "../",
  "display": "standalone",
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
  "background_color": "#081522",
  "theme_color": "#081522",
+ "categories": [
+  "lifestyle",
+  "entertainment",
+  "education"
+ ],
  "icons": [
   {
    "src": "../img/icon-192.png",
@@ -20,6 +31,76 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "../img/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
- ]
+ ],
+ "screenshots": [
+  {
+   "src": "../img/screen-narrow.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Schreib dein Gedicht"
+  },
+  {
+   "src": "../img/screen-wide.jpg",
+   "sizes": "1600x1000",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Mach ein Gedicht zum Verschenken"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Neues Gedicht",
+   "url": "./#new=1",
+   "icons": [
+    {
+     "src": "../img/cut-pen.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Reimwörterbuch",
+   "url": "./#rhymes",
+   "icons": [
+    {
+     "src": "../img/cut-rhyme.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Meine Gedichte",
+   "url": "./#poems",
+   "icons": [
+    {
+     "src": "../img/cut-saved.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "./shared",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "title": "title",
+   "text": "text"
+  }
+ },
+ "launch_handler": {
+  "client_mode": "navigate-existing"
+ },
+ "handle_links": "preferred"
 }

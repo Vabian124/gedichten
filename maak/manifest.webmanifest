@@ -1,13 +1,24 @@
 {
+ "id": "/maak/",
  "name": "Gedichtenmaker",
  "short_name": "Gedichtenmaker",
- "description": "Maak een Sinterklaasgedicht, kerstgedicht of verjaardagsgedicht dat beweegt. Typ je tekst, de tekeningen komen vanzelf. Geef het met een link of QR-code.",
+ "description": "Maak een gedicht voor Sinterklaas, kerst of een verjaardag. Met rijmwoordenboek, bewegende tekeningen en een QR-code voor op het cadeau. Zonder account.",
  "lang": "nl",
- "start_url": "./",
+ "dir": "ltr",
+ "start_url": "./#start",
  "scope": "../",
  "display": "standalone",
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
  "background_color": "#081522",
  "theme_color": "#081522",
+ "categories": [
+  "lifestyle",
+  "entertainment",
+  "education"
+ ],
  "icons": [
   {
    "src": "../img/icon-192.png",
@@ -20,6 +31,76 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "../img/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
- ]
+ ],
+ "screenshots": [
+  {
+   "src": "../img/screen-narrow.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Schrijf je gedicht"
+  },
+  {
+   "src": "../img/screen-wide.jpg",
+   "sizes": "1600x1000",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Maak een gedicht om te geven"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Nieuw gedicht",
+   "url": "./#new=1",
+   "icons": [
+    {
+     "src": "../img/cut-pen.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Rijmwoordenboek",
+   "url": "./#rhymes",
+   "icons": [
+    {
+     "src": "../img/cut-rhyme.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Mijn gedichten",
+   "url": "./#poems",
+   "icons": [
+    {
+     "src": "../img/cut-saved.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "./shared",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "title": "title",
+   "text": "text"
+  }
+ },
+ "launch_handler": {
+  "client_mode": "navigate-existing"
+ },
+ "handle_links": "preferred"
 }

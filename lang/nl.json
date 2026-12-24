@@ -3,25 +3,23 @@
  "locale": "nl_NL",
  "path": "maak/",
  "example": "kerstman",
- "title": "Gedicht maken en versturen, gratis | Gedichtenmaker",
- "desc": "Maak een Sinterklaasgedicht, kerstgedicht of verjaardagsgedicht dat beweegt. Typ je tekst, de tekeningen komen vanzelf. Geef het met een link of QR-code.",
+ "title": "Gedicht maken met rijmhulp, gratis | Gedichtenmaker",
+ "desc": "Maak een gedicht voor Sinterklaas, kerst of een verjaardag. Met rijmwoordenboek, bewegende tekeningen en een QR-code voor op het cadeau. Zonder account.",
  "ui": {
   "brand": "Gedichtenmaker",
   "navMake": "Maken",
-  "navExamples": "Voorbeelden",
   "navHelp": "Uitleg",
-  "navPoem": "Het kerstgedicht",
   "menu": "Menu",
   "language": "Taal",
   "head": "Maak een gedicht om te geven",
-  "lead": "Typ of plak je tekst. Tekeningen, sfeer en hoofdletters komen vanzelf.",
+  "lead": "Schrijf regel voor regel en krijg er rijmwoorden bij. Elk vers krijgt een tekening die beweegt. Geef het als link, kaart, filmpje of QR-code op het cadeau.",
   "poem": "Je gedicht",
   "hint": "Laat een regel leeg voor een nieuw scherm. Lange teksten worden vanzelf verdeeld.",
   "example": "Begin met dit voorbeeld",
   "load": "Open een bewaard gedicht",
   "clear": "Maak leeg",
   "title": "Titel",
-  "to": "Voor wie?",
+  "to": "Voor",
   "closing": "Groet",
   "name": "Van",
   "wrap": "Pak het in als cadeau. Je tikt het papier open.",
@@ -68,11 +66,7 @@
   "cut": "Dit zijn {n} schermen. Alleen de eerste {max} passen erin.",
   "fix": "Haal het eruit",
   "fixed": "Gerepareerd.",
-  "exHead": "Voorbeelden om mee te beginnen",
-  "exLead": "Kies er een en maak hem van jezelf.",
   "useIt": "Gebruik dit gedicht",
-  "drawHead": "80 tekeningen die je woorden herkennen",
-  "drawLead": "Schrijf hond en er zit een hond. Schrijf Sinterklaas en de stoomboot vaart voorbij. Het werkt in vijf talen.",
   "faqHead": "Vragen",
   "foot": "Gratis en vrij: iedereen mag er alles mee doen. Geen account, geen reclame, geen cookies.",
   "code": "Code op GitHub",
@@ -93,16 +87,303 @@
    "threat": "Een bedreiging kan niet in een gedicht",
    "terror": "Haat en geweld kunnen niet in een gedicht",
    "adult": "18+ kan niet in een gedicht"
-  }
+  },
+  "navStart": "Start",
+  "navIdeas": "Ideeën",
+  "navRhyme": "Rijmen",
+  "navMine": "Mijn gedichten",
+  "tabMine": "Bewaard",
+  "install": "Installeer de app",
+  "tryLabel": "Probeer het. Schrijf een zin over iemand:",
+  "tryText": "Mijn hond wil ook een stuk taart",
+  "tryGo": "Maak er een gedicht van",
+  "seeOne": "Bekijk een voorbeeld",
+  "again": "Verder met “{title}”",
+  "occHead": "Waar is het voor?",
+  "occLead": "Kies een sfeer, dan kun je meteen beginnen.",
+  "howHead": "In drie stappen klaar",
+  "how": [
+   [
+    "Kies waar het voor is",
+    "Sinterklaas, een verjaardag, een bruiloft of zomaar. De kleuren, de tekeningen en het muziekje passen zich aan."
+   ],
+   [
+    "Schrijf met hulp",
+    "Eén regel of twee per scherm. Je ziet meteen welke woorden rijmen, en hoeveel lettergrepen je regel heeft. Weet je even niets? Vraag een eerste regel."
+   ],
+   [
+    "Geef het",
+    "Het gedicht zit in de link zelf. Print de QR-code voor op het cadeau, of stuur de link in een berichtje."
+   ]
+  ],
+  "giveHead": "Zes manieren om het te geven",
+  "gives": [
+   [
+    "Link",
+    "Werkt op elke telefoon. Niemand hoeft iets te installeren."
+   ],
+   [
+    "QR-code",
+    "Plak hem op het cadeau. Scannen, en het papier scheurt open."
+   ],
+   [
+    "Kaart",
+    "Print één A4, vouw het twee keer, en je hebt een echte kaart."
+   ],
+   [
+    "Filmpje",
+    "Voor een verhaal of een groepsapp, met muziek als je wilt."
+   ],
+   [
+    "Plaatje",
+    "Het hele gedicht op één lange afbeelding."
+   ],
+   [
+    "NFC-sticker",
+    "Houd een telefoon tegen de sticker en het gedicht gaat open."
+   ]
+  ],
+  "factsHead": "Van iedereen, en van niemand",
+  "facts": [
+   [
+    "Je gedicht blijft van jou",
+    "We hebben geen database. Wat je schrijft staat in je eigen browser en in de link die je deelt."
+   ],
+   [
+    "Gratis, zonder kleine lettertjes",
+    "Geen account, geen reclame, geen cookies. De code is vrij, iedereen mag er alles mee doen."
+   ],
+   [
+    "Werkt ook in de trein",
+    "Na het eerste bezoek doet alles het zonder internet, ook de rijmwoordenboeken in vijf talen."
+   ]
+  ],
+  "goHead": "Voor wie schrijf je vandaag?",
+  "go": "Begin een gedicht",
+  "stepBy": "Stap voor stap",
+  "allAt": "Alles tegelijk",
+  "steps": [
+   "Sfeer",
+   "Voor wie",
+   "Schrijven",
+   "Afmaken",
+   "Geven"
+  ],
+  "s1": "Waar is het voor?",
+  "s2": "Voor wie is het?",
+  "s2hint": "De naam komt op de eerste bladzijde. Je mag dit overslaan.",
+  "s3": "Schrijf je gedicht",
+  "s4": "Maak het af",
+  "s5": "Geef het",
+  "next": "Verder",
+  "prev": "Terug",
+  "per": "Regels per scherm",
+  "counts": [
+   "1 regel",
+   "2 regels",
+   "4 regels"
+  ],
+  "line": "Regel {n}",
+  "verse": "Vers {n}",
+  "nextVerse": "Volgend vers",
+  "done": "Klaar",
+  "earlier": "Naar voren",
+  "later": "Naar achteren",
+  "remove": "Verwijder dit vers",
+  "removed": "Vers verwijderd.",
+  "first1": "Schrijf hier je eerste regel",
+  "rhymesWith": "Rijmt op “{w}”",
+  "rhymeOk": "“{a}” rijmt op “{b}”. Mooi.",
+  "rhymeFew": "Op “{w}” rijmt bijna niets. Eindig liever op een ander woord.",
+  "rhymeMany": "Op “{w}” rijmen {n} woorden. Goede keus.",
+  "rhymeTip": "Eindig je regel op een woord waar veel op rijmt.",
+  "near": "Bijna rijm",
+  "rhymeLoad": "Het rijmwoordenboek komt eraan",
+  "rhymeFail": "Het rijmwoordenboek is er nog niet. Dat lukt pas met internet.",
+  "more": "Toon meer",
+  "syll": "lettergrepen",
+  "stuck": "Weet je even niets?",
+  "opener": "Geef me een eerste regel",
+  "couplet": "Geef me een heel vers",
+  "ai": "Vraag het je AI",
+  "aiCopied": "De vraag is gekopieerd. Plak hem in je AI, en plak het antwoord hier in een regel.",
+  "aiPrompt": "Schrijf een gedicht in het Nederlands. Gelegenheid: {occasion}. Voor: {to}. Vraag me eerst naar drie dingen over deze persoon en wacht op mijn antwoord. Schrijf dan 5 verzen van 2 regels die op elkaar rijmen, met ongeveer evenveel lettergrepen per regel en een lege regel tussen de verzen. Geef alleen het gedicht, zonder titel of uitleg.",
+  "drawing": "Tekening",
+  "allDrawings": "Alle tekeningen",
+  "addVerse": "Nog een vers",
+  "font": "Letter",
+  "fonts": {
+   "book": "Boek",
+   "hand": "Pen",
+   "play": "Speels",
+   "fairy": "Sprookje",
+   "type": "Typemachine"
+  },
+  "music": "Speeldoosje erbij. Het begint na een tik.",
+  "extras": "Extra’s",
+  "titles": {
+   "christmas": [
+    "Vrolijk kerstfeest, {to}",
+    "Vrolijk kerstfeest"
+   ],
+   "sinterklaas": [
+    "Voor {to}, van de Sint",
+    "Een brief van de Sint"
+   ],
+   "birthday": [
+    "Hoera, {to} is jarig",
+    "Hoera, je bent jarig"
+   ],
+   "love": [
+    "Lieve {to}",
+    "Voor jou"
+   ],
+   "night": [
+    "Slaap lekker, {to}",
+    "Welterusten"
+   ],
+   "spring": [
+    "Bedankt, {to}",
+    "Een bos bloemen voor jou"
+   ],
+   "newyear": [
+    "Gelukkig nieuwjaar, {to}",
+    "Gelukkig nieuwjaar"
+   ],
+   "memory": [
+    "Voor {to}",
+    "Voor altijd bij ons"
+   ]
+  },
+  "greets": [
+   "Veel liefs van",
+   "Met vriendelijke groet van",
+   "Een dikke kus van",
+   "Groetjes van"
+  ],
+  "ideas": "Ideeën",
+  "giveLink": "Link",
+  "giveCode": "QR-code",
+  "giveCard": "Kaart",
+  "givePicture": "Plaatje",
+  "giveFilm": "Filmpje",
+  "giveTag": "NFC-sticker",
+  "giveFile": "Bestand",
+  "printCode": "Print QR-code",
+  "cardHow": "Print één A4 op 100%, zonder marges. Vouw de bovenste helft naar achteren, en daarna de linkerhelft naar achteren. De voorkant zit vooraan, het gedicht binnenin en de QR-code achterop.",
+  "saveCard": "Print de kaart",
+  "cardLong": "Er passen {n} verzen op een kaart. De rest staat achter de QR-code.",
+  "pictureHow": "Het hele gedicht op één lange afbeelding.",
+  "savePicture": "Bewaar plaatje",
+  "sendPicture": "Deel plaatje",
+  "filmHow": "We spelen je gedicht af en nemen het op. Dat duurt {n} seconden. Houd dit scherm zolang open.",
+  "makeFilm": "Maak filmpje",
+  "filming": "Nog {n} seconden",
+  "filmReady": "Je filmpje is klaar.",
+  "saveFilm": "Bewaar filmpje",
+  "sendFilm": "Deel filmpje",
+  "filmMusic": "Met muziek",
+  "noFilm": "Deze browser kan geen filmpje opnemen. In een nieuwe Chrome, Edge, Firefox of Safari lukt het wel.",
+  "stopFilm": "Stop",
+  "tagHow": "Een lege NFC-sticker kost een paar dubbeltjes. Tik op de knop en houd je telefoon tegen de sticker.",
+  "writeTag": "Zet op sticker",
+  "tagHold": "Houd de sticker nu tegen je telefoon",
+  "tagDone": "Gelukt. Houd een telefoon tegen de sticker om te proberen.",
+  "tagFail": "Dat lukte niet. Staat NFC aan, en is de sticker groot genoeg? Dit gedicht heeft {n} bytes nodig.",
+  "mineHead": "Mijn gedichten",
+  "mineLead": "Ze bewaren zichzelf, alleen op dit apparaat. Bewaar af en toe een bestand als reservekopie.",
+  "newPoem": "Nieuw gedicht",
+  "openIt": "Open",
+  "copyIt": "Maak kopie",
+  "del": "Verwijder",
+  "deleted": "Gedicht verwijderd.",
+  "empty": "Hier komen je gedichten. Je hoeft niets op te slaan.",
+  "backup": "Bewaar alles als bestand",
+  "restore": "Open een bestand",
+  "restored": "{n} gedichten toegevoegd.",
+  "untitled": "Nog zonder titel",
+  "isOpen": "Hier werk je aan",
+  "copyName": "{title} (kopie)",
+  "appHead": "Zet hem bij je apps",
+  "appLead": "Dan opent hij in zijn eigen venster, en doet hij het zonder internet.",
+  "appHow": {
+   "ready": "Eén tik, meer is het niet.",
+   "ios": "Tik in Safari op het deelknopje en kies “Zet op beginscherm”.",
+   "mac": "Kies in Safari Archief en dan “Voeg toe aan Dock”.",
+   "firefoxWin": "Klik in Firefox op het app-knopje in de adresbalk, naast de ster.",
+   "firefoxAndroid": "Tik in Firefox op de drie puntjes en kies “App toevoegen aan startscherm”.",
+   "android": "Tik op de drie puntjes van je browser en kies “Toevoegen aan startscherm”.",
+   "other": "Open deze pagina in Chrome, Edge of Safari om hem als app te bewaren.",
+   "done": "Hij staat al bij je apps."
+  },
+  "offline": "Je bent offline. Alles werkt gewoon door.",
+  "fresh": "Er is een nieuwe versie.",
+  "reload": "Ververs",
+  "canHead": "Dit kan jouw browser",
+  "canLead": "Niet elke browser kan alles. Wat hier ontbreekt, laten we weg uit het menu.",
+  "can": {
+   "offline": "Werken zonder internet",
+   "share": "Delen met je andere apps",
+   "files": "Plaatjes en filmpjes direct delen",
+   "film": "Een filmpje van je gedicht maken",
+   "voice": "Gedichten voorlezen",
+   "awake": "Scherm aan houden tijdens het voorlezen",
+   "float": "Voorbeeld in een los venster",
+   "tag": "NFC-stickers beschrijven",
+   "install": "Installeren met één knop"
+  },
+  "yes": "Ja",
+  "no": "Nee",
+  "rhymeHead": "Rijmwoordenboek",
+  "rhymeLead": "Typ een woord en zie wat erop rijmt. De meest gebruikte woorden staan vooraan.",
+  "rhymeWord": "Woord",
+  "rhymeIn": "Taal",
+  "rhymeNo": "Niets gevonden dat rijmt op “{w}”. Probeer een ander woord.",
+  "syllable": "1 lettergreep",
+  "syllables": "{n} lettergrepen",
+  "guess": "We kennen “{w}” niet, maar het klinkt als “{like}”.",
+  "wordCopied": "“{w}” gekopieerd",
+  "wordAdded": "“{w}” staat in je gedicht",
+  "ideasHead": "Ideeën om mee te beginnen",
+  "ideasLead": "Kies een heel gedicht en maak het van jezelf, of pak losse verzen.",
+  "loose": "Losse verzen",
+  "addIt": "Voeg toe",
+  "added": "Toegevoegd aan je gedicht.",
+  "readMore": "Meer over {name}",
+  "whole": "Hele gedichten",
+  "float": "Los venster",
+  "drop": "Laat los om te openen",
+  "legend": "Je gedicht op een telefoon",
+  "sections": [
+   "Tekst",
+   "Uiterlijk",
+   "Tekeningen"
+  ],
+  "tips": "Tips",
+  "verses": "Verzen om te gebruiken",
+  "exampleHead": "Een voorbeeld",
+  "startWith": "Begin met dit gedicht",
+  "others": "Ook leuk",
+  "home": "Start",
+  "popular": "Veel gezocht",
+  "rhymeCta": "Maak er een gedicht mee",
+  "cardScan": "Scan mij, dan komt het gedicht tot leven",
+  "filmFast": "Je filmpje wordt {n} seconden lang. Het maken gaat meestal sneller.",
+  "filmVoice": "Met voorleesstem. De stem wordt één keer opgehaald, {n} MB.",
+  "voiceLoad": "De voorleesstem oefent je gedicht"
  },
  "faq": [
   [
    "Hoe maak ik een digitaal gedicht?",
-   "Typ of plak je tekst en laat een regel leeg tussen de verzen. Elk vers krijgt een eigen scherm met een tekening die bij de woorden past. Klaar? Deel de link."
+   "Kies waar het voor is, schrijf per scherm één of twee regels, en kies er een tekening bij. Je krijgt rijmwoorden terwijl je typt. Heb je al een tekst? Plak hem in één keer, dan wordt hij vanzelf verdeeld."
   ],
   [
    "Hoe zet ik een gedicht op een cadeau?",
-   "Kies \"Geef je gedicht\" en bewaar de QR-code. Print hem en plak hem op het cadeau. Wie hem scant met een telefoon, ziet het gedicht."
+   "Kies “Geef je gedicht” en daarna QR-code. Print hem en plak hem op het cadeau. Wie hem scant met een telefoon, ziet het gedicht."
+  ],
+  [
+   "Hoe werkt het rijmwoordenboek?",
+   "Het zoekt op klank, in het Nederlands, Engels, Duits, Frans en Spaans. De meest gebruikte woorden staan vooraan. Na je eerste bezoek werkt het ook zonder internet."
   ],
   [
    "Is het gratis?",
@@ -110,15 +391,15 @@
   ],
   [
    "Waar wordt mijn gedicht bewaard?",
-   "Nergens op internet. Het hele gedicht zit in de link zelf. Alleen wie de link heeft, kan het lezen."
+   "In je eigen browser, en in de link die je deelt. Er is geen database. Alleen wie de link heeft, kan het lezen."
   ],
   [
    "Kan ik mijn gedicht later nog veranderen?",
-   "Ja. Het blijft in je browser staan, en je kunt het bewaren als bestand. Na een wijziging krijg je een nieuwe link."
+   "Ja, het staat bij “Mijn gedichten”. Na een wijziging krijg je een nieuwe link. De oude link blijft de oude versie tonen."
   ],
   [
    "Kan het gedicht worden voorgelezen?",
-   "Ja. Tik op de afspeelknop in het gedicht. Je telefoon leest het voor en bladert mee."
+   "Ja. Tik op de afspeelknop in het gedicht. Je telefoon leest het voor en bladert mee, met het speeldoosje op de achtergrond als je dat wilt."
   ]
  ],
  "poems": [
@@ -304,5 +585,338 @@
    "closing": "We missen je,",
    "name": "wij allemaal"
   }
- ]
+ ],
+ "lines": {
+  "christmas": [
+   [
+    "De kerstboom fonkelt, de kaarsen branden",
+    "We warmen thee en koude handen"
+   ],
+   [
+    "De ballen hangen, de piek staat scheef",
+    "Zo mooi is de kerst die ik met jou beleef"
+   ],
+   [
+    "Het rendier wacht al in de sneeuw",
+    "En geeft een hele grote geeuw"
+   ],
+   [
+    "Er ligt een pakje onder de boom",
+    "Het komt zo uit een mooie droom"
+   ],
+   [
+    "De tafel staat vol, we schuiven aan",
+    "Er mag nog best een toetje bij staan"
+   ],
+   [
+    "Buiten is het koud en guur",
+    "Hier zitten wij gezellig bij het vuur"
+   ]
+  ],
+  "sinterklaas": [
+   [
+    "De stoomboot kwam vol pakjes aan",
+    "En een ervan bleef bij jou staan"
+   ],
+   [
+    "Sint keek eens in zijn grote boek",
+    "En zag: jouw wens is nog steeds zoek"
+   ],
+   [
+    "Piet klom met moeite op het dak",
+    "Met een heel zwaar pakje in zijn zak"
+   ],
+   [
+    "Het paard kreeg wortels en wat hooi",
+    "En Sint vond al jouw liedjes mooi"
+   ],
+   [
+    "Er lag een briefje in je schoen",
+    "Wat zou de Sint daar nu mee doen?"
+   ],
+   [
+    "Pepernoten, marsepein",
+    "Wat is het fijn om Sint te zijn"
+   ]
+  ],
+  "birthday": [
+   [
+    "Vandaag krijg jij het grootste stuk taart",
+    "Want dat ben jij beslist wel waard"
+   ],
+   [
+    "Er staat een cadeau met een strik erom",
+    "Dus doe je ogen dicht en kom"
+   ],
+   [
+    "Een jaartje ouder, een beetje grijs",
+    "Maar nog lang niet te oud voor ijs"
+   ],
+   [
+    "De muziek staat aan, de vloer is vrij",
+    "En iedereen danst in een rij"
+   ],
+   [
+    "We tellen de kaarsjes, dat duurt wel even",
+    "Zo vol zit jouw bijzondere leven"
+   ],
+   [
+    "Hiep hiep hoera, de vlag hangt uit",
+    "Vandaag maakt iedereen geluid"
+   ]
+  ],
+  "love": [
+   [
+    "Mijn hart slaat op hol, keer op keer",
+    "En jij? Jij lacht alleen maar weer"
+   ],
+   [
+    "Twee kopjes koffie, jij en ik",
+    "Meer wil ik niet, geen ogenblik"
+   ],
+   [
+    "Je lach is warmer dan de zon",
+    "Ik wou dat ik hem bewaren kon"
+   ],
+   [
+    "De regen tikt, de wereld is klein",
+    "Ik wil alleen maar bij jou zijn"
+   ],
+   [
+    "Al word je grijs, al word ik krom",
+    "Ik draai me altijd naar je om"
+   ],
+   [
+    "Een roos is rood, een brief van papier",
+    "Maar het mooiste dat ik heb, zit hier"
+   ]
+  ],
+  "night": [
+   [
+    "De uil roept zachtjes oehoe buiten",
+    "De regen tikt tegen de ruiten"
+   ],
+   [
+    "De beer ligt lekker naast je hoofd",
+    "Ik heb je een droom vol ijs beloofd"
+   ],
+   [
+    "De straat wordt stil, de lamp gaat uit",
+    "De wind zingt zacht zijn eigen geluid"
+   ],
+   [
+    "Vannacht vaar je naar de maan",
+    "En morgen kom je weer thuis aan"
+   ],
+   [
+    "De sterren passen op je huis",
+    "Ook als je slaapt ben je veilig thuis"
+   ],
+   [
+    "Tel maar schaapjes, een, twee, drie",
+    "Tot ik je oogjes dichtgaan zie"
+   ]
+  ],
+  "spring": [
+   [
+    "De bijen zoemen, de lucht is blauw",
+    "En al die tulpen zijn voor jou"
+   ],
+   [
+    "Dankjewel voor wat je deed",
+    "Ik zorg dat ik het nooit vergeet"
+   ],
+   [
+    "Je hielp me met een warm gebaar",
+    "En stond altijd met een kop thee klaar"
+   ],
+   [
+    "De vogels fluiten in de tuin",
+    "Een vlinder danst over het duin"
+   ],
+   [
+    "De zon komt op, de dag begint",
+    "Ik plukte bloemen in de wind"
+   ],
+   [
+    "Een bos met bloemen zegt soms meer",
+    "Dan duizend woorden, keer op keer"
+   ]
+  ],
+  "newyear": [
+   [
+    "We tellen samen af tot één",
+    "Een heel goed jaar voor iedereen"
+   ],
+   [
+    "Het oude jaar pakt stil zijn jas",
+    "We weten nog hoe mooi het was"
+   ],
+   [
+    "Een oliebol, een glas in de hand",
+    "En vuurpijlen boven het hele land"
+   ],
+   [
+    "Ik wens je zon, ik wens je tijd",
+    "En af en toe een lang ontbijt"
+   ],
+   [
+    "Maak nieuwe plannen, groot of klein",
+    "Het mag een jaar vol avontuur zijn"
+   ],
+   [
+    "Vergeet wat fout ging, lach, en kom",
+    "We draaien de kalender om"
+   ]
+  ],
+  "memory": [
+   [
+    "Je stoel is leeg, je lach is hier",
+    "We missen jou en je plezier"
+   ],
+   [
+    "De bomen verliezen zacht hun blad",
+    "We koesteren wat we hebben gehad"
+   ],
+   [
+    "Een foto, een liedje, een oude jas",
+    "We weten nog precies hoe je was"
+   ],
+   [
+    "Je leerde ons wat liefde is",
+    "En daarom is er zoveel gemis"
+   ],
+   [
+    "De vogels vliegen met je mee",
+    "Voorbij de wolken en de zee"
+   ],
+   [
+    "We houden je vast in elk verhaal",
+    "En vertellen ze allemaal"
+   ]
+  ]
+ },
+ "occasions": {
+  "sinterklaas": {
+   "slug": "sinterklaasgedicht",
+   "title": "Sinterklaasgedicht maken met rijmhulp, gratis",
+   "desc": "Maak een Sinterklaasgedicht in een paar minuten. Met rijmwoorden, voorbeeldverzen en tekeningen die bewegen. Geef het met een QR-code op het cadeau.",
+   "h1": "Sinterklaasgedicht maken",
+   "intro": "Pakjesavond is bijna daar en het papier is nog leeg. Kies een regel hieronder, vul er iets persoonlijks bij in, en laat het rijmwoordenboek de rest doen. Acht regels is lang genoeg.",
+   "tips": [
+    "Begin met iets wat iedereen aan tafel herkent: een hobby, een blunder van dit jaar, een vaste uitspraak.",
+    "Verklap het cadeau niet, maar geef een hint in de laatste twee regels.",
+    "Plaag met liefde. Sluit altijd af met een compliment."
+   ]
+  },
+  "christmas": {
+   "slug": "kerstgedicht",
+   "title": "Kerstgedicht maken en versturen, gratis",
+   "desc": "Schrijf een kerstgedicht met rijmhulp en stuur het als bewegende kaart. Met voorbeeldverzen, sneeuw en een speeldoosje. Zonder account.",
+   "h1": "Kerstgedicht maken",
+   "intro": "Een kerstkaart met een eigen gedicht blijft staan tot februari. Twee of drie korte verzen zijn genoeg. Noem iets wat je dit jaar samen hebt gedaan, dan is het meteen van jullie.",
+   "tips": [
+    "Denk aan geuren en geluiden: dennen, kaarsvet, krakende sneeuw. Dat leest warmer dan “fijne dagen”.",
+    "Schrijf aan één persoon, ook als de kaart naar een heel gezin gaat.",
+    "Print het als kaart en zet hem naast het bord aan het kerstdiner."
+   ]
+  },
+  "birthday": {
+   "slug": "verjaardagsgedicht",
+   "title": "Verjaardagsgedicht maken, grappig of lief",
+   "desc": "Maak een verjaardagsgedicht met taart, ballonnen en confetti. Met rijmwoorden en voorbeeldverzen. Stuur het als link, kaart of filmpje.",
+   "h1": "Verjaardagsgedicht maken",
+   "intro": "Een gedicht is het enige cadeau dat niemand anders ook heeft gekocht. Begin met de leeftijd of met iets wat de jarige altijd zegt, en laat daarna de taart binnenkomen.",
+   "tips": [
+    "Een grapje over ouder worden mag, zolang je er iets aardigs achteraan zet.",
+    "Leeftijden rijmen makkelijk: op “veertig” weinig, maar op “jaar” bijna alles.",
+    "Pak het in: het gedicht gaat pas open als de jarige op de strik tikt."
+   ]
+  },
+  "love": {
+   "slug": "liefdesgedicht",
+   "title": "Liefdesgedicht maken voor je liefste, gratis",
+   "desc": "Schrijf een liefdesgedicht voor Valentijn, een bruiloft of zomaar. Met rijmhulp, voorbeeldverzen en hartjes. Alleen wie de link heeft, leest het.",
+   "h1": "Liefdesgedicht maken",
+   "intro": "Grote woorden hoeven niet. Het mooiste liefdesgedicht gaat over iets kleins wat alleen jullie weten: hoe die ander koffie zet, of zingt onder de douche.",
+   "tips": [
+    "Kies één herinnering en blijf daarbij, dat raakt meer dan alles tegelijk.",
+    "Lees het hardop. Struikel je, dan is de regel te lang.",
+    "Voor een bruiloft: vraag een paar gasten om elk één vers te maken."
+   ]
+  },
+  "spring": {
+   "slug": "bedankgedicht",
+   "title": "Bedankgedicht maken voor moeder, juf of vriend",
+   "desc": "Zeg dankjewel met een eigen gedicht. Met bloemen, vlinders en rijmhulp. Leuk voor Moederdag, de juf, de buren of een collega.",
+   "h1": "Bedankgedicht maken",
+   "intro": "Dankjewel zeggen duurt een seconde, een gedicht blijft hangen. Schrijf op wat iemand precies voor je deed, en wat dat met je deed. Meer is er niet nodig.",
+   "tips": [
+    "Noem het echt: niet “al je hulp”, maar “die keer dat je de fiets kwam plakken”.",
+    "Voor de juf of meester: laat elk kind één regel bedenken.",
+    "Hang de QR-code met een lintje aan een bos bloemen."
+   ]
+  },
+  "newyear": {
+   "slug": "nieuwjaarsgedicht",
+   "title": "Nieuwjaarsgedicht maken en versturen, gratis",
+   "desc": "Wens iedereen een gelukkig nieuwjaar met een eigen gedicht. Met vuurwerk, rijmhulp en voorbeeldverzen. Deel het om twaalf uur in de groepsapp.",
+   "h1": "Nieuwjaarsgedicht maken",
+   "intro": "Iedereen stuurt om twaalf uur hetzelfde berichtje. Stuur jij een gedicht, dan wordt het gelezen. Maak het nu alvast, bewaar de link, en deel hem om middernacht.",
+   "tips": [
+    "Kijk één vers terug en twee verzen vooruit.",
+    "Wens iets wat je echt kunt voorstellen: een lang ontbijt, een zee zonder wind.",
+    "Maak er een filmpje van voor je status."
+   ]
+  },
+  "night": {
+   "slug": "slaapgedicht",
+   "title": "Slaapgedicht maken voor je kind, met voorlezen",
+   "desc": "Maak een slaapgedicht met de naam van je kind. Met maan, sterren en een wiegeliedje. De telefoon leest het voor, ook zonder internet.",
+   "h1": "Slaapgedicht maken",
+   "intro": "Een slaapgedichtje van vier regels wordt al snel een vast ritueel. Laat de knuffel meespelen, noem het bed, het raam, de maan. En eindig elke avond met dezelfde regel.",
+   "tips": [
+    "Korte regels en zachte klanken: slaap, maan, zacht, dromen.",
+    "Zet het speeldoosje aan voor het wiegelied van Brahms.",
+    "Ben je weg van huis? Stuur het als link voor het slapengaan."
+   ]
+  },
+  "memory": {
+   "slug": "gedicht-overlijden",
+   "title": "Gedicht voor een overlijden of herdenking maken",
+   "desc": "Schrijf een gedicht ter nagedachtenis. Rustig vormgegeven, met een kaars en zachte lichtjes, en verzen om mee te beginnen. Voor een kaart of afscheid.",
+   "h1": "Gedicht voor een afscheid",
+   "intro": "Je hoeft niet te troosten. Schrijf op wat je mist: een stoel, een stem, een vaste grap. Een paar eerlijke regels zeggen meer dan een lang gedicht.",
+   "tips": [
+    "Schrijf aan degene die er niet meer is, met “je”. Dat maakt het dichtbij.",
+    "Het hoeft niet te rijmen. Laat een regel gerust alleen staan.",
+    "Print het als kaart, met de QR-code achterop, zodat familie het kan bewaren."
+   ]
+  }
+ },
+ "rhyme": {
+  "slug": "rijmwoordenboek",
+  "title": "Rijmwoordenboek: vind snel een rijmwoord, gratis",
+  "desc": "Typ een woord en zie meteen wat erop rijmt. Gratis Nederlands rijmwoordenboek voor Sinterklaasgedichten, kaarten en liedjes. Werkt ook zonder internet.",
+  "h1": "Rijmwoordenboek",
+  "intro": "Zoek op klank, niet op spelling: op “taart” rijmt ook “waard”, op “jou” ook “blauw”. De meest gebruikte woorden staan vooraan, zodat je snel iets vindt dat je echt zou zeggen.",
+  "words": [
+   "jou",
+   "jij",
+   "jaar",
+   "hart",
+   "kerst",
+   "Sint",
+   "cadeau",
+   "feest",
+   "liefde",
+   "leven",
+   "dag",
+   "nacht",
+   "huis",
+   "blij",
+   "mama",
+   "vriend"
+  ]
+ }
 }

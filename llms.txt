@@ -1,0 +1,78 @@
+# Poem Maker (Gedichtenmaker)
+
+> Free web app to write a poem and give it away as a moving page: a link, a QR code on a present, a printed card, a picture, a film or an NFC sticker. In Dutch, English, German, French and Spanish, with a rhyming dictionary for each. No account, no ads, no server that stores poems. Public domain (CC0).
+
+- Apps: [Nederlands](https://aalsmeer.lol/maak/), [English](https://aalsmeer.lol/en/), [Deutsch](https://aalsmeer.lol/de/), [Français](https://aalsmeer.lol/fr/), [Español](https://aalsmeer.lol/es/)
+- [Example poem](https://aalsmeer.lol/)
+- [Source code](https://github.com/Vabian124/gedichten)
+
+## Make a poem for somebody and hand it over ready to give
+
+Write the poem, then give the person one link that opens it in the maker, where they can change it and share it:
+
+`https://aalsmeer.lol/en/#title=TITLE&to=NAME&from=NAME&theme=THEME&text=TEXT`
+
+- `text`: the verses, two or four lines each, with an empty line between them. Write a line break as `%0A` and encode the rest as in any web address.
+- `theme`: christmas, sinterklaas, birthday, love, night, spring, newyear, memory. Leave it out to have it picked from the words.
+- `title`, `to`, `from`, `closing`: optional. `wrap=1` wraps it as a present, `music=1` adds a music box.
+- Use the page of the poem's language: `maak/`, `en/`, `de/`, `fr/`, `es/`.
+- Everything after `#` stays in the browser and is not sent to a server. Keep the whole link under 8000 characters.
+
+Good poems for a present are short: 3 to 6 verses of 2 lines that rhyme, with about the same number of syllables, and details only that person will recognise. Links, phone numbers, account numbers, threats and adult content are refused.
+
+In browsers with WebMCP the page also offers the tools `write_poem` and `find_rhymes`.
+
+## English
+- [Make a Christmas poem](https://aalsmeer.lol/en/christmas-poem/): Write a Christmas poem with rhyming help and send it as a card that moves. With verses to start from, snow and a music box. No account needed.
+- [Make a birthday poem](https://aalsmeer.lol/en/birthday-poem/): Make a birthday poem with cake, balloons and confetti. With rhymes and verses to start from. Send it as a link, a card or a film.
+- [Make a love poem](https://aalsmeer.lol/en/love-poem/): Write a love poem for Valentine’s Day, a wedding or an ordinary Tuesday. With rhyming help and hearts. Only people with the link can read it.
+- [Make a thank-you poem](https://aalsmeer.lol/en/thank-you-poem/): Say thank you with a poem of your own. With flowers, butterflies and rhyming help. For Mother’s Day, a teacher, the neighbours or a colleague.
+- [Make a New Year poem](https://aalsmeer.lol/en/new-year-poem/): Wish everyone a happy New Year with a poem of your own. With fireworks, rhyming help and verses to start from. Share it at midnight.
+- [Make a bedtime poem](https://aalsmeer.lol/en/bedtime-poem/): Make a bedtime poem with your child’s name in it. With moon, stars and a lullaby. The phone reads it aloud, even without internet.
+- [Make a memorial poem](https://aalsmeer.lol/en/memorial-poem/): Write a poem in memory of somebody. Calm to look at, with a candle and soft lights, and verses to start from. For a card or a farewell.
+- [Make a Saint Nicholas poem](https://aalsmeer.lol/en/saint-nicholas-poem/): Make a Dutch-style Sinterklaas poem in English. With rhyming help, verses to start from and a QR code for the present. Ready in minutes.
+- [Rhyming dictionary](https://aalsmeer.lol/en/rhyming-dictionary/): Type a word and see what rhymes with it, the most used words first. A free rhyming dictionary for poems, cards and songs. Works offline too.
+
+## Nederlands
+- [Sinterklaasgedicht maken](https://aalsmeer.lol/maak/sinterklaasgedicht/): Maak een Sinterklaasgedicht in een paar minuten. Met rijmwoorden, voorbeeldverzen en tekeningen die bewegen. Geef het met een QR-code op het cadeau.
+- [Kerstgedicht maken](https://aalsmeer.lol/maak/kerstgedicht/): Schrijf een kerstgedicht met rijmhulp en stuur het als bewegende kaart. Met voorbeeldverzen, sneeuw en een speeldoosje. Zonder account.
+- [Verjaardagsgedicht maken](https://aalsmeer.lol/maak/verjaardagsgedicht/): Maak een verjaardagsgedicht met taart, ballonnen en confetti. Met rijmwoorden en voorbeeldverzen. Stuur het als link, kaart of filmpje.
+- [Liefdesgedicht maken](https://aalsmeer.lol/maak/liefdesgedicht/): Schrijf een liefdesgedicht voor Valentijn, een bruiloft of zomaar. Met rijmhulp, voorbeeldverzen en hartjes. Alleen wie de link heeft, leest het.
+- [Bedankgedicht maken](https://aalsmeer.lol/maak/bedankgedicht/): Zeg dankjewel met een eigen gedicht. Met bloemen, vlinders en rijmhulp. Leuk voor Moederdag, de juf, de buren of een collega.
+- [Nieuwjaarsgedicht maken](https://aalsmeer.lol/maak/nieuwjaarsgedicht/): Wens iedereen een gelukkig nieuwjaar met een eigen gedicht. Met vuurwerk, rijmhulp en voorbeeldverzen. Deel het om twaalf uur in de groepsapp.
+- [Slaapgedicht maken](https://aalsmeer.lol/maak/slaapgedicht/): Maak een slaapgedicht met de naam van je kind. Met maan, sterren en een wiegeliedje. De telefoon leest het voor, ook zonder internet.
+- [Gedicht voor een afscheid](https://aalsmeer.lol/maak/gedicht-overlijden/): Schrijf een gedicht ter nagedachtenis. Rustig vormgegeven, met een kaars en zachte lichtjes, en verzen om mee te beginnen. Voor een kaart of afscheid.
+- [Rijmwoordenboek](https://aalsmeer.lol/maak/rijmwoordenboek/): Typ een woord en zie meteen wat erop rijmt. Gratis Nederlands rijmwoordenboek voor Sinterklaasgedichten, kaarten en liedjes. Werkt ook zonder internet.
+
+## Deutsch
+- [Weihnachtsgedicht schreiben](https://aalsmeer.lol/de/weihnachtsgedicht/): Schreib ein Weihnachtsgedicht mit Reimhilfe und verschick es als bewegte Karte. Mit Versen zum Anfangen, Schnee und Spieluhr. Ohne Konto.
+- [Geburtstagsgedicht schreiben](https://aalsmeer.lol/de/geburtstagsgedicht/): Schreib ein Geburtstagsgedicht mit Torte, Ballons und Konfetti. Mit Reimen und Versen zum Anfangen. Als Link, Karte oder Film verschenken.
+- [Liebesgedicht schreiben](https://aalsmeer.lol/de/liebesgedicht/): Schreib ein Liebesgedicht zum Valentinstag, zur Hochzeit oder einfach so. Mit Reimhilfe und Herzen. Nur wer den Link hat, kann es lesen.
+- [Dankesgedicht schreiben](https://aalsmeer.lol/de/dankesgedicht/): Sag Danke mit einem eigenen Gedicht. Mit Blumen, Schmetterlingen und Reimhilfe. Für Muttertag, Lehrer, Nachbarn oder Kollegen.
+- [Neujahrsgedicht schreiben](https://aalsmeer.lol/de/neujahrsgedicht/): Wünsch allen ein frohes neues Jahr mit einem eigenen Gedicht. Mit Feuerwerk, Reimhilfe und Versen zum Anfangen. Um Mitternacht teilen.
+- [Gutenachtgedicht schreiben](https://aalsmeer.lol/de/gutenachtgedicht/): Mach ein Gutenachtgedicht mit dem Namen deines Kindes. Mit Mond, Sternen und Schlaflied. Das Handy liest es vor, auch ohne Internet.
+- [Trauergedicht schreiben](https://aalsmeer.lol/de/trauergedicht/): Schreib ein Gedicht zum Gedenken. Ruhig gestaltet, mit Kerze und sanften Lichtern und mit Versen zum Anfangen. Für eine Karte oder den Abschied.
+- [Nikolausgedicht schreiben](https://aalsmeer.lol/de/nikolausgedicht/): Schreib ein Nikolausgedicht in ein paar Minuten. Mit Reimen, Versen zum Anfangen und QR-Code für den Stiefel. Kostenlos und ohne Konto.
+- [Reimwörterbuch](https://aalsmeer.lol/de/reimwoerterbuch/): Wort eintippen und sofort sehen, was sich darauf reimt. Kostenloses deutsches Reimwörterbuch für Gedichte, Karten und Lieder. Läuft auch offline.
+
+## Français
+- [Créer un poème de Noël](https://aalsmeer.lol/fr/poeme-de-noel/): Écris un poème de Noël avec l’aide des rimes et envoie-le en carte animée. Avec des vers pour commencer, de la neige et une boîte à musique.
+- [Créer un poème d’anniversaire](https://aalsmeer.lol/fr/poeme-anniversaire/): Crée un poème d’anniversaire avec gâteau, ballons et confettis. Avec des rimes et des vers pour commencer. En lien, en carte ou en film.
+- [Créer un poème d’amour](https://aalsmeer.lol/fr/poeme-d-amour/): Écris un poème d’amour pour la Saint-Valentin, un mariage ou un mardi ordinaire. Avec des rimes et des cœurs. Seul celui qui a le lien le lit.
+- [Créer un poème pour dire merci](https://aalsmeer.lol/fr/poeme-merci/): Dis merci avec un poème à toi. Avec des fleurs, des papillons et des rimes. Pour la fête des Mères, une maîtresse, des voisins ou un collègue.
+- [Créer un poème de bonne année](https://aalsmeer.lol/fr/poeme-nouvel-an/): Souhaite la bonne année avec un poème à toi. Avec un feu d’artifice, des rimes et des vers pour commencer. À partager à minuit.
+- [Créer un poème pour dormir](https://aalsmeer.lol/fr/poeme-bonne-nuit/): Crée un poème du soir avec le prénom de ton enfant. Avec la lune, des étoiles et une berceuse. Le téléphone le lit, même sans internet.
+- [Créer un poème d’hommage](https://aalsmeer.lol/fr/poeme-deces/): Écris un poème en souvenir de quelqu’un. Une présentation calme, une bougie, des lumières douces et des vers pour commencer. Pour une carte ou un adieu.
+- [Créer un poème de Saint Nicolas](https://aalsmeer.lol/fr/poeme-saint-nicolas/): Crée un poème de Saint Nicolas en quelques minutes. Avec des rimes, des vers pour commencer et un QR code pour le cadeau. Sans compte.
+- [Dictionnaire de rimes](https://aalsmeer.lol/fr/dictionnaire-de-rimes/): Écris un mot et vois tout de suite ce qui rime avec. Dictionnaire de rimes gratuit pour poèmes, cartes et chansons. Marche aussi sans internet.
+
+## Español
+- [Crear un poema de Navidad](https://aalsmeer.lol/es/poema-de-navidad/): Escribe un poema de Navidad con ayuda de rimas y envíalo como tarjeta animada. Con versos para empezar, nieve y caja de música. Sin cuenta.
+- [Crear un poema de cumpleaños](https://aalsmeer.lol/es/poema-de-cumpleanos/): Crea un poema de cumpleaños con tarta, globos y confeti. Con rimas y versos para empezar. Envíalo como enlace, tarjeta o vídeo.
+- [Crear un poema de amor](https://aalsmeer.lol/es/poema-de-amor/): Escribe un poema de amor para San Valentín, una boda o un martes cualquiera. Con rimas y corazones. Solo quien tiene el enlace puede leerlo.
+- [Crear un poema para dar las gracias](https://aalsmeer.lol/es/poema-de-agradecimiento/): Da las gracias con un poema tuyo. Con flores, mariposas y rimas. Para el Día de la Madre, un profesor, los vecinos o una compañera.
+- [Crear un poema de Año Nuevo](https://aalsmeer.lol/es/poema-de-ano-nuevo/): Desea feliz año con un poema tuyo. Con fuegos artificiales, rimas y versos para empezar. Compártelo a medianoche.
+- [Crear un poema para dormir](https://aalsmeer.lol/es/poema-para-dormir/): Crea un poema para dormir con el nombre de tu hijo o hija. Con luna, estrellas y una nana. El móvil lo lee, también sin internet.
+- [Crear un poema de recuerdo](https://aalsmeer.lol/es/poema-para-difuntos/): Escribe un poema en memoria de alguien. Con un diseño tranquilo, una vela, luces suaves y versos para empezar. Para una tarjeta o una despedida.
+- [Crear un poema de San Nicolás](https://aalsmeer.lol/es/poema-de-san-nicolas/): Crea un poema de San Nicolás en pocos minutos. Con rimas, versos para empezar y un código QR para el regalo. Gratis y sin cuenta.
+- [Diccionario de rimas](https://aalsmeer.lol/es/diccionario-de-rimas/): Escribe una palabra y mira al momento qué rima con ella. Diccionario de rimas gratis para poemas, tarjetas y canciones. También sin internet.

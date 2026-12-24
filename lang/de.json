@@ -3,25 +3,23 @@
  "locale": "de_DE",
  "path": "de/",
  "example": "weihnachtsmann",
- "title": "Digitales Gedicht erstellen, kostenlos | Gedichtemacher",
- "desc": "Mach aus deinem Gedicht eine bewegte Seite, zu Weihnachten, zum Geburtstag oder aus Liebe. Die Bilder kommen von selbst. Per Link oder QR-Code verschenken.",
+ "title": "Gedicht schreiben mit Reimhilfe | Gedichte-Macher",
+ "desc": "Schreib ein Gedicht zu Weihnachten, zum Geburtstag oder für die Liebe. Mit Reimwörterbuch, bewegten Zeichnungen und QR-Code fürs Geschenk. Ohne Konto.",
  "ui": {
   "brand": "Gedichtemacher",
-  "navMake": "Erstellen",
-  "navExamples": "Beispiele",
+  "navMake": "Schreiben",
   "navHelp": "Hilfe",
-  "navPoem": "Das Weihnachtsgedicht",
   "menu": "Menü",
   "language": "Sprache",
   "head": "Mach ein Gedicht zum Verschenken",
-  "lead": "Tippe oder füge deinen Text ein. Bilder, Stimmung und Großbuchstaben kommen von selbst.",
+  "lead": "Schreib Zeile für Zeile und bekomm passende Reime dazu. Jeder Vers erhält eine Zeichnung, die sich bewegt. Verschenk es als Link, Karte, Film oder QR-Code auf dem Geschenk.",
   "poem": "Dein Gedicht",
   "hint": "Lass eine Zeile leer für einen neuen Bildschirm. Lange Texte werden für dich aufgeteilt.",
   "example": "Mit diesem Beispiel beginnen",
   "load": "Gespeichertes Gedicht öffnen",
   "clear": "Leeren",
   "title": "Titel",
-  "to": "Für wen?",
+  "to": "Für",
   "closing": "Gruß",
   "name": "Von",
   "wrap": "Als Geschenk einpacken. Ein Tippen reißt das Papier auf.",
@@ -68,11 +66,7 @@
   "cut": "Das sind {n} Bildschirme. Nur die ersten {max} passen hinein.",
   "fix": "Herausnehmen",
   "fixed": "Repariert.",
-  "exHead": "Beispiele für den Anfang",
-  "exLead": "Such dir eins aus und mach es zu deinem.",
   "useIt": "Dieses Gedicht nehmen",
-  "drawHead": "80 Bilder, die deine Wörter erkennen",
-  "drawLead": "Schreib Hund und da sitzt ein Hund. Schreib Weihnachten und die Glocken schwingen. Das klappt in fünf Sprachen.",
   "faqHead": "Fragen",
   "foot": "Kostenlos und gemeinfrei: Alle dürfen alles damit machen. Kein Konto, keine Werbung, keine Cookies.",
   "code": "Code auf GitHub",
@@ -93,32 +87,319 @@
    "threat": "Eine Drohung darf nicht in ein Gedicht",
    "terror": "Hass und Gewalt dürfen nicht in ein Gedicht",
    "adult": "Inhalte ab 18 dürfen nicht in ein Gedicht"
-  }
+  },
+  "navStart": "Start",
+  "navIdeas": "Ideen",
+  "navRhyme": "Reime",
+  "navMine": "Meine Gedichte",
+  "tabMine": "Meine",
+  "install": "App installieren",
+  "tryLabel": "Probier es. Schreib einen Satz über jemanden:",
+  "tryText": "Mein Hund will auch ein Stück Kuchen",
+  "tryGo": "Mach ein Gedicht daraus",
+  "seeOne": "Beispiel ansehen",
+  "again": "Weiter mit „{title}“",
+  "occHead": "Wofür ist es?",
+  "occLead": "Such dir eine Stimmung aus, dann kann es losgehen.",
+  "howHead": "In drei Schritten fertig",
+  "how": [
+   [
+    "Such den Anlass aus",
+    "Weihnachten, Geburtstag, Hochzeit oder einfach so. Farben, Zeichnungen und Musik passen sich an."
+   ],
+   [
+    "Schreib mit Hilfe",
+    "Eine oder zwei Zeilen pro Bild. Du siehst sofort, was sich reimt und wie viele Silben deine Zeile hat. Fällt dir nichts ein? Lass dir eine erste Zeile geben."
+   ],
+   [
+    "Verschenk es",
+    "Das Gedicht steckt im Link selbst. Druck den QR-Code für das Geschenk, oder schick den Link in einer Nachricht."
+   ]
+  ],
+  "giveHead": "Sechs Arten, es zu verschenken",
+  "gives": [
+   [
+    "Link",
+    "Läuft auf jedem Handy. Niemand muss etwas installieren."
+   ],
+   [
+    "QR-Code",
+    "Kleb ihn aufs Geschenk. Scannen, und das Papier reißt auf."
+   ],
+   [
+    "Karte",
+    "Ein Blatt drucken, zweimal falten, fertig ist die Karte."
+   ],
+   [
+    "Film",
+    "Für die Story oder den Gruppenchat, auf Wunsch mit Musik."
+   ],
+   [
+    "Bild",
+    "Das ganze Gedicht auf einem langen Bild."
+   ],
+   [
+    "NFC-Sticker",
+    "Handy an den Sticker halten, und das Gedicht geht auf."
+   ]
+  ],
+  "factsHead": "Es gehört allen",
+  "facts": [
+   [
+    "Dein Gedicht bleibt deins",
+    "Es gibt keine Datenbank. Was du schreibst, steht in deinem Browser und in dem Link, den du teilst."
+   ],
+   [
+    "Kostenlos, ohne Kleingedrucktes",
+    "Kein Konto, keine Werbung, keine Cookies. Der Code ist gemeinfrei, jeder darf alles damit machen."
+   ],
+   [
+    "Läuft auch im Zug",
+    "Nach dem ersten Besuch geht alles ohne Internet, auch die Reimwörterbücher in fünf Sprachen."
+   ]
+  ],
+  "goHead": "Für wen schreibst du heute?",
+  "go": "Gedicht beginnen",
+  "stepBy": "Schritt für Schritt",
+  "allAt": "Alles auf einmal",
+  "steps": [
+   "Stimmung",
+   "Für wen",
+   "Schreiben",
+   "Fertig machen",
+   "Schenken"
+  ],
+  "s1": "Wofür ist es?",
+  "s2": "Für wen ist es?",
+  "s2hint": "Der Name kommt auf die erste Seite. Du kannst das auch auslassen.",
+  "s3": "Schreib dein Gedicht",
+  "s4": "Mach es fertig",
+  "s5": "Verschenk es",
+  "next": "Weiter",
+  "prev": "Zurück",
+  "per": "Zeilen pro Bild",
+  "counts": [
+   "1 Zeile",
+   "2 Zeilen",
+   "4 Zeilen"
+  ],
+  "line": "Zeile {n}",
+  "verse": "Vers {n}",
+  "nextVerse": "Nächster Vers",
+  "done": "Fertig",
+  "earlier": "Nach vorn",
+  "later": "Nach hinten",
+  "remove": "Diesen Vers löschen",
+  "removed": "Vers gelöscht.",
+  "first1": "Schreib hier deine erste Zeile",
+  "rhymesWith": "Reimt sich auf „{w}“",
+  "rhymeOk": "„{a}“ reimt sich auf „{b}“. Schön.",
+  "rhymeFew": "Auf „{w}“ reimt sich fast nichts. Ende lieber mit einem anderen Wort.",
+  "rhymeMany": "Auf „{w}“ reimen sich {n} Wörter. Gute Wahl.",
+  "rhymeTip": "Beende die Zeile mit einem Wort, auf das sich viel reimt.",
+  "near": "Fast ein Reim",
+  "rhymeLoad": "Das Reimwörterbuch ist unterwegs",
+  "rhymeFail": "Das Reimwörterbuch fehlt noch. Dafür braucht es einmal Internet.",
+  "more": "Mehr zeigen",
+  "syll": "Silben",
+  "stuck": "Fällt dir nichts ein?",
+  "opener": "Gib mir eine erste Zeile",
+  "couplet": "Gib mir einen ganzen Vers",
+  "ai": "Frag deine KI",
+  "aiCopied": "Die Frage ist kopiert. Füg sie in deine KI ein und die Antwort hier in eine Zeile.",
+  "aiPrompt": "Schreib ein Gedicht auf Deutsch. Anlass: {occasion}. Für: {to}. Frag mich zuerst nach drei Dingen über diese Person und warte auf meine Antwort. Schreib dann 5 Verse mit je 2 Zeilen, die sich reimen, mit ungefähr gleich vielen Silben pro Zeile und einer leeren Zeile zwischen den Versen. Gib mir nur das Gedicht, ohne Titel und ohne Erklärung.",
+  "drawing": "Zeichnung",
+  "allDrawings": "Alle Zeichnungen",
+  "addVerse": "Noch ein Vers",
+  "font": "Schrift",
+  "fonts": {
+   "book": "Buch",
+   "hand": "Feder",
+   "play": "Verspielt",
+   "fairy": "Märchen",
+   "type": "Schreibmaschine"
+  },
+  "music": "Mit Spieluhr. Sie beginnt nach einem Tippen.",
+  "extras": "Extras",
+  "titles": {
+   "christmas": [
+    "Frohe Weihnachten, {to}",
+    "Frohe Weihnachten"
+   ],
+   "sinterklaas": [
+    "Für {to}, vom Nikolaus",
+    "Ein Brief vom Nikolaus"
+   ],
+   "birthday": [
+    "Alles Gute, {to}",
+    "Alles Gute zum Geburtstag"
+   ],
+   "love": [
+    "Für {to}, mit Liebe",
+    "Für dich"
+   ],
+   "night": [
+    "Schlaf gut, {to}",
+    "Gute Nacht"
+   ],
+   "spring": [
+    "Danke, {to}",
+    "Ein Blumenstrauß für dich"
+   ],
+   "newyear": [
+    "Frohes neues Jahr, {to}",
+    "Frohes neues Jahr"
+   ],
+   "memory": [
+    "Für {to}",
+    "Für immer bei uns"
+   ]
+  },
+  "greets": [
+   "Alles Liebe von",
+   "Herzliche Grüße von",
+   "Einen dicken Kuss von",
+   "Dein"
+  ],
+  "ideas": "Ideen",
+  "giveLink": "Link",
+  "giveCode": "QR-Code",
+  "giveCard": "Karte",
+  "givePicture": "Bild",
+  "giveFilm": "Film",
+  "giveTag": "NFC-Sticker",
+  "giveFile": "Datei",
+  "printCode": "QR-Code drucken",
+  "cardHow": "Druck ein A4-Blatt mit 100 % und ohne Rand. Falte die obere Hälfte nach hinten, danach die linke Hälfte nach hinten. Vorn ist das Deckblatt, innen das Gedicht und hinten der QR-Code.",
+  "saveCard": "Karte drucken",
+  "cardLong": "Auf eine Karte passen {n} Verse. Der Rest steckt hinter dem QR-Code.",
+  "pictureHow": "Das ganze Gedicht auf einem langen Bild.",
+  "savePicture": "Bild speichern",
+  "sendPicture": "Bild teilen",
+  "filmHow": "Wir spielen dein Gedicht ab und nehmen es auf. Das dauert {n} Sekunden. Lass diese Seite so lange offen.",
+  "makeFilm": "Film machen",
+  "filming": "Noch {n} Sekunden",
+  "filmReady": "Dein Film ist fertig.",
+  "saveFilm": "Film speichern",
+  "sendFilm": "Film teilen",
+  "filmMusic": "Mit Musik",
+  "noFilm": "Dieser Browser kann keinen Film aufnehmen. Ein aktueller Chrome, Edge, Firefox oder Safari kann es.",
+  "stopFilm": "Stopp",
+  "tagHow": "Ein leerer NFC-Sticker kostet nur ein paar Cent. Tippe auf den Knopf und halte dein Handy an den Sticker.",
+  "writeTag": "Auf Sticker schreiben",
+  "tagHold": "Halte den Sticker jetzt an dein Handy",
+  "tagDone": "Geschafft. Halte ein Handy an den Sticker, um es zu testen.",
+  "tagFail": "Das hat nicht geklappt. Ist NFC an, und ist der Sticker groß genug? Dieses Gedicht braucht {n} Bytes.",
+  "mineHead": "Meine Gedichte",
+  "mineLead": "Sie speichern sich selbst, nur auf diesem Gerät. Sichere ab und zu eine Datei als Kopie.",
+  "newPoem": "Neues Gedicht",
+  "openIt": "Öffnen",
+  "copyIt": "Kopieren",
+  "del": "Löschen",
+  "deleted": "Gedicht gelöscht.",
+  "empty": "Hier stehen bald deine Gedichte. Du musst nichts speichern.",
+  "backup": "Alle als Datei sichern",
+  "restore": "Datei öffnen",
+  "restored": "{n} Gedichte hinzugefügt.",
+  "untitled": "Noch ohne Titel",
+  "isOpen": "Daran schreibst du gerade",
+  "copyName": "{title} (Kopie)",
+  "appHead": "Leg es zu deinen Apps",
+  "appLead": "Dann öffnet es sich im eigenen Fenster und läuft ohne Internet.",
+  "appHow": {
+   "ready": "Ein Tippen genügt.",
+   "ios": "Tippe in Safari auf Teilen und wähle „Zum Home-Bildschirm“.",
+   "mac": "Wähle in Safari Ablage und dann „Zum Dock hinzufügen“.",
+   "firefoxWin": "Klick in Firefox auf den App-Knopf in der Adressleiste, neben dem Stern.",
+   "firefoxAndroid": "Tippe in Firefox auf die drei Punkte und wähle „App zum Startbildschirm hinzufügen“.",
+   "android": "Tippe auf die drei Punkte deines Browsers und wähle „Zum Startbildschirm hinzufügen“.",
+   "other": "Öffne diese Seite in Chrome, Edge oder Safari, um sie als App zu behalten.",
+   "done": "Es liegt schon bei deinen Apps."
+  },
+  "offline": "Du bist offline. Alles läuft weiter.",
+  "fresh": "Es gibt eine neue Version.",
+  "reload": "Neu laden",
+  "canHead": "Das kann dein Browser",
+  "canLead": "Nicht jeder Browser kann alles. Was hier fehlt, lassen wir in den Menüs weg.",
+  "can": {
+   "offline": "Ohne Internet arbeiten",
+   "share": "Mit deinen anderen Apps teilen",
+   "files": "Bilder und Filme direkt teilen",
+   "film": "Einen Film aus deinem Gedicht machen",
+   "voice": "Gedichte vorlesen",
+   "awake": "Bildschirm beim Vorlesen anlassen",
+   "float": "Vorschau im eigenen Fenster",
+   "tag": "NFC-Sticker beschreiben",
+   "install": "Mit einem Knopf installieren"
+  },
+  "yes": "Ja",
+  "no": "Nein",
+  "rhymeHead": "Reimwörterbuch",
+  "rhymeLead": "Tipp ein Wort ein und sieh, was sich darauf reimt. Die häufigsten Wörter stehen vorn.",
+  "rhymeWord": "Wort",
+  "rhymeIn": "Sprache",
+  "rhymeNo": "Nichts gefunden, was sich auf „{w}“ reimt. Versuch ein anderes Wort.",
+  "syllable": "1 Silbe",
+  "syllables": "{n} Silben",
+  "guess": "„{w}“ kennen wir nicht, aber es klingt wie „{like}“.",
+  "wordCopied": "„{w}“ kopiert",
+  "wordAdded": "„{w}“ steht in deinem Gedicht",
+  "ideasHead": "Ideen für den Anfang",
+  "ideasLead": "Nimm ein ganzes Gedicht und mach es zu deinem, oder such dir einzelne Verse aus.",
+  "loose": "Einzelne Verse",
+  "addIt": "Hinzufügen",
+  "added": "In deinem Gedicht.",
+  "readMore": "Mehr über {name}",
+  "whole": "Ganze Gedichte",
+  "float": "Eigenes Fenster",
+  "drop": "Loslassen zum Öffnen",
+  "legend": "Dein Gedicht auf einem Handy",
+  "sections": [
+   "Text",
+   "Aussehen",
+   "Zeichnungen"
+  ],
+  "tips": "Tipps",
+  "verses": "Verse zum Verwenden",
+  "exampleHead": "Ein Beispiel",
+  "startWith": "Mit diesem Gedicht beginnen",
+  "others": "Weitere Anlässe",
+  "home": "Start",
+  "popular": "Oft gesucht",
+  "rhymeCta": "Mach ein Gedicht damit",
+  "cardScan": "Scan mich, dann wird das Gedicht lebendig",
+  "filmFast": "Dein Film wird {n} Sekunden lang. Das Erstellen geht meist schneller.",
+  "filmVoice": "Mit Vorlesestimme. Die Stimme wird einmal geladen, {n} MB.",
+  "voiceLoad": "Die Stimme übt dein Gedicht"
  },
  "faq": [
   [
    "Wie mache ich ein digitales Gedicht?",
-   "Tippe oder füge deinen Text ein und lass zwischen den Strophen eine Zeile leer. Jede Strophe bekommt einen eigenen Bildschirm mit einem passenden Bild. Fertig? Teile den Link."
+   "Such den Anlass aus, schreib pro Bild eine oder zwei Zeilen und wähl eine Zeichnung. Beim Tippen bekommst du Reime. Hast du schon einen Text? Füg ihn auf einmal ein, dann wird er von selbst aufgeteilt."
   ],
   [
    "Wie kommt ein Gedicht auf ein Geschenk?",
-   "Wähle „Gedicht verschenken“ und speichere den QR-Code. Drucke ihn aus und klebe ihn auf das Geschenk. Wer ihn mit dem Handy scannt, sieht das Gedicht."
+   "Wähl „Gedicht verschenken“ und dann QR-Code. Druck ihn und kleb ihn auf das Geschenk. Wer ihn mit dem Handy scannt, sieht das Gedicht."
+  ],
+  [
+   "Wie funktioniert das Reimwörterbuch?",
+   "Es sucht nach Klang, auf Deutsch, Englisch, Niederländisch, Französisch und Spanisch. Die häufigsten Wörter stehen vorn. Nach dem ersten Besuch geht es auch ohne Internet."
   ],
   [
    "Ist es kostenlos?",
-   "Ja, ganz. Du brauchst kein Konto und es gibt keine Werbung."
+   "Ja, ganz. Es gibt kein Konto und keine Werbung."
   ],
   [
    "Wo wird mein Gedicht gespeichert?",
-   "Nirgends im Internet. Das ganze Gedicht steckt im Link selbst. Nur wer den Link hat, kann es lesen."
+   "In deinem Browser und in dem Link, den du teilst. Es gibt keine Datenbank. Nur wer den Link hat, kann es lesen."
   ],
   [
    "Kann ich mein Gedicht später ändern?",
-   "Ja. Es bleibt in deinem Browser, und du kannst es als Datei speichern. Nach einer Änderung bekommst du einen neuen Link."
+   "Ja, du findest es unter „Meine Gedichte“. Nach einer Änderung bekommst du einen neuen Link. Der alte Link zeigt weiter die alte Fassung."
   ],
   [
    "Kann das Gedicht vorgelesen werden?",
-   "Ja. Tippe im Gedicht auf die Abspieltaste. Dein Handy liest es vor und blättert mit."
+   "Ja. Tippe im Gedicht auf Abspielen. Dein Handy liest es vor und blättert mit, auf Wunsch mit der Spieluhr im Hintergrund."
   ]
  ],
  "poems": [
@@ -304,5 +585,338 @@
    "closing": "Wir vermissen dich,",
    "name": "wir alle"
   }
- ]
+ ],
+ "lines": {
+  "christmas": [
+   [
+    "Der Baum ist bunt, die Kerzen brennen",
+    "Man hört die Kinder fröhlich rennen"
+   ],
+   [
+    "Das Rentier wartet schon im Schnee",
+    "Und träumt von einer Tasse Tee"
+   ],
+   [
+    "Es duftet süß im ganzen Haus",
+    "Wir packen die Geschenke aus"
+   ],
+   [
+    "Die Glocken klingen durch die Nacht",
+    "Der Schneemann steht davor und lacht"
+   ],
+   [
+    "Am Fenster tanzt ein weißer Stern",
+    "Ich hab dich heute doppelt gern"
+   ],
+   [
+    "Komm, setz dich her, die Stube ist warm",
+    "Und nimm mich einmal in den Arm"
+   ]
+  ],
+  "sinterklaas": [
+   [
+    "Der Nikolaus stapft durch den Schnee",
+    "Und trinkt bei euch noch einen Tee"
+   ],
+   [
+    "Die Stiefel stehen blank im Flur",
+    "Vom Nikolaus fehlt noch jede Spur"
+   ],
+   [
+    "Er schaut ins dicke Buch hinein",
+    "Und liest: Du sollst heut fröhlich sein"
+   ],
+   [
+    "Sein Pferd bekommt ein Stück vom Brot",
+    "Und seine Nase ist ganz rot"
+   ],
+   [
+    "Ein Sack voll Nüsse, schwer und rund",
+    "Und Schokolade, süß und bunt"
+   ],
+   [
+    "Er kennt dich gut, er kennt dich lang",
+    "Und hört so gerne deinen Gesang"
+   ]
+  ],
+  "birthday": [
+   [
+    "Heut bist du König, den ganzen Tag",
+    "Und jeder bringt dir, was er mag"
+   ],
+   [
+    "Die Torte wartet, die Kerzen auch",
+    "Und alle wollen ein Stück für den Bauch"
+   ],
+   [
+    "Wir singen laut, wir singen schief",
+    "So lang, bis auch der Nachbar rief"
+   ],
+   [
+    "Ein Jahr mehr, das steht dir gut",
+    "Dazu gehört ein Partyhut"
+   ],
+   [
+    "Pack aus, pack aus, mach alles auf",
+    "Da klebt noch eine Schleife drauf"
+   ],
+   [
+    "Wir tanzen, bis der Morgen lacht",
+    "Und essen Kuchen um Mitternacht"
+   ]
+  ],
+  "love": [
+   [
+    "Mein Herz macht einen Purzelbaum",
+    "Mit dir ist jeder Tag ein Traum"
+   ],
+   [
+    "Zwei Tassen Kaffee, ein Stück vom Glück",
+    "Ich schau dich an, du schaust zurück"
+   ],
+   [
+    "Ob Regen fällt, ob Sonne scheint",
+    "Am schönsten ist es doch vereint"
+   ],
+   [
+    "Ich geh mit dir durch jeden Sturm",
+    "Und auf den allerhöchsten Turm"
+   ],
+   [
+    "Du bist mein Stern in jeder Nacht",
+    "Ich hab so oft an dich gedacht"
+   ],
+   [
+    "Und werd ich alt, und wirst du grau",
+    "Ich lieb dich immer noch, genau"
+   ]
+  ],
+  "night": [
+   [
+    "Der Mond schaut leise bei dir rein",
+    "Und will dein kleiner Wächter sein"
+   ],
+   [
+    "Die Eule ruft, der Tag ist aus",
+    "Und Sterne leuchten überm Haus"
+   ],
+   [
+    "Dein Bär liegt weich in deinem Arm",
+    "Die Decke hält euch beide warm"
+   ],
+   [
+    "Du fliegst im Traum auf einem Stern",
+    "Und siehst die Welt von ganz, ganz fern"
+   ],
+   [
+    "Mach deine müden Augen zu",
+    "Jetzt geben auch die Schafe Ruh"
+   ],
+   [
+    "Der Wind singt dir ein Schlaflied vor",
+    "Ganz sanft und leise in dein Ohr"
+   ]
+  ],
+  "spring": [
+   [
+    "Die Bienen summen, der Himmel ist blau",
+    "Und auf der Wiese glänzt der Tau"
+   ],
+   [
+    "Danke für alles, was du gibst",
+    "Und dass du mich so herzlich liebst"
+   ],
+   [
+    "Ein Schmetterling setzt sich ans Haus",
+    "Und bringt dir diesen Blumenstrauß"
+   ],
+   [
+    "Du hast getröstet und gelacht",
+    "Und Pausenbrote mir gemacht"
+   ],
+   [
+    "Die Vögel singen dir ein Lied",
+    "Weil dieser Tag für dich geschieht"
+   ],
+   [
+    "Die Tulpen konnten kaum noch warten",
+    "Jetzt blühen sie in deinem Garten"
+   ]
+  ],
+  "newyear": [
+   [
+    "Um Mitternacht, da knallt es laut",
+    "Und jeder in den Himmel schaut"
+   ],
+   [
+    "Das alte Jahr zieht leise aus",
+    "Das neue klopft schon an dein Haus"
+   ],
+   [
+    "Ich wünsch dir Zeit, ich wünsch dir Glück",
+    "Und manchmal auch ein Kuchenstück"
+   ],
+   [
+    "Stoß an mit mir, das Glas ist voll",
+    "Ich glaub, das neue Jahr wird toll"
+   ],
+   [
+    "Das neue Jahr soll fröhlich sein",
+    "Mit Freunden, Lachen, Sonnenschein"
+   ],
+   [
+    "Raketen steigen, hell und weit",
+    "Willkommen in der neuen Zeit"
+   ]
+  ],
+  "memory": [
+   [
+    "Dein Platz ist leer, es ist so still",
+    "Weil jeder an dich denken will"
+   ],
+   [
+    "Die Blätter fallen, sanft und sacht",
+    "Wir haben still an dich gedacht"
+   ],
+   [
+    "Ein Lied, ein Duft, ein altes Bild",
+    "Und die Erinnerung wird mild"
+   ],
+   [
+    "Du hast uns so viel mitgegeben",
+    "Und bleibst ein Teil von unserm Leben"
+   ],
+   [
+    "Die Kerze brennt, ein kleines Licht",
+    "Vergessen werden wir dich nicht"
+   ],
+   [
+    "Am Himmel steht ein heller Stern",
+    "Du bist uns nah und doch so fern"
+   ]
+  ]
+ },
+ "occasions": {
+  "christmas": {
+   "slug": "weihnachtsgedicht",
+   "title": "Weihnachtsgedicht schreiben, kostenlos mit Reimhilfe",
+   "desc": "Schreib ein Weihnachtsgedicht mit Reimhilfe und verschick es als bewegte Karte. Mit Versen zum Anfangen, Schnee und Spieluhr. Ohne Konto.",
+   "h1": "Weihnachtsgedicht schreiben",
+   "intro": "Eine Weihnachtskarte mit eigenem Gedicht bleibt bis Februar stehen. Zwei oder drei kurze Verse reichen. Nenn etwas, das ihr dieses Jahr zusammen erlebt habt, dann gehört es gleich euch.",
+   "tips": [
+    "Denk an Düfte und Geräusche: Tanne, Kerzenwachs, knirschender Schnee. Das klingt wärmer als „frohes Fest“.",
+    "Schreib an eine Person, auch wenn die Karte an die ganze Familie geht.",
+    "Druck es als Karte und stell sie beim Weihnachtsessen neben den Teller."
+   ]
+  },
+  "birthday": {
+   "slug": "geburtstagsgedicht",
+   "title": "Geburtstagsgedicht schreiben, lustig oder lieb",
+   "desc": "Schreib ein Geburtstagsgedicht mit Torte, Ballons und Konfetti. Mit Reimen und Versen zum Anfangen. Als Link, Karte oder Film verschenken.",
+   "h1": "Geburtstagsgedicht schreiben",
+   "intro": "Ein Gedicht ist das einzige Geschenk, das sonst niemand gekauft hat. Fang mit dem Alter an oder mit einem typischen Spruch, und dann kommt die Torte.",
+   "tips": [
+    "Ein Witz übers Älterwerden ist erlaubt, wenn danach etwas Nettes kommt.",
+    "Nimm am Zeilenende leichte Reime: Auf „Jahr“, „Tag“ und „dir“ reimt sich viel.",
+    "Pack es ein: Das Gedicht geht erst auf, wenn man auf die Schleife tippt."
+   ]
+  },
+  "love": {
+   "slug": "liebesgedicht",
+   "title": "Liebesgedicht schreiben für den liebsten Menschen",
+   "desc": "Schreib ein Liebesgedicht zum Valentinstag, zur Hochzeit oder einfach so. Mit Reimhilfe und Herzen. Nur wer den Link hat, kann es lesen.",
+   "h1": "Liebesgedicht schreiben",
+   "intro": "Große Worte braucht es nicht. Das schönste Liebesgedicht handelt von etwas Kleinem, das nur ihr zwei kennt: wie der andere Kaffee kocht oder unter der Dusche singt.",
+   "tips": [
+    "Wähl eine Erinnerung und bleib dabei. Das berührt mehr als alles auf einmal.",
+    "Lies es laut. Wenn du stolperst, ist die Zeile zu lang.",
+    "Zur Hochzeit: Bitte ein paar Gäste um je einen Vers."
+   ]
+  },
+  "spring": {
+   "slug": "dankesgedicht",
+   "title": "Dankesgedicht für Mama, Lehrer oder Freunde",
+   "desc": "Sag Danke mit einem eigenen Gedicht. Mit Blumen, Schmetterlingen und Reimhilfe. Für Muttertag, Lehrer, Nachbarn oder Kollegen.",
+   "h1": "Dankesgedicht schreiben",
+   "intro": "Danke sagen dauert eine Sekunde, ein Gedicht bleibt. Schreib auf, was jemand für dich getan hat und was es dir bedeutet. Mehr braucht es nicht.",
+   "tips": [
+    "Werd konkret: nicht „deine Hilfe“, sondern „wie du im Regen mein Rad geflickt hast“.",
+    "Für die Lehrerin oder den Lehrer: Jedes Kind denkt sich eine Zeile aus.",
+    "Häng den QR-Code mit einem Band an einen Blumenstrauß."
+   ]
+  },
+  "newyear": {
+   "slug": "neujahrsgedicht",
+   "title": "Neujahrsgedicht schreiben und verschicken",
+   "desc": "Wünsch allen ein frohes neues Jahr mit einem eigenen Gedicht. Mit Feuerwerk, Reimhilfe und Versen zum Anfangen. Um Mitternacht teilen.",
+   "h1": "Neujahrsgedicht schreiben",
+   "intro": "Um Mitternacht schicken alle dieselbe Nachricht. Ein Gedicht wird gelesen. Schreib es jetzt schon, heb den Link auf und teil ihn um zwölf.",
+   "tips": [
+    "Schau einen Vers zurück und zwei Verse nach vorn.",
+    "Wünsch etwas, das man sich vorstellen kann: ein langes Frühstück, ein Meer ohne Wind.",
+    "Mach einen Film daraus für deine Story."
+   ]
+  },
+  "night": {
+   "slug": "gutenachtgedicht",
+   "title": "Gutenachtgedicht für dein Kind, zum Vorlesen",
+   "desc": "Mach ein Gutenachtgedicht mit dem Namen deines Kindes. Mit Mond, Sternen und Schlaflied. Das Handy liest es vor, auch ohne Internet.",
+   "h1": "Gutenachtgedicht schreiben",
+   "intro": "Ein Gutenachtgedicht mit vier Zeilen wird schnell zum Ritual. Lass das Kuscheltier mitspielen, nenn das Bett, das Fenster, den Mond. Und ende jeden Abend mit derselben Zeile.",
+   "tips": [
+    "Kurze Zeilen und weiche Klänge: Schlaf, Mond, leise, Traum.",
+    "Schalt die Spieluhr ein, dann hörst du das Wiegenlied von Brahms.",
+    "Du bist unterwegs? Schick es als Link kurz vor dem Schlafengehen."
+   ]
+  },
+  "memory": {
+   "slug": "trauergedicht",
+   "title": "Trauergedicht schreiben für Karte oder Abschied",
+   "desc": "Schreib ein Gedicht zum Gedenken. Ruhig gestaltet, mit Kerze und sanften Lichtern und mit Versen zum Anfangen. Für eine Karte oder den Abschied.",
+   "h1": "Trauergedicht schreiben",
+   "intro": "Du musst niemanden trösten. Schreib auf, was dir fehlt: ein Stuhl, eine Stimme, der immer gleiche Witz. Ein paar ehrliche Zeilen sagen mehr als ein langes Gedicht.",
+   "tips": [
+    "Schreib an den Menschen, der fehlt, mit „du“. Das macht ihn nah.",
+    "Es muss sich nicht reimen. Eine Zeile darf allein stehen.",
+    "Druck es als Karte mit dem QR-Code hinten, damit die Familie es behalten kann."
+   ]
+  },
+  "sinterklaas": {
+   "slug": "nikolausgedicht",
+   "title": "Nikolausgedicht schreiben, kostenlos mit Reimhilfe",
+   "desc": "Schreib ein Nikolausgedicht in ein paar Minuten. Mit Reimen, Versen zum Anfangen und QR-Code für den Stiefel. Kostenlos und ohne Konto.",
+   "h1": "Nikolausgedicht schreiben",
+   "intro": "Am 6. Dezember steht der Stiefel vor der Tür, und ein Gedicht vom Nikolaus gehört hinein. Such dir eine Zeile aus, füg etwas hinzu, das nur eure Familie weiß, und lass die Reime den Rest machen.",
+   "tips": [
+    "Fang mit etwas an, das alle kennen: ein Hobby, eine Panne, ein Lieblingsspruch.",
+    "Verrat das Geschenk nicht, aber gib in den letzten zwei Zeilen einen Hinweis.",
+    "Neck mit Liebe, und ende immer mit einem Lob."
+   ]
+  }
+ },
+ "rhyme": {
+  "slug": "reimwoerterbuch",
+  "title": "Reimwörterbuch: schnell einen Reim finden, kostenlos",
+  "desc": "Wort eintippen und sofort sehen, was sich darauf reimt. Kostenloses deutsches Reimwörterbuch für Gedichte, Karten und Lieder. Läuft auch offline.",
+  "h1": "Reimwörterbuch",
+  "intro": "Es sucht nach Klang, nicht nach Schreibweise: Auf „Hund“ reimt sich auch „bunt“, auf „Rad“ auch „Staat“. Die häufigsten Wörter stehen vorn, so findest du schnell etwas, das man wirklich sagt.",
+  "words": [
+   "Herz",
+   "Liebe",
+   "dich",
+   "schön",
+   "Leben",
+   "Zeit",
+   "Jahr",
+   "Nacht",
+   "Tag",
+   "Freund",
+   "Haus",
+   "Glück",
+   "Mama",
+   "Traum",
+   "Welt",
+   "Kind"
+  ]
+ }
 }

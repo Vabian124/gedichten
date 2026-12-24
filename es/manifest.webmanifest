@@ -1,13 +1,24 @@
 {
+ "id": "/es/",
  "name": "Taller de poemas",
  "short_name": "Taller de poemas",
- "description": "Convierte tu poema en una página con movimiento para Navidad, un cumpleaños o el amor. Los dibujos llegan solos. Regálalo con un enlace o un código QR.",
+ "description": "Crea un poema para Navidad, un cumpleaños o tu amor. Con diccionario de rimas, dibujos que se mueven y código QR para el regalo. Gratis y sin cuenta.",
  "lang": "es",
- "start_url": "./",
+ "dir": "ltr",
+ "start_url": "./#start",
  "scope": "../",
  "display": "standalone",
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
  "background_color": "#081522",
  "theme_color": "#081522",
+ "categories": [
+  "lifestyle",
+  "entertainment",
+  "education"
+ ],
  "icons": [
   {
    "src": "../img/icon-192.png",
@@ -20,6 +31,76 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "../img/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
- ]
+ ],
+ "screenshots": [
+  {
+   "src": "../img/screen-narrow.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Escribe tu poema"
+  },
+  {
+   "src": "../img/screen-wide.jpg",
+   "sizes": "1600x1000",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Crea un poema para regalar"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Poema nuevo",
+   "url": "./#new=1",
+   "icons": [
+    {
+     "src": "../img/cut-pen.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Diccionario de rimas",
+   "url": "./#rhymes",
+   "icons": [
+    {
+     "src": "../img/cut-rhyme.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Mis poemas",
+   "url": "./#poems",
+   "icons": [
+    {
+     "src": "../img/cut-saved.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "./shared",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "title": "title",
+   "text": "text"
+  }
+ },
+ "launch_handler": {
+  "client_mode": "navigate-existing"
+ },
+ "handle_links": "preferred"
 }

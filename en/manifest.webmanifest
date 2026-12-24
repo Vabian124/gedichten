@@ -1,13 +1,24 @@
 {
+ "id": "/en/",
  "name": "Poem Maker",
  "short_name": "Poem Maker",
- "description": "Turn your poem into a page that moves, for Christmas, a birthday or love. Type your text, the drawings come by themselves. Give it with a link or QR code.",
+ "description": "Make a poem for Christmas, a birthday or someone you love. With a rhyming dictionary, drawings that move and a QR code for the present. No account.",
  "lang": "en",
- "start_url": "./",
+ "dir": "ltr",
+ "start_url": "./#start",
  "scope": "../",
  "display": "standalone",
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
  "background_color": "#081522",
  "theme_color": "#081522",
+ "categories": [
+  "lifestyle",
+  "entertainment",
+  "education"
+ ],
  "icons": [
   {
    "src": "../img/icon-192.png",
@@ -20,6 +31,76 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "../img/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
- ]
+ ],
+ "screenshots": [
+  {
+   "src": "../img/screen-narrow.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Write your poem"
+  },
+  {
+   "src": "../img/screen-wide.jpg",
+   "sizes": "1600x1000",
+   "type": "image/jpeg",
+   "form_factor": "wide",
+   "label": "Make a poem to give away"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "New poem",
+   "url": "./#new=1",
+   "icons": [
+    {
+     "src": "../img/cut-pen.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Rhyming dictionary",
+   "url": "./#rhymes",
+   "icons": [
+    {
+     "src": "../img/cut-rhyme.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "My poems",
+   "url": "./#poems",
+   "icons": [
+    {
+     "src": "../img/cut-saved.png",
+     "sizes": "96x96",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "./shared",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "title": "title",
+   "text": "text"
+  }
+ },
+ "launch_handler": {
+  "client_mode": "navigate-existing"
+ },
+ "handle_links": "preferred"
 }

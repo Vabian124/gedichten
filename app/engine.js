@@ -51,12 +51,45 @@ const THEMES = {
 };
 const LANGS = ['nl', 'en', 'de', 'fr', 'es'];
 
+// The letters a poem can be written in. The files are in fonts/. size: how large it looks next to the first one.
+const SERIF = '"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif';
+const FONTS = {
+  book: { range: '400 800', weight: 800, text: 500, size: 1, rest: SERIF },
+  hand: { range: '500 700', weight: 700, text: 600, size: 1.16, rest: '"Segoe Script","Bradley Hand",cursive' },
+  play: { range: '500 800', weight: 800, text: 600, size: .92, rest: '"Comic Sans MS",system-ui,sans-serif' },
+  fairy: { range: '700', weight: 700, text: 700, size: 1.02, rest: SERIF },
+  type: { range: '700', weight: 700, text: 700, size: .82, rest: '"Courier New",monospace' }
+};
+// One @font-face for each font a poem needs. where turns a name into an address.
+const faces = (names, where) => names.map(n => `@font-face{font-family:Gedicht${n};src:url(${where(n)}) format("woff2");font-weight:${FONTS[n].range};font-display:swap}`).join('\n');
+const fontsOf = p => [...new Set([p.font, ...(p.name || p.to ? ['hand'] : [])])];
+
+// A music box tune for each mood, all in the public domain: notes with their length in beats, one chord for each bar.
+const TUNES = {
+  // Jingle Bells, James Lord Pierpont, 1857
+  christmas: { speed: 168, bar: 4, notes: 'E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:.5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 E5 D5 D5 E5 D5:2 G5:2 E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:.5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 G5 G5 F5 D5 C5:4', chords: 'C C C C F C G G C C C C F C G C' },
+  // Jolly Old Saint Nicholas, around 1865
+  sinterklaas: { speed: 138, bar: 4, notes: 'E5 E5 E5 E5 D5 D5 D5:2 C5 C5 C5 C5 E5:4 A4 A4 A4 A4 G4 G4 C5:2 D5 C5 D5 E5 D5:4 E5 E5 E5 E5 D5 D5 D5:2 C5 C5 C5 C5 E5:4 A4 A4 A4 A4 G4 G4 C5:2 D5 D5 E5 D5 C5:4', chords: 'C G a C F C G G C G a C F C G C' },
+  // Good Morning to All, Patty and Mildred Hill, 1893
+  birthday: { speed: 116, bar: 3, lead: 1, notes: 'G4:.75 G4:.25 A4 G4 C5 B4:2 G4:.75 G4:.25 A4 G4 D5 C5:2 G4:.75 G4:.25 G5 E5 C5 B4 A4 F5:.75 F5:.25 E5 C5 D5 C5:3', chords: 'C G G C C F C C' },
+  // Canon, Johann Pachelbel, around 1690
+  love: { speed: 88, bar: 2, notes: 'E5:2 D5:2 C5:2 B4:2 A4:2 G4:2 A4:2 B4:2 C5:2 B4:2 A4:2 G4:2 F4:2 E4:2 F4:2 D4:2 E5:2 D5:2 C5:2 B4:2 A4:2 G4:2 A4:2 B4:2', chords: 'C G a e F C F G C G a e F C F G C G a e F C F G' },
+  // Lullaby, Johannes Brahms, 1868
+  night: { speed: 84, bar: 3, lead: 1, notes: 'E5:.5 E5:.5 G5:1.5 E5:.5 E5 G5:2 E5:.5 G5:.5 C6 B5:1.5 A5:.5 A5 G5 D5:.5 E5:.5 F5 D5 D5:.5 E5:.5 F5:2 D5:.5 F5:.5 B5:.5 A5:.5 G5 B5 C6:2 C5:.5 C5:.5 C6:2 A5:.5 F5:.5 G5:2 E5:.5 C5:.5 F5 G5 A5 G5:2 C5:.5 C5:.5 C6:2 A5:.5 F5:.5 G5:2 E5:.5 C5:.5 F5 E5 D5 C5:2', chords: 'C C F C G G G C F C F C F C G C' },
+  // Spring, from The Four Seasons, Antonio Vivaldi, 1725
+  spring: { speed: 112, bar: 4, lead: 1, notes: 'C5 E5 E5 E5 D5:.5 C5:.5 G5:3 G5:.5 F5:.5 E5 E5 E5 D5:.5 C5:.5 G5:3 G5:.5 F5:.5 E5 F5:.5 G5:.5 F5 E5 D5:3 C5 E5 E5 E5 D5:.5 C5:.5 G5:3 G5:.5 F5:.5 E5 F5:.5 G5:.5 F5 D5 C5:3', chords: 'C C C C C G C C G C' },
+  // Auld Lang Syne, Scottish tune, 1799
+  newyear: { speed: 104, bar: 4, lead: 1, notes: 'G4 C5:1.5 C5:.5 C5 E5 D5:1.5 C5:.5 D5 E5 C5:1.5 C5:.5 E5 G5 A5:3 A5 G5:1.5 E5:.5 E5 C5 D5:1.5 C5:.5 D5 E5 C5:1.5 A4:.5 A4 G4 C5:3 A5 G5:1.5 E5:.5 E5 C5 D5:1.5 C5:.5 D5 A5 G5:1.5 E5:.5 E5 G5 A5:3 C6 G5:1.5 E5:.5 E5 C5 D5:1.5 C5:.5 D5 E5 C5:1.5 A4:.5 A4 G4 C5:3', chords: 'C G C F C G F C C G C F C G F C' },
+  // Amazing Grace, New Britain, 1829
+  memory: { speed: 78, bar: 3, lead: 1, notes: 'G4 C5:2 E5:.5 C5:.5 E5:2 D5 C5:2 A4 G4:2 G4 C5:2 E5:.5 C5:.5 E5:2 D5 G5:3 G5:2 E5 G5:1.5 E5:.5 G5:.5 E5:.5 C5:2 G4 A4:1.5 C5:.5 C5:.5 A4:.5 G4:2 G4 C5:2 E5:.5 C5:.5 E5:2 D5 C5:3 C5:2', chords: 'C C F C C a G G C C F C C G C C' }
+};
+
 const WORDS = {
-  nl: { read: 'Lees het gedicht', bite: 'Neem een hap van de burger', again: 'Op! Nog een burger', make: 'Maak zelf een gedicht', by: 'Geschreven door een bezoeker, niet door deze site.', title: 'Een gedicht', to: 'Voor', unwrap: 'Tik om uit te pakken', play: 'Lees voor', pause: 'Stop met voorlezen' },
-  en: { read: 'Read the poem', bite: 'Take a bite of the burger', again: 'All gone! Another burger', make: 'Make your own poem', by: 'Written by a visitor, not by this site.', title: 'A poem', to: 'For', unwrap: 'Tap to unwrap', play: 'Read aloud', pause: 'Stop reading' },
-  de: { read: 'Gedicht lesen', bite: 'Beiß in den Burger', again: 'Alles weg! Noch ein Burger', make: 'Mach dein eigenes Gedicht', by: 'Von einem Besucher geschrieben, nicht von dieser Website.', title: 'Ein Gedicht', to: 'Für', unwrap: 'Tippe zum Auspacken', play: 'Vorlesen', pause: 'Vorlesen beenden' },
-  fr: { read: 'Lire le poème', bite: 'Croque dans le burger', again: 'Tout mangé ! Encore un burger', make: 'Crée ton propre poème', by: 'Écrit par un visiteur, pas par ce site.', title: 'Un poème', to: 'Pour', unwrap: 'Touche pour déballer', play: 'Lire à voix haute', pause: 'Arrêter la lecture' },
-  es: { read: 'Leer el poema', bite: 'Dale un mordisco a la hamburguesa', again: '¡Se acabó! Otra hamburguesa', make: 'Crea tu propio poema', by: 'Escrito por un visitante, no por este sitio.', title: 'Un poema', to: 'Para', unwrap: 'Toca para desenvolver', play: 'Leer en voz alta', pause: 'Dejar de leer' }
+  nl: { read: 'Lees het gedicht', bite: 'Neem een hap van de burger', again: 'Op! Nog een burger', make: 'Maak zelf een gedicht', by: 'Geschreven door een bezoeker, niet door deze site.', title: 'Een gedicht', to: 'Voor', unwrap: 'Tik om uit te pakken', play: 'Lees voor', pause: 'Stop met voorlezen', back: 'Stuur een gedicht terug', music: 'Speeldoosje aan', hush: 'Speeldoosje uit' },
+  en: { read: 'Read the poem', bite: 'Take a bite of the burger', again: 'All gone! Another burger', make: 'Make your own poem', by: 'Written by a visitor, not by this site.', title: 'A poem', to: 'For', unwrap: 'Tap to unwrap', play: 'Read aloud', pause: 'Stop reading', back: 'Send a poem back', music: 'Music box on', hush: 'Music box off' },
+  de: { read: 'Gedicht lesen', bite: 'Beiß in den Burger', again: 'Alles weg! Noch ein Burger', make: 'Mach dein eigenes Gedicht', by: 'Von einem Besucher geschrieben, nicht von dieser Website.', title: 'Ein Gedicht', to: 'Für', unwrap: 'Tippe zum Auspacken', play: 'Vorlesen', pause: 'Vorlesen beenden', back: 'Schick ein Gedicht zurück', music: 'Spieluhr an', hush: 'Spieluhr aus' },
+  fr: { read: 'Lire le poème', bite: 'Croque dans le burger', again: 'Tout mangé ! Encore un burger', make: 'Crée ton propre poème', by: 'Écrit par un visiteur, pas par ce site.', title: 'Un poème', to: 'Pour', unwrap: 'Touche pour déballer', play: 'Lire à voix haute', pause: 'Arrêter la lecture', back: 'Réponds par un poème', music: 'Boîte à musique', hush: 'Couper la musique' },
+  es: { read: 'Leer el poema', bite: 'Dale un mordisco a la hamburguesa', again: '¡Se acabó! Otra hamburguesa', make: 'Crea tu propio poema', by: 'Escrito por un visitante, no por este sitio.', title: 'Un poema', to: 'Para', unwrap: 'Toca para desenvolver', play: 'Leer en voz alta', pause: 'Dejar de leer', back: 'Responde con un poema', music: 'Caja de música', hush: 'Parar la música' }
 };
 // Where the maker lives in each language, seen from the main folder.
 const MAKER = { nl: 'maak/', en: 'en/', de: 'de/', fr: 'fr/', es: 'es/' };
@@ -121,7 +154,7 @@ function tidy(raw) {
     if (drawing) used.push(drawing);
     return { lines, drawing };
   }).filter(v => v.lines.length);
-  return { title: text(p.title, 120), theme, lang, verses, closing: text(p.closing, 400), name: text(p.name, 60), to: text(p.to, 60), wrap: p.wrap === true, symbols: p.symbols === true };
+  return { title: text(p.title, 120), theme, lang, verses, closing: text(p.closing, 400), name: text(p.name, 60), to: text(p.to, 60), wrap: p.wrap === true, symbols: p.symbols === true, font: has(FONTS, p.font) ? p.font : 'book', music: p.music === true };
 }
 
 function picture(name, id) {
@@ -154,7 +187,7 @@ function body(p, credit) {
     return `<section class="verse${size}${art ? '' : ' bare'}${i % 2 ? ' flip' : ''}"${i ? '' : ' id="poem"'}>${art}<p>${lines}</p></section>`;
   }).join('\n');
   const closing = p.closing || p.name ? `<p>${esc(p.closing).replace(/\n/g, '<br>')}${p.name ? ` <span class="name">${esc(p.name)}</span>` : ''}</p>` : '';
-  const link = credit ? `<div class="credit">${credit.visitor ? w.by + ' ' : ''}<a href="${esc(credit.href)}">${w.make}</a></div>` : '';
+  const link = credit ? `<div class="credit">${credit.visitor ? w.by + ' ' : ''}<a href="${esc(credit.href)}">${credit.visitor && p.name ? w.back : w.make}</a></div>` : '';
   const wrap = p.wrap ? `<div id="wrap"><button type="button"><svg class="float" viewBox="0 0 320 180" aria-hidden="true"><path d="M160 92C104-24-10 6 16 78c14 40 92 34 144 14zM160 92C216-24 330 6 304 78c-14 40-92 34-144 14z" fill="${t.accent}"/><path d="M160 90C130 34 62 20 50 56c-6 24 60 38 110 34zM160 90c30-56 98-70 110-34 6 24-60 38-110 34z" fill="#000" opacity=".18"/><path d="M150 96L104 176l34-10 14 14 14-80zM170 96l46 80-34-10-14 14-14-80z" fill="${t.accent}"/><rect x="134" y="66" width="52" height="46" rx="16" fill="${t.accent}"/><rect x="134" y="66" width="52" height="46" rx="16" fill="#fff" opacity=".3"/></svg><strong>${p.to ? `${w.to} ${esc(p.to)}` : w.title}</strong><span>${w.unwrap}</span></button></div>
 ` : '';
   return `${wrap}<canvas id="air" aria-hidden="true" data-fall="${t.fall}" data-stars="${t.stars ? 1 : ''}"></canvas>
@@ -167,16 +200,17 @@ ${verses ? `<a class="more" href="#poem" aria-label="${w.read}"><svg viewBox="0 
 ${verses}
 <footer class="end">${closing}<div class="land" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice"><path d="M0 250c180-90 330-70 520-10s420 50 680-60v240H0z" fill="${t.hills[0]}"/>${t.land}<path d="M0 330c240-90 470-70 660-30s360 30 540-30v150H0z" fill="${t.hills[1]}"/>${t.front}<path d="M0 380c300-60 620-64 1200-14v54H0z" fill="${t.hills[2]}"/></svg></div>${link}</footer>
 </main>${verses ? `
-<button id="play" type="button" aria-label="${w.play}" title="${w.play}" data-stop="${w.pause}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4l13 8-13 8z" fill="currentColor"/><path class="halt" d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>` : ''}`;
+<button id="play" type="button" aria-label="${w.play}" title="${w.play}" data-stop="${w.pause}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4l13 8-13 8z" fill="currentColor"/><path class="halt" d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>` : ''}${p.music ? `
+<button id="tune" type="button" aria-pressed="false" aria-label="${w.music}" title="${w.music}" data-tune='${JSON.stringify(TUNES[p.theme])}'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.4" cy="18" r="3.1" fill="currentColor"/><circle cx="17.4" cy="16" r="3.1" fill="currentColor"/><path class="cut" d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>` : ''}`;
 }
 
 function style(p) {
-  const t = THEMES[p.theme], light = p.theme === 'christmas' || p.theme === 'spring';
-  return `:root{--ink:${t.ink};--accent:${t.accent};--ground:${t.hills[2]};--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif}
+  const t = THEMES[p.theme], light = p.theme === 'christmas' || p.theme === 'spring', f = FONTS[p.font], big = v => +(v * f.size).toFixed(3);
+  return `:root{--ink:${t.ink};--accent:${t.accent};--ground:${t.hills[2]};--serif:Gedicht${p.font},${f.rest};--hand:Gedichthand,"Snell Roundhand","Segoe Script",cursive}
 *{box-sizing:border-box}
 html{background:${t.sky[0]};color-scheme:${p.theme === 'spring' ? 'light' : 'dark'};scroll-behavior:smooth}
 .preview{scrollbar-width:none}
-body{margin:0;overflow-x:hidden;color:var(--ink);font-family:var(--serif);background:linear-gradient(${t.sky[0]},${t.sky[1]} 30%,${t.sky[2]} 62%,${t.sky[3]} 86%,${t.sky[4]})}
+body{margin:0;overflow-x:hidden;color:var(--ink);font-family:var(--serif);font-weight:${f.text};background:linear-gradient(${t.sky[0]},${t.sky[1]} 30%,${t.sky[2]} 62%,${t.sky[3]} 86%,${t.sky[4]})}
 #air{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 main{position:relative;z-index:1}
 svg{display:block;width:100%;height:auto;overflow:visible}
@@ -184,26 +218,26 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .moon{width:min(74vw,46vh,25rem);width:min(74vw,46svh,25rem);position:relative}
 .moon::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(circle at 42% 38%,${t.moon[0]},${t.moon[1]} 58%,${t.moon[2]});box-shadow:0 0 60px 18px ${t.moon[1]}52,0 0 190px 80px ${t.moon[1]}29}
 .moon svg{position:relative}
-h1{margin:3.4rem 0 0;max-width:15em;font-weight:700;font-size:clamp(2.5rem,10.5vw,6rem);line-height:1;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
-.long h1{font-size:clamp(2rem,7.5vw,4rem)}
+h1{margin:3.4rem 0 0;max-width:15em;font-weight:${f.weight};font-size:clamp(${big(2.5)}rem,${big(10.5)}vw,${big(6)}rem);line-height:1;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.long h1{font-size:clamp(${big(2)}rem,${big(7.5)}vw,${big(4)}rem)}
 .more{position:absolute;bottom:calc(1.25rem + env(safe-area-inset-bottom));left:50%;margin-left:-1.5rem;width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;color:var(--accent)}
 .more svg{width:1.6rem}
 :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .verse{max-width:68rem;margin:0 auto;padding:3.5rem 1.5rem;min-height:86vh;min-height:86svh;display:grid;align-content:center;justify-items:center;gap:2.25rem}
-.verse p{margin:0;max-width:17em;text-align:center;font-size:clamp(1.75rem,7.6vw,3.4rem);line-height:1.2;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:anywhere}
-/* Smaller letters need more contrast. */.small .second{color:inherit}.medium p{font-size:clamp(1.5rem,6vw,2.5rem);max-width:20em}.small p{font-size:clamp(1.2rem,4.8vw,1.75rem);max-width:26em;line-height:1.35}
+.verse p{margin:0;max-width:17em;text-align:center;font-size:clamp(${big(1.75)}rem,${big(7.6)}vw,${big(3.4)}rem);line-height:1.2;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:anywhere}
+/* Smaller letters need more contrast. */.small .second{color:inherit}.medium p{font-size:clamp(${big(1.5)}rem,${big(6)}vw,${big(2.5)}rem);max-width:20em}.small p{font-size:clamp(${big(1.2)}rem,${big(4.8)}vw,${big(1.75)}rem);max-width:26em;line-height:1.35}
 .verse span{display:block}.second{color:var(--accent)}.gap{margin-top:.5em}
 .art{width:min(76vw,42vh,24rem);width:min(76vw,42svh,24rem)}
 button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:2rem;-webkit-tap-highlight-color:transparent}
 @media(min-width:820px){.verse{grid-template-columns:1fr 1.25fr;align-items:center;gap:5rem}.verse p{text-align:left}.flip{grid-template-columns:1.25fr 1fr}.flip .art{order:2}.bare{grid-template-columns:1fr}.bare p{text-align:center}}
 .end{position:relative;padding:5rem 1.5rem 0;text-align:center}
-.end p{margin:0 auto;max-width:22em;font-size:clamp(1.35rem,5.2vw,2rem);line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
-.name{display:block;margin-top:.3em;color:var(--accent);font:700 clamp(2rem,11.5vw,6rem)/1.3 "Snell Roundhand","Segoe Script","Dancing Script",cursive;transform:rotate(-4deg)}
+.end p{margin:0 auto;max-width:22em;font-size:clamp(${big(1.35)}rem,${big(5.2)}vw,${big(2)}rem);line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
+.name{display:block;margin-top:.3em;color:var(--accent);font:700 clamp(2rem,11.5vw,6rem)/1.3 var(--hand);transform:rotate(-4deg)}
 .long-name .name{font-size:clamp(1.6rem,7vw,3.6rem)}
 .land{margin:1rem -1.5rem 0}.land svg{height:clamp(13rem,36vw,27rem);overflow:hidden}
 .credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(1.5rem + env(safe-area-inset-bottom));background:var(--ground);color:${light ? '#17382c' : t.ink};font-size:1.05rem}
 .credit a{display:inline-block;padding:.6rem .2rem;color:inherit;font-weight:700;text-underline-offset:.2em}
-.to{margin:.9rem 0 0;color:var(--accent);font:700 clamp(1.5rem,6.5vw,2.8rem)/1.3 "Snell Roundhand","Segoe Script","Dancing Script",cursive;overflow-wrap:anywhere}
+.to{margin:.9rem 0 0;color:var(--accent);font:700 clamp(1.5rem,6.5vw,2.8rem)/1.3 var(--hand);overflow-wrap:anywhere}
 .top{position:absolute;top:calc(.6rem + env(safe-area-inset-top));right:1rem;padding:.7rem .4rem;color:inherit;font-size:1.05rem;text-underline-offset:.25em}
 .near{font-weight:inherit;white-space:nowrap}.sym{display:inline-block;width:1.15em;margin:0 .08em 0 .22em;vertical-align:-.18em}.sym *{animation:none!important}
 div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -218,7 +252,9 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #wrap strong{padding:.9rem 1.6rem .3rem;background:#fffaf0;color:#1c2430;border-radius:.8rem .8rem 0 0;font-size:clamp(1.5rem,6vw,2.4rem);line-height:1.2;width:min(84vw,20rem);box-sizing:border-box;overflow-wrap:anywhere}
 #wrap span{padding:.2rem 1.6rem 1rem;background:#fffaf0;color:#1c2430;border-radius:0 0 .8rem .8rem;font-size:1.1rem;width:min(84vw,20rem);box-sizing:border-box;margin-top:-1px}
 #wrap.open::before{transform:translateX(-102%)}#wrap.open::after{transform:translateX(102%)}#wrap.open button{opacity:0;transform:scale(1.5)}
-.wrapped{overflow:hidden}.wrapped #play{visibility:hidden}
+.wrapped{overflow:hidden}.wrapped #play,.wrapped #tune{visibility:hidden}
+#tune{position:fixed;z-index:3;right:calc(1rem + env(safe-area-inset-right));bottom:calc(5rem + env(safe-area-inset-bottom));width:3.25rem;height:3.25rem;padding:.8rem;border:2px solid var(--accent);border-radius:50%;background:${t.sky[1]};color:var(--accent);cursor:pointer;display:none}
+.js #tune,.preview #tune{display:block}#tune .cut{display:none}#tune[aria-pressed=true] .cut{display:inline}
 .bite{opacity:0}.b1 .bite1,.b2 .bite1,.b2 .bite2,.b3 .bite1,.b3 .bite2,.b3 .bite3{opacity:1}
 @media(prefers-reduced-motion:no-preference){
 .beard{transform-origin:160px 200px;animation:sway 5s ease-in-out infinite}.pom{transform-origin:236px 88px;animation:sway 3.4s ease-in-out infinite}
@@ -249,8 +285,30 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 // Long titles and names get smaller letters.
 const classes = p => [heading(p).length > 48 ? 'long' : '', p.name.length > 14 ? 'long-name' : ''].join(' ').trim();
 
-// Runs inside the poem page. Gets copied into downloaded pages, so it may not use anything from outside itself.
-function start(still) {
+// These two run inside the poem page. They get copied into downloaded pages, so they may not use anything from outside themselves.
+// ring plays the tune once and gives back how long it takes.
+function ring(sound, out, tune, from) {
+  const step = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, beat = 60 / tune.speed, tone = n => 440 * 2 ** ((n - 69) / 12);
+  const pluck = (note, at, loud, long, shape) => {
+    for (const [times, part, fade] of [[1, 1, 1], [4.02, .16, .3]]) {
+      const o = sound.createOscillator(), g = sound.createGain();
+      o.type = shape || 'sine'; o.frequency.value = tone(note) * times;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud * part, at + .006); g.gain.exponentialRampToValueAtTime(.0004, at + long * fade);
+      o.connect(g).connect(out); o.start(at); o.stop(at + long * fade + .02);
+      if (shape) break;
+    }
+  };
+  let at = from;
+  for (const n of tune.notes.split(' ')) { const [name, size] = n.split(':'); pluck(12 + step[name[0]] + 12 * name[1], at, .34, 1.7); at += (size || 1) * beat; }
+  let bar = from + (tune.lead || 0) * beat;
+  for (const c of tune.chords.split(' ')) {
+    const root = 48 + step[c.toUpperCase()], third = c === c.toUpperCase() ? 4 : 3, notes = [root, root + 12 + third, root + 19, root + 12 + third];
+    for (let i = 0; i < tune.bar && bar + i * beat < at - .05; i++) pluck(notes[tune.bar === 3 && i === 2 ? 1 : i], bar + i * beat, i ? .07 : .16, 1.1, 'triangle');
+    bar += tune.bar * beat;
+  }
+  return at - from;
+}
+function start(still, ring) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, parts = document.querySelectorAll('.verse,.end');
   let alive = true;
   const look = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); look.unobserve(x.target); } }), { threshold: .2 });
@@ -276,7 +334,7 @@ function start(still) {
   // Reads the poem aloud, screen by screen. Without a voice for this language it scrolls at reading speed.
   const play = document.getElementById('play'), voice = window.speechSynthesis, scenes = [...document.querySelectorAll('.start,.verse,.end')];
   let turn = 0;
-  const halt = () => { turn++; if (voice) voice.cancel(); if (play) { play.classList.remove('on'); play.setAttribute('aria-label', play.title); } };
+  const halt = () => { turn++; stayAwake(false); if (loud) loud.gain.value = .5; if (voice) voice.cancel(); if (play) { play.classList.remove('on'); play.setAttribute('aria-label', play.title); } };
   const say = text => new Promise(done => {
     const lang = document.documentElement.lang, pause = 1100 + text.length * 62;
     const who = voice && voice.getVoices().find(v => v.lang.toLowerCase().startsWith(lang));
@@ -284,7 +342,24 @@ function start(still) {
     const u = new SpeechSynthesisUtterance(text); u.voice = who; u.lang = who.lang; u.rate = .92; u.onend = () => setTimeout(done, 450); u.onerror = () => setTimeout(done, 450);
     setTimeout(done, pause * 3 + 4000); voice.speak(u);
   });
+  // The music box: starts after a tap, stops when the page is out of sight, and is softer while the poem is read aloud.
+  const box = document.getElementById('tune'); let sound, loud, again;
+  const hush = () => { clearTimeout(again); if (sound) sound.close(); sound = null; if (box) { box.setAttribute('aria-pressed', false); box.setAttribute('aria-label', box.title); } };
+  const sing = () => {
+    if (!box || sound) return;
+    const make = window.AudioContext || window.webkitAudioContext; if (!make) return;
+    sound = new make(); loud = sound.createGain(); loud.gain.value = .5; loud.connect(sound.destination); sound.resume();
+    const tune = JSON.parse(box.dataset.tune); let next = sound.currentTime + .15;
+    const loop = () => { next += ring(sound, loud, tune, next); again = setTimeout(loop, (next - sound.currentTime - 1) * 1000); };
+    loop(); box.setAttribute('aria-pressed', true);
+  };
+  const unseen = () => { if (sound) document.hidden ? sound.suspend() : sound.resume(); };
+  if (box) { box.addEventListener('click', () => sound ? hush() : sing()); document.addEventListener('visibilitychange', unseen); }
+
+  let awake; const stayAwake = async on => { try { if (on && navigator.wakeLock) awake = await navigator.wakeLock.request('screen'); else if (awake) { awake.release(); awake = null; } } catch {} };
   const read = async () => {
+    if (loud) loud.gain.value = .16;
+    stayAwake(true);
     const mine = ++turn; play.classList.add('on'); play.setAttribute('aria-label', play.dataset.stop);
     let from = scenes.findIndex(x => x.getBoundingClientRect().bottom > innerHeight * .5); if (from < 0 || from === scenes.length - 1) from = 0;
     for (const s of scenes.slice(from)) {
@@ -294,7 +369,15 @@ function start(still) {
     }
     halt();
   };
-  if (play) { if (voice) voice.getVoices(); play.addEventListener('click', () => play.classList.contains('on') ? halt() : read()); }
+  if (play) { if (voice) voice.getVoices(); play.addEventListener('click', () => { if (play.classList.contains('on')) return halt(); sing(); read(); }); }
+  // The left and right arrows turn the pages.
+  const keys = e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === document.body && document.documentElement.classList.contains('wrapped')) { e.preventDefault(); return gift.firstElementChild.click(); }
+    if (e.altKey || e.ctrlKey || e.metaKey || !/^Arrow(Left|Right)$/.test(e.key) || document.documentElement.classList.contains('wrapped')) return;
+    const now = scenes.findIndex(x => x.getBoundingClientRect().bottom > innerHeight * .5), to = scenes[now + (e.key === 'ArrowRight' ? 1 : -1)];
+    if (to) { halt(); scrollTo({ top: to.getBoundingClientRect().top + scrollY, behavior: calm ? 'auto' : 'smooth' }); }
+  };
+  addEventListener('keydown', keys);
   const byHand = () => { if (play && play.classList.contains('on')) halt(); };
   addEventListener('wheel', byHand, { passive: true }); addEventListener('touchmove', byHand, { passive: true });
 
@@ -303,7 +386,7 @@ function start(still) {
   else if (gift) {
     document.documentElement.classList.add('wrapped'); main.inert = true;
     gift.firstElementChild.addEventListener('click', () => {
-      gift.classList.add('open'); main.inert = false; party(innerWidth / 2, innerHeight / 2, 120);
+      gift.classList.add('open'); main.inert = false; if (navigator.vibrate) navigator.vibrate([20, 40, 60]); sing(); party(innerWidth / 2, innerHeight / 2, 120);
       document.documentElement.classList.remove('wrapped'); setTimeout(() => gift.remove(), calm ? 0 : 1200);
     }, { once: true });
   }
@@ -314,7 +397,10 @@ function start(still) {
   const amount = !colours.length ? 0 : fall === 'snow' ? 110 : 46, small = innerWidth < 700;
   const stars = Array.from({ length: sheet.dataset.stars ? (amount ? 70 : 170) : 0 }, () => ({ x: R(), y: R(), r: .5 + R() * (amount ? 1.1 : 1.6), f: R() * 6.28 }));
   const flakes = Array.from({ length: small ? amount / 2 : amount }, () => { const z = R(); return { x: R(), y: R(), r: 1 + z * z * 3.4, f: R() * 6.28, c: colours[Math.floor(R() * colours.length)] }; });
-  let w, h, last = 0;
+  let w, h, last = 0, lean = 0;
+  // On phones that tell how they are held, the snow drifts along.
+  const tilt = e => { if (e.gamma !== null) lean += (Math.max(-40, Math.min(40, e.gamma)) - lean) * .08; };
+  if (!calm && !still) addEventListener('deviceorientation', tilt);
   const fit = () => {
     const d = Math.min(devicePixelRatio || 1, 2);
     w = innerWidth; h = innerHeight; sheet.width = w * d; sheet.height = h * d; pen.setTransform(d, 0, 0, d, 0, 0);
@@ -329,6 +415,7 @@ function start(still) {
     for (const s of stars) { pen.globalAlpha = (.35 + .3 * Math.sin(now / 900 + s.f)) * (1 - far * (amount ? .8 : .4)); dot(s.x * w, s.y * h, s.r); }
     for (const v of flakes) {
       if (!calm) v.y += v.r * (fall === 'lights' ? -9 : 17) * dt / h;
+      if (!calm && lean) v.x = (v.x + lean * v.r * .35 * dt / w + 1) % 1;
       if (v.y > 1.03) { v.y = -.03; v.x = R(); } else if (v.y < -.03) { v.y = 1.03; v.x = R(); }
       const x = v.x * w + Math.sin(now / 1600 + v.f) * 14, y = v.y * h;
       pen.fillStyle = v.c; pen.globalAlpha = Math.min(.9, .35 + v.r / 8);
@@ -353,11 +440,12 @@ function start(still) {
   const resized = () => { fit(); if (calm) draw(0); };
   fit(); addEventListener('resize', resized);
   if (calm) draw(0); else requestAnimationFrame(draw);
-  return () => { alive = false; halt(); look.disconnect(); removeEventListener('resize', resized); removeEventListener('wheel', byHand); removeEventListener('touchmove', byHand); };
+  return () => { alive = false; halt(); hush(); look.disconnect(); removeEventListener('keydown', keys); removeEventListener('deviceorientation', tilt); document.removeEventListener('visibilitychange', unseen); removeEventListener('resize', resized); removeEventListener('wheel', byHand); removeEventListener('touchmove', byHand); };
 }
 
 // One complete page without any other files, ready to put online or send along.
-function page(raw, credit) {
+// faces: the @font-face rules, with the fonts inside for a page that has to work alone.
+function page(raw, credit, letters) {
   const p = tidy(raw), title = esc(heading(p)), about = esc(p.verses[0] ? p.verses[0].lines.join(' ') : title), t = THEMES[p.theme];
   return `<!DOCTYPE html>
 <html lang="${p.lang}">
@@ -372,18 +460,18 @@ function page(raw, credit) {
 <link rel="canonical" href="${esc(credit.site)}">
 <meta property="og:url" content="${esc(credit.site)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${esc(credit.site)}img/share.png">
+<meta property="og:image" content="${esc(credit.site)}img/og-${p.theme}.jpg">
 <meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${t.icon}</text></svg>">
 <style>
-${style(p)}
+${letters ? letters + '\n' : ''}${style(p)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="${classes(p)}">
 ${body(p, credit)}
 <script>
-(${start})();
+(${start})(false,${ring});
 </script>
 </body>
 </html>
@@ -392,7 +480,7 @@ ${body(p, credit)}
 
 // A shared link holds the whole poem, squeezed together, after the #. Browsers never send that part to a server.
 const MAX_LINK = 20000, MAX_POEM = 100000;
-const short = p => JSON.stringify([p.title, p.theme, p.lang, p.verses.map(v => [v.drawing, ...v.lines]), p.closing, p.name, p.to, (p.wrap ? 1 : 0) + (p.symbols ? 2 : 0)]);
+const short = p => JSON.stringify([p.title, p.theme, p.lang, p.verses.map(v => [v.drawing, ...v.lines]), p.closing, p.name, p.to, (p.wrap ? 1 : 0) + (p.symbols ? 2 : 0) + (p.music ? 4 : 0), ...(p.font === 'book' ? [] : [p.font])]);
 async function pour(bytes, stream, max) {
   const reader = new Blob([bytes]).stream().pipeThrough(stream).getReader(), parts = []; let size = 0;
   for (;;) {
@@ -411,7 +499,7 @@ async function fromLink(code) {
   if (!/^[\w-]+$/.test(code) || code.length > MAX_LINK) throw new Error('not a poem');
   const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   const a = JSON.parse(new TextDecoder().decode(await pour(bytes, new DecompressionStream('deflate-raw'), MAX_POEM)));
-  const p = tidy({ title: a[0], theme: a[1], lang: a[2], verses: a[3].map(v => ({ drawing: v[0], lines: v.slice(1) })), closing: a[4], name: a[5], to: a[6], wrap: (a[7] & 1) === 1, symbols: (a[7] & 2) === 2 });
+  const p = tidy({ title: a[0], theme: a[1], lang: a[2], verses: a[3].map(v => ({ drawing: v[0], lines: v.slice(1) })), closing: a[4], name: a[5], to: a[6], wrap: (a[7] & 1) === 1, symbols: (a[7] & 2) === 2, music: (a[7] & 4) === 4, font: a[8] });
   if (!p.verses.length) throw new Error('empty');
   return p;
 }

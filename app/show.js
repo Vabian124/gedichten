@@ -8,10 +8,10 @@ function show(raw, credit, still) {
   document.documentElement.lang = p.lang;
   document.documentElement.className = still ? 'preview' : parent !== window ? 'preview js' : 'js';
   document.title = heading(p);
-  document.getElementById('look').textContent = style(p);
+  document.getElementById('look').textContent = faces(fontsOf(p), f => `../fonts/${f}.woff2`) + style(p);
   place.className = classes(p);
   place.innerHTML = body(p, credit);
-  stop = start(still);
+  stop = start(still, ring);
   // The arrow may not change the part after the #, because that is the poem.
   const more = place.querySelector('.more');
   if (more) more.addEventListener('click', e => { e.preventDefault(); document.getElementById('poem').scrollIntoView(); });
@@ -37,7 +37,7 @@ async function open() {
     } else {
       const code = location.hash.slice(1), poem = await fromLink(code);
       if (blockedLink(code) || guard(poem)) return refuse('Dit gedicht laten we niet zien, omdat er iets in staat dat hier niet mag. Vertrouw je de afzender niet? Vul dan nergens gegevens in.<br>We don’t show this poem, because it has something in it that is not allowed here.');
-      show(poem, { href: '../' + MAKER[poem.lang], visitor: true });
+      show(poem, { href: '../' + MAKER[poem.lang] + (poem.name ? '#to=' + encodeURIComponent(poem.name) : ''), visitor: true });
     }
   } catch {
     refuse('Dit gedicht is niet te openen. Misschien is de link niet helemaal meegekomen.<br>This poem won’t open. The link may have been cut off.');
@@ -46,7 +46,7 @@ async function open() {
 
 if (parent !== window && new URLSearchParams(location.search).has('preview')) {
   addEventListener('message', e => {
-    if (e.source !== parent || e.origin !== location.origin || !e.data) return;
+    if (e.origin !== location.origin || !e.data) return;
     if (e.data.poem) show(e.data.poem, null, !e.data.unwrap);
     if (Number.isInteger(e.data.go)) {
       const spot = e.data.go < 0 ? place.querySelector('.start') : place.querySelectorAll('.verse')[e.data.go];
