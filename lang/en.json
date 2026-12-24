@@ -1,0 +1,308 @@
+{
+ "name": "English",
+ "locale": "en_GB",
+ "path": "en/",
+ "example": "santa",
+ "title": "Make a digital poem and share it, free | Poem Maker",
+ "desc": "Turn your poem into a page that moves, for Christmas, a birthday or love. Type your text, the drawings come by themselves. Give it with a link or QR code.",
+ "ui": {
+  "brand": "Poem Maker",
+  "navMake": "Make",
+  "navExamples": "Examples",
+  "navHelp": "Help",
+  "navPoem": "The Christmas poem",
+  "menu": "Menu",
+  "language": "Language",
+  "head": "Make a poem to give away",
+  "lead": "Type or paste your text. Drawings, mood and capitals come by themselves.",
+  "poem": "Your poem",
+  "hint": "Leave a line empty for a new screen. Long texts are divided for you.",
+  "example": "Start with this example",
+  "load": "Open a saved poem",
+  "clear": "Clear",
+  "title": "Title",
+  "to": "Who is it for?",
+  "closing": "Greeting",
+  "name": "From",
+  "wrap": "Wrap it as a present. A tap tears the paper open.",
+  "auto": "Automatic",
+  "caps": "Capital letters",
+  "signs": "Neat punctuation and smileys",
+  "symbols": "Drawings in the text",
+  "theme": "Mood",
+  "art": "Drawings",
+  "private": "Your poem stays in this browser and in the link you share. It is not stored anywhere.",
+  "give": "Give your poem",
+  "look": "Look",
+  "edit": "Keep writing",
+  "pick": "Choose a drawing",
+  "search": "Search, like dog or party",
+  "nothing": "Nothing found. Try another word or an emoji.",
+  "none": "None",
+  "emoji": "Or an emoji",
+  "use": "Use",
+  "gift": "Ready to give",
+  "saveCode": "Save QR code",
+  "link": "Link",
+  "copy": "Copy link",
+  "send": "Send",
+  "open": "Look at it",
+  "inside": "The whole poem is inside the link. If you change something, share the new link.",
+  "tooLong": "This poem is too long for a link. Save it as a web page below and send that file.",
+  "files": "As a file",
+  "savePage": "Web page",
+  "saveFile": "Poem to edit later",
+  "copied": "Link copied",
+  "first": "Write a line first, or start with the example",
+  "cleared": "Cleared.",
+  "replaced": "Your last poem was replaced.",
+  "back": "Bring back",
+  "wrong": "This is not a poem file",
+  "long": "Too long for a QR code. The link does work.",
+  "change": "Change",
+  "scan": "QR code with your poem",
+  "close": "Close",
+  "preview": "Preview of your poem",
+  "big": "Print it at least {n} cm wide, so every phone can read it.",
+  "screens": "Divided over {n} screens.",
+  "cut": "This makes {n} screens. Only the first {max} fit.",
+  "fix": "Take it out",
+  "fixed": "Fixed.",
+  "exHead": "Examples to start from",
+  "exLead": "Pick one and make it your own.",
+  "useIt": "Use this poem",
+  "drawHead": "80 drawings that know your words",
+  "drawLead": "Write dog and there sits a dog. Write Christmas and the bells start to swing. It works in five languages.",
+  "faqHead": "Questions",
+  "foot": "Free, and in the public domain: everyone may do anything with it. No account, no ads, no cookies.",
+  "code": "Code on GitHub",
+  "kinds": {
+   "feast": "Celebrate",
+   "animals": "Animals",
+   "food": "Food",
+   "nature": "Nature",
+   "travel": "Travel",
+   "play": "Play",
+   "things": "Things"
+  },
+  "stop": {
+   "link": "A link or email address can’t be in a poem",
+   "pay": "A card or account number can’t be in a poem",
+   "phone": "A phone number can’t be in a poem",
+   "scam": "This looks like a scam",
+   "threat": "A threat can’t be in a poem",
+   "terror": "Hate and violence can’t be in a poem",
+   "adult": "Adult content can’t be in a poem"
+  }
+ },
+ "faq": [
+  [
+   "How do I make a digital poem?",
+   "Type or paste your text and leave a line empty between verses. Each verse gets its own screen, with a drawing that fits the words. Done? Share the link."
+  ],
+  [
+   "How do I put a poem on a present?",
+   "Choose \"Give your poem\" and save the QR code. Print it and stick it on the present. Whoever scans it with a phone sees the poem."
+  ],
+  [
+   "Is it free?",
+   "Yes, completely. You don’t need an account and there are no ads."
+  ],
+  [
+   "Where is my poem stored?",
+   "Nowhere on the internet. The whole poem is inside the link itself. Only people with the link can read it."
+  ],
+  [
+   "Can I change my poem later?",
+   "Yes. It stays in your browser, and you can save it as a file. After a change you get a new link."
+  ],
+  [
+   "Can the poem be read aloud?",
+   "Yes. Tap the play button in the poem. Your phone reads it aloud and turns the screens."
+  ]
+ ],
+ "poems": [
+  {
+   "title": "One more candle",
+   "theme": "birthday",
+   "verses": [
+    {
+     "lines": [
+      "There's one more candle on your cake",
+      "And just as many wishes to make"
+     ]
+    },
+    {
+     "lines": [
+      "Balloons are up, the kettle's on",
+      "We'll dance until the crumbs are gone"
+     ]
+    },
+    {
+     "lines": [
+      "So turn the music way up loud",
+      "And take a bow, you've done us proud"
+     ]
+    }
+   ],
+   "closing": "Happy birthday from",
+   "name": "all of us"
+  },
+  {
+   "title": "For you",
+   "theme": "love",
+   "verses": [
+    {
+     "lines": [
+      "You are the sun on rainy days",
+      "You warm my heart in a hundred ways"
+     ]
+    },
+    {
+     "lines": [
+      "A cup of tea, a quiet night",
+      "With you beside me, all is right"
+     ]
+    },
+    {
+     "lines": [
+      "So take my hand and don’t let go",
+      "I love you more than you could know"
+     ]
+    }
+   ],
+   "closing": "Always yours,",
+   "name": "me"
+  },
+  {
+   "title": "Thank you, Mum",
+   "theme": "spring",
+   "verses": [
+    {
+     "lines": [
+      "These flowers grew for only you",
+      "For every hug when I felt blue"
+     ]
+    },
+    {
+     "lines": [
+      "You found my shoes, you made my tea",
+      "You’re everything a mum should be"
+     ]
+    },
+    {
+     "lines": [
+      "And when the garden starts to bloom",
+      "You bring the sunshine to the room"
+     ]
+    }
+   ],
+   "closing": "With love from",
+   "name": "your biggest fan"
+  },
+  {
+   "title": "Happy New Year",
+   "theme": "newyear",
+   "verses": [
+    {
+     "lines": [
+      "The clock strikes twelve, the rockets fly",
+      "And paint their colours in the sky"
+     ]
+    },
+    {
+     "lines": [
+      "We raise a glass to all that’s past",
+      "And hope the happy moments last"
+     ]
+    },
+    {
+     "lines": [
+      "So here’s to you, to health and cheer",
+      "And to a bright and brand new year"
+     ]
+    }
+   ],
+   "closing": "Cheers from",
+   "name": "next door"
+  },
+  {
+   "title": "Sleep tight",
+   "theme": "night",
+   "verses": [
+    {
+     "lines": [
+      "The moon looks in and dims her light",
+      "The stars have come to say goodnight"
+     ]
+    },
+    {
+     "lines": [
+      "Your teddy bear is tucked in too",
+      "He’s keeping half the bed for you"
+     ]
+    },
+    {
+     "lines": [
+      "So close your eyes and drift away",
+      "Tomorrow is a brand new day"
+     ]
+    }
+   ],
+   "closing": "Sweet dreams from",
+   "name": "Mum and Dad"
+  },
+  {
+   "title": "Look inside your shoe",
+   "theme": "sinterklaas",
+   "verses": [
+    {
+     "lines": [
+      "Saint Nicholas came riding by",
+      "Across the rooftops, way up high"
+     ]
+    },
+    {
+     "lines": [
+      "He stopped his horse and thought of you",
+      "And left this present in your shoe"
+     ]
+    },
+    {
+     "lines": [
+      "So thank the horse and tie your lace",
+      "And put a smile upon your face"
+     ]
+    }
+   ],
+   "closing": "With kind regards from",
+   "name": "Saint Nicholas"
+  },
+  {
+   "title": "Always with us",
+   "theme": "memory",
+   "verses": [
+    {
+     "lines": [
+      "We light a candle, small and still",
+      "We miss you and we always will"
+     ]
+    },
+    {
+     "lines": [
+      "But in a song, a laugh, a smile",
+      "You’re here with us a little while"
+     ]
+    },
+    {
+     "lines": [
+      "You are not gone, you’re just as far",
+      "As every night’s first shining star"
+     ]
+    }
+   ],
+   "closing": "We miss you,",
+   "name": "all of us"
+  }
+ ]
+}

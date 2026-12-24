@@ -1,0 +1,308 @@
+{
+ "name": "Nederlands",
+ "locale": "nl_NL",
+ "path": "maak/",
+ "example": "kerstman",
+ "title": "Gedicht maken en versturen, gratis | Gedichtenmaker",
+ "desc": "Maak een Sinterklaasgedicht, kerstgedicht of verjaardagsgedicht dat beweegt. Typ je tekst, de tekeningen komen vanzelf. Geef het met een link of QR-code.",
+ "ui": {
+  "brand": "Gedichtenmaker",
+  "navMake": "Maken",
+  "navExamples": "Voorbeelden",
+  "navHelp": "Uitleg",
+  "navPoem": "Het kerstgedicht",
+  "menu": "Menu",
+  "language": "Taal",
+  "head": "Maak een gedicht om te geven",
+  "lead": "Typ of plak je tekst. Tekeningen, sfeer en hoofdletters komen vanzelf.",
+  "poem": "Je gedicht",
+  "hint": "Laat een regel leeg voor een nieuw scherm. Lange teksten worden vanzelf verdeeld.",
+  "example": "Begin met dit voorbeeld",
+  "load": "Open een bewaard gedicht",
+  "clear": "Maak leeg",
+  "title": "Titel",
+  "to": "Voor wie?",
+  "closing": "Groet",
+  "name": "Van",
+  "wrap": "Pak het in als cadeau. Je tikt het papier open.",
+  "auto": "Automatisch",
+  "caps": "Hoofdletters",
+  "signs": "Nette leestekens en smileys",
+  "symbols": "Tekeningen in de tekst",
+  "theme": "Sfeer",
+  "art": "Tekeningen",
+  "private": "Je gedicht blijft in deze browser en in de link die je deelt. Het wordt nergens opgeslagen.",
+  "give": "Geef je gedicht",
+  "look": "Bekijk",
+  "edit": "Schrijf verder",
+  "pick": "Kies een tekening",
+  "search": "Zoek, zoals hond of feest",
+  "nothing": "Niets gevonden. Probeer een ander woord of een emoji.",
+  "none": "Geen",
+  "emoji": "Of een emoji",
+  "use": "Gebruik",
+  "gift": "Klaar om te geven",
+  "saveCode": "Bewaar QR-code",
+  "link": "Link",
+  "copy": "Kopieer link",
+  "send": "Verstuur",
+  "open": "Bekijk het",
+  "inside": "Het hele gedicht zit in de link. Verander je iets, deel dan de nieuwe link.",
+  "tooLong": "Dit gedicht is te lang voor een link. Bewaar het hieronder als webpagina en stuur dat bestand.",
+  "files": "Als bestand",
+  "savePage": "Webpagina",
+  "saveFile": "Gedicht om later te bewerken",
+  "copied": "Link gekopieerd",
+  "first": "Schrijf eerst een regel, of begin met het voorbeeld",
+  "cleared": "Leeggemaakt.",
+  "replaced": "Je vorige gedicht is vervangen.",
+  "back": "Terughalen",
+  "wrong": "Dit is geen gedichtbestand",
+  "long": "Te lang voor een QR-code. De link werkt wel.",
+  "change": "Wijzig",
+  "scan": "QR-code met je gedicht",
+  "close": "Sluit",
+  "preview": "Voorbeeld van je gedicht",
+  "big": "Print hem minstens {n} cm breed, dan leest elke telefoon hem.",
+  "screens": "Verdeeld over {n} schermen.",
+  "cut": "Dit zijn {n} schermen. Alleen de eerste {max} passen erin.",
+  "fix": "Haal het eruit",
+  "fixed": "Gerepareerd.",
+  "exHead": "Voorbeelden om mee te beginnen",
+  "exLead": "Kies er een en maak hem van jezelf.",
+  "useIt": "Gebruik dit gedicht",
+  "drawHead": "80 tekeningen die je woorden herkennen",
+  "drawLead": "Schrijf hond en er zit een hond. Schrijf Sinterklaas en de stoomboot vaart voorbij. Het werkt in vijf talen.",
+  "faqHead": "Vragen",
+  "foot": "Gratis en vrij: iedereen mag er alles mee doen. Geen account, geen reclame, geen cookies.",
+  "code": "Code op GitHub",
+  "kinds": {
+   "feast": "Feest",
+   "animals": "Dieren",
+   "food": "Eten",
+   "nature": "Natuur",
+   "travel": "Onderweg",
+   "play": "Spelen",
+   "things": "Dingen"
+  },
+  "stop": {
+   "link": "Een link of mailadres kan niet in een gedicht",
+   "pay": "Een kaart- of rekeningnummer kan niet in een gedicht",
+   "phone": "Een telefoonnummer kan niet in een gedicht",
+   "scam": "Dit lijkt op oplichting",
+   "threat": "Een bedreiging kan niet in een gedicht",
+   "terror": "Haat en geweld kunnen niet in een gedicht",
+   "adult": "18+ kan niet in een gedicht"
+  }
+ },
+ "faq": [
+  [
+   "Hoe maak ik een digitaal gedicht?",
+   "Typ of plak je tekst en laat een regel leeg tussen de verzen. Elk vers krijgt een eigen scherm met een tekening die bij de woorden past. Klaar? Deel de link."
+  ],
+  [
+   "Hoe zet ik een gedicht op een cadeau?",
+   "Kies \"Geef je gedicht\" en bewaar de QR-code. Print hem en plak hem op het cadeau. Wie hem scant met een telefoon, ziet het gedicht."
+  ],
+  [
+   "Is het gratis?",
+   "Ja, helemaal. Er is geen account nodig en er is geen reclame."
+  ],
+  [
+   "Waar wordt mijn gedicht bewaard?",
+   "Nergens op internet. Het hele gedicht zit in de link zelf. Alleen wie de link heeft, kan het lezen."
+  ],
+  [
+   "Kan ik mijn gedicht later nog veranderen?",
+   "Ja. Het blijft in je browser staan, en je kunt het bewaren als bestand. Na een wijziging krijg je een nieuwe link."
+  ],
+  [
+   "Kan het gedicht worden voorgelezen?",
+   "Ja. Tik op de afspeelknop in het gedicht. Je telefoon leest het voor en bladert mee."
+  ]
+ ],
+ "poems": [
+  {
+   "title": "Kijk eens in je schoen",
+   "theme": "sinterklaas",
+   "verses": [
+    {
+     "lines": [
+      "De Sint zat peinzend op zijn paard",
+      "En dacht: wie is een cadeau waard?"
+     ]
+    },
+    {
+     "lines": [
+      "Toen viel jouw naam, hij lachte luid",
+      "En haalde snel dit pakje eruit"
+     ]
+    },
+    {
+     "lines": [
+      "Dus kijk maar gauw eens in je schoen",
+      "Hier kun je vast iets leuks mee doen"
+     ]
+    }
+   ],
+   "closing": "Met vriendelijke groet van",
+   "name": "de Sint"
+  },
+  {
+   "title": "Hoera, je bent jarig",
+   "theme": "birthday",
+   "verses": [
+    {
+     "lines": [
+      "De slingers hangen, de taart staat klaar",
+      "Je bent weer jarig, net als vorig jaar"
+     ]
+    },
+    {
+     "lines": [
+      "Blaas alle kaarsjes in één keer uit",
+      "En doe een wens, maar niet te luid"
+     ]
+    },
+    {
+     "lines": [
+      "Wij zingen vals, maar wel heel blij",
+      "Want niemand is zo leuk als jij"
+     ]
+    }
+   ],
+   "closing": "Een dikke kus van",
+   "name": "ons allemaal"
+  },
+  {
+   "title": "Voor jou",
+   "theme": "love",
+   "verses": [
+    {
+     "lines": [
+      "Jij bent de zon, ook als het giet",
+      "Een liever mens bestaat er niet"
+     ]
+    },
+    {
+     "lines": [
+      "Bij jou op de bank met warme thee",
+      "Daar doe ik elke avond aan mee"
+     ]
+    },
+    {
+     "lines": [
+      "Dus blijf bij mij, een leven lang",
+      "Dan ben ik nergens meer voor bang"
+     ]
+    }
+   ],
+   "closing": "Ik hou van je,",
+   "name": "ik"
+  },
+  {
+   "title": "Bedankt, lieve mama",
+   "theme": "spring",
+   "verses": [
+    {
+     "lines": [
+      "Een bos met bloemen, speciaal voor jou",
+      "Omdat ik zoveel van je hou"
+     ]
+    },
+    {
+     "lines": [
+      "Je troost me als ik ben gevallen",
+      "Jij bent de liefste van ons allen"
+     ]
+    },
+    {
+     "lines": [
+      "En is het gras weer groen en fris",
+      "Weet dan hoe fijn jouw knuffel is"
+     ]
+    }
+   ],
+   "closing": "Liefs van",
+   "name": "je grootste fan"
+  },
+  {
+   "title": "Gelukkig nieuwjaar",
+   "theme": "newyear",
+   "verses": [
+    {
+     "lines": [
+      "De klok slaat twaalf, het vuurwerk knalt",
+      "Terwijl confetti op ons valt"
+     ]
+    },
+    {
+     "lines": [
+      "We proosten op wat is geweest",
+      "En op een jaar vol zon en feest"
+     ]
+    },
+    {
+     "lines": [
+      "Veel liefde, geluk, een beetje geld",
+      "En elke dag een mop verteld"
+     ]
+    }
+   ],
+   "closing": "De beste wensen van",
+   "name": "de buren"
+  },
+  {
+   "title": "Slaap lekker",
+   "theme": "night",
+   "verses": [
+    {
+     "lines": [
+      "De maan kijkt zachtjes door het raam",
+      "En alle sterren fluisteren je naam"
+     ]
+    },
+    {
+     "lines": [
+      "Je knuffel ligt al klaar in bed",
+      "De wekker is nog niet gezet"
+     ]
+    },
+    {
+     "lines": [
+      "Doe nu je oogjes maar goed dicht",
+      "Tot morgen, in het zonnelicht"
+     ]
+    }
+   ],
+   "closing": "Welterusten van",
+   "name": "mama en papa"
+  },
+  {
+   "title": "Voor altijd bij ons",
+   "theme": "memory",
+   "verses": [
+    {
+     "lines": [
+      "We branden een kaars, heel stil en klein",
+      "Omdat je hier niet meer kunt zijn"
+     ]
+    },
+    {
+     "lines": [
+      "Maar in een liedje, een geur, een lach",
+      "Kom je voorbij, op elke dag"
+     ]
+    },
+    {
+     "lines": [
+      "Je bent niet weg, alleen wat ver",
+      "We zien je terug in elke ster"
+     ]
+    }
+   ],
+   "closing": "We missen je,",
+   "name": "wij allemaal"
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "name": "Deutsch",
+ "locale": "de_DE",
+ "path": "de/",
+ "example": "weihnachtsmann",
+ "title": "Digitales Gedicht erstellen, kostenlos | Gedichtemacher",
+ "desc": "Mach aus deinem Gedicht eine bewegte Seite, zu Weihnachten, zum Geburtstag oder aus Liebe. Die Bilder kommen von selbst. Per Link oder QR-Code verschenken.",
+ "ui": {
+  "brand": "Gedichtemacher",
+  "navMake": "Erstellen",
+  "navExamples": "Beispiele",
+  "navHelp": "Hilfe",
+  "navPoem": "Das Weihnachtsgedicht",
+  "menu": "Menü",
+  "language": "Sprache",
+  "head": "Mach ein Gedicht zum Verschenken",
+  "lead": "Tippe oder füge deinen Text ein. Bilder, Stimmung und Großbuchstaben kommen von selbst.",
+  "poem": "Dein Gedicht",
+  "hint": "Lass eine Zeile leer für einen neuen Bildschirm. Lange Texte werden für dich aufgeteilt.",
+  "example": "Mit diesem Beispiel beginnen",
+  "load": "Gespeichertes Gedicht öffnen",
+  "clear": "Leeren",
+  "title": "Titel",
+  "to": "Für wen?",
+  "closing": "Gruß",
+  "name": "Von",
+  "wrap": "Als Geschenk einpacken. Ein Tippen reißt das Papier auf.",
+  "auto": "Automatisch",
+  "caps": "Großbuchstaben",
+  "signs": "Schöne Satzzeichen und Smileys",
+  "symbols": "Bilder im Text",
+  "theme": "Stimmung",
+  "art": "Bilder",
+  "private": "Dein Gedicht bleibt in diesem Browser und in dem Link, den du teilst. Es wird nirgends gespeichert.",
+  "give": "Gedicht verschenken",
+  "look": "Ansehen",
+  "edit": "Weiterschreiben",
+  "pick": "Wähle ein Bild",
+  "search": "Suche, zum Beispiel Hund oder Feier",
+  "nothing": "Nichts gefunden. Versuch ein anderes Wort oder ein Emoji.",
+  "none": "Keins",
+  "emoji": "Oder ein Emoji",
+  "use": "Nehmen",
+  "gift": "Bereit zum Verschenken",
+  "saveCode": "QR-Code speichern",
+  "link": "Link",
+  "copy": "Link kopieren",
+  "send": "Senden",
+  "open": "Ansehen",
+  "inside": "Das ganze Gedicht steckt im Link. Änderst du etwas, teile den neuen Link.",
+  "tooLong": "Dieses Gedicht ist zu lang für einen Link. Speichere es unten als Webseite und verschicke die Datei.",
+  "files": "Als Datei",
+  "savePage": "Webseite",
+  "saveFile": "Gedicht zum Weiterbearbeiten",
+  "copied": "Link kopiert",
+  "first": "Schreib zuerst eine Zeile oder beginne mit dem Beispiel",
+  "cleared": "Geleert.",
+  "replaced": "Dein voriges Gedicht wurde ersetzt.",
+  "back": "Zurückholen",
+  "wrong": "Das ist keine Gedichtdatei",
+  "long": "Zu lang für einen QR-Code. Der Link funktioniert.",
+  "change": "Ändern",
+  "scan": "QR-Code mit deinem Gedicht",
+  "close": "Schließen",
+  "preview": "Vorschau deines Gedichts",
+  "big": "Drucke ihn mindestens {n} cm breit, dann liest ihn jedes Handy.",
+  "screens": "Auf {n} Bildschirme verteilt.",
+  "cut": "Das sind {n} Bildschirme. Nur die ersten {max} passen hinein.",
+  "fix": "Herausnehmen",
+  "fixed": "Repariert.",
+  "exHead": "Beispiele für den Anfang",
+  "exLead": "Such dir eins aus und mach es zu deinem.",
+  "useIt": "Dieses Gedicht nehmen",
+  "drawHead": "80 Bilder, die deine Wörter erkennen",
+  "drawLead": "Schreib Hund und da sitzt ein Hund. Schreib Weihnachten und die Glocken schwingen. Das klappt in fünf Sprachen.",
+  "faqHead": "Fragen",
+  "foot": "Kostenlos und gemeinfrei: Alle dürfen alles damit machen. Kein Konto, keine Werbung, keine Cookies.",
+  "code": "Code auf GitHub",
+  "kinds": {
+   "feast": "Feiern",
+   "animals": "Tiere",
+   "food": "Essen",
+   "nature": "Natur",
+   "travel": "Unterwegs",
+   "play": "Spielen",
+   "things": "Dinge"
+  },
+  "stop": {
+   "link": "Ein Link oder eine Mailadresse darf nicht in ein Gedicht",
+   "pay": "Eine Karten- oder Kontonummer darf nicht in ein Gedicht",
+   "phone": "Eine Telefonnummer darf nicht in ein Gedicht",
+   "scam": "Das sieht nach Betrug aus",
+   "threat": "Eine Drohung darf nicht in ein Gedicht",
+   "terror": "Hass und Gewalt dürfen nicht in ein Gedicht",
+   "adult": "Inhalte ab 18 dürfen nicht in ein Gedicht"
+  }
+ },
+ "faq": [
+  [
+   "Wie mache ich ein digitales Gedicht?",
+   "Tippe oder füge deinen Text ein und lass zwischen den Strophen eine Zeile leer. Jede Strophe bekommt einen eigenen Bildschirm mit einem passenden Bild. Fertig? Teile den Link."
+  ],
+  [
+   "Wie kommt ein Gedicht auf ein Geschenk?",
+   "Wähle „Gedicht verschenken“ und speichere den QR-Code. Drucke ihn aus und klebe ihn auf das Geschenk. Wer ihn mit dem Handy scannt, sieht das Gedicht."
+  ],
+  [
+   "Ist es kostenlos?",
+   "Ja, ganz. Du brauchst kein Konto und es gibt keine Werbung."
+  ],
+  [
+   "Wo wird mein Gedicht gespeichert?",
+   "Nirgends im Internet. Das ganze Gedicht steckt im Link selbst. Nur wer den Link hat, kann es lesen."
+  ],
+  [
+   "Kann ich mein Gedicht später ändern?",
+   "Ja. Es bleibt in deinem Browser, und du kannst es als Datei speichern. Nach einer Änderung bekommst du einen neuen Link."
+  ],
+  [
+   "Kann das Gedicht vorgelesen werden?",
+   "Ja. Tippe im Gedicht auf die Abspieltaste. Dein Handy liest es vor und blättert mit."
+  ]
+ ],
+ "poems": [
+  {
+   "title": "Alles Gute zum Geburtstag",
+   "theme": "birthday",
+   "verses": [
+    {
+     "lines": [
+      "Die Torte steht schon auf dem Tisch",
+      "Die Blumen sind noch herrlich frisch"
+     ]
+    },
+    {
+     "lines": [
+      "Nun puste alle Kerzen aus",
+      "Und wünsch dir was für dieses Haus"
+     ]
+    },
+    {
+     "lines": [
+      "Wir singen schief, doch sind dabei",
+      "Und feiern mit dir bis um drei"
+     ]
+    }
+   ],
+   "closing": "Alles Liebe von",
+   "name": "uns allen"
+  },
+  {
+   "title": "Für dich",
+   "theme": "love",
+   "verses": [
+    {
+     "lines": [
+      "Du bist mein Licht an grauen Tagen",
+      "Ich wollte dir das längst schon sagen"
+     ]
+    },
+    {
+     "lines": [
+      "Mit dir ist jeder Abend schön",
+      "Ich möchte nie nach Hause gehn"
+     ]
+    },
+    {
+     "lines": [
+      "Drum halt mich fest und lass nicht los",
+      "Mein Glück mit dir ist riesengroß"
+     ]
+    }
+   ],
+   "closing": "In Liebe,",
+   "name": "dein Schatz"
+  },
+  {
+   "title": "Danke, Mama",
+   "theme": "spring",
+   "verses": [
+    {
+     "lines": [
+      "Die Blumen hier sind nur für dich",
+      "Denn du bist immer da für mich"
+     ]
+    },
+    {
+     "lines": [
+      "Du tröstest mich, du lachst mit mir",
+      "Am schönsten ist es stets bei dir"
+     ]
+    },
+    {
+     "lines": [
+      "Und blüht der Garten wieder bunt",
+      "Dann bist bestimmt du selbst der Grund"
+     ]
+    }
+   ],
+   "closing": "In Liebe,",
+   "name": "dein größter Fan"
+  },
+  {
+   "title": "Frohes neues Jahr",
+   "theme": "newyear",
+   "verses": [
+    {
+     "lines": [
+      "Die Uhr schlägt zwölf, Raketen steigen",
+      "Und wollen uns den Himmel zeigen"
+     ]
+    },
+    {
+     "lines": [
+      "Wir stoßen an auf dies und das",
+      "Auf ganz viel Glück und ganz viel Spaß"
+     ]
+    },
+    {
+     "lines": [
+      "Gesundheit, Freude, Sonnenschein",
+      "So soll das neue Jahr dir sein"
+     ]
+    }
+   ],
+   "closing": "Prost sagen",
+   "name": "die Nachbarn"
+  },
+  {
+   "title": "Schlaf gut",
+   "theme": "night",
+   "verses": [
+    {
+     "lines": [
+      "Der Mond schaut leise durch die Scheibe",
+      "Damit ich heute bei dir bleibe"
+     ]
+    },
+    {
+     "lines": [
+      "Dein Teddy schläft schon, hör mal hin",
+      "Er träumt, dass ich ein Eisbär bin"
+     ]
+    },
+    {
+     "lines": [
+      "Nun mach auch du die Augen zu",
+      "Die Sterne wünschen gute Ruh"
+     ]
+    }
+   ],
+   "closing": "Träum süß, sagen",
+   "name": "Mama und Papa"
+  },
+  {
+   "title": "Der Nikolaus war da",
+   "theme": "sinterklaas",
+   "verses": [
+    {
+     "lines": [
+      "Der Nikolaus kam durch die Nacht",
+      "Und hat dir etwas mitgebracht"
+     ]
+    },
+    {
+     "lines": [
+      "Er schaute lang in deinen Schuh",
+      "Und legte Nüsse noch dazu"
+     ]
+    },
+    {
+     "lines": [
+      "Doch iss nicht alles auf einmal auf",
+      "Sonst nimmt das Bauchweh seinen Lauf"
+     ]
+    }
+   ],
+   "closing": "Liebe Grüße vom",
+   "name": "Nikolaus"
+  },
+  {
+   "title": "Immer bei uns",
+   "theme": "memory",
+   "verses": [
+    {
+     "lines": [
+      "Wir zünden eine Kerze an",
+      "Damit ihr Licht dich finden kann"
+     ]
+    },
+    {
+     "lines": [
+      "In jedem Lied, in jedem Lachen",
+      "Wirst du uns weiter Freude machen"
+     ]
+    },
+    {
+     "lines": [
+      "Du bist nicht fort, du bist nur fern",
+      "Und leuchtest uns als heller Stern"
+     ]
+    }
+   ],
+   "closing": "Wir vermissen dich,",
+   "name": "wir alle"
+  }
+ ]
+}

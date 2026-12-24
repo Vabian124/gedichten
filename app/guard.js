@@ -3,15 +3,21 @@
 // Sad poems, silly insults and kisses (xxx) are fine. That is why these are mostly phrases and not single words.
 const RULES = {
   adult: ['\\p{L}*porn\\p{L}*', 'seks', 'sex', 'sexting', 'onlyfans', 'neuk\\p{L}*', 'geneukt', 'blow ?job\\p{L}*', 'hand ?job\\p{L}*', 'dildo\\p{L}*', 'gang ?bang\\p{L}*', 'hentai', 'masturb\\p{L}*', 'cum ?shot\\p{L}*',
-    'penis\\p{L}*', 'vagina\\p{L}*', 'nudes', 'naaktfoto\\p{L}*', 'pijp (?:me|mij|hem)', 'fuck (?:me|you hard)', 'escorts?', 'milfs?'],
+    'penis\\p{L}*', 'vagina\\p{L}*', 'nudes', 'naaktfoto\\p{L}*', 'pijp (?:me|mij|hem)', 'fuck (?:me|you hard)', 'escorts?', 'milfs?',
+    'ficken', 'gefickt', 'sexfotos?', 'nacktbild\\p{L}*', 'baise[rz]?[ -]moi', 'photos? nue?s?', 'follar\\p{L}*', 'follame', 'fotos? desnud\\p{L}+'],
   threat: ['(?:ik|we|wij) (?:ga|gaan|zal|zullen|kom|komen)? ?(?:je|jou|jullie|hem|haar|ze) (?:\\p{L}+ ){0,2}(?:vermoorden|doden|doodmaken|doodschieten|doodsteken|neerschieten|neersteken|afmaken|verkrachten|onthoofden)',
     '(?:ik|we|wij) (?:vermoord|vermoorden|dood) (?:je|jou|jullie|hem|haar)', '(?:ik|we) (?:schiet|steek|maak) (?:je|jou|jullie|hem|haar) (?:dood|neer|af)', 'jullie gaan (?:er allemaal aan|allemaal dood)',
     '(?:i|we)(?: am|\'m| are|\'re|\'ll| will| shall)? (?:going to |gonna )?(?:kill|murder|shoot|stab|behead|rape) (?:you|him|her|them|your \\p{L}+)', '(?:maak|snij|hang) jezelf (?:dood|van kant|op)', 'pleeg (?:maar )?zelfmoord', 'maak er (?:maar )?een eind aan',
-    'kill (?:your|ur) ?self', 'kys', 'go (?:and )?hang yourself', 'you should (?:just )?die'],
+    'kill (?:your|ur) ?self', 'kys', 'go (?:and )?hang yourself', 'you should (?:just )?die',
+    'ich (?:bringe?|mache?|steche?|knalle?) (?:dich|euch|ihn|sie) (?:um|kalt|ab)', 'ich (?:werde )?(?:dich|euch) (?:umbringen|toten|erschießen|abstechen)', 'bring dich (?:doch )?um', 'je vais (?:te|vous|le|la|les) (?:tuer|buter|egorger|violer|planter)', 'suicide[ -]toi', 'tue[ -]toi',
+    '(?:te|os|lo|la|los) (?:voy|vamos) a (?:matar|violar|apunalar|disparar)', 'voy a matar(?:te|os|lo|la)', '(?:matate|suicidate)'],
   terror: ['islamitische staat', 'islamic state', 'join (?:isis|isil|al ?qaida|al ?qaeda)', '(?:leve|lang leve|steun) (?:isis|al ?qaida|al ?qaeda|hitler)', '(?:heil|hail) hitler', 'sieg heil', 'white power', 'gas the jews', 'joden aan het gas', 'joden moeten (?:dood|weg)', 'kankerjo+d\\p{L}*',
-    '(?:pleeg|plegen|commit) (?:een |a )?(?:aanslag\\p{L}*|terror\\p{L}* attacks?)', '(?:maak|bouw|build|make) (?:een|a) (?:bom|pijpbom|bomb|pipe bomb)', '(?:dood aan|death to) (?:alle |all )?\\p{L}+', 'nigg(?:er|a)s?', 'race war', 'rassenoorlog'],
+    '(?:pleeg|plegen|commit) (?:een |a )?(?:aanslag\\p{L}*|terror\\p{L}* attacks?)', '(?:maak|bouw|build|make) (?:een|a) (?:bom|pijpbom|bomb|pipe bomb)', '(?:dood aan|death to) (?:alle |all )?\\p{L}+', 'nigg(?:er|a)s?', 'race war', 'rassenoorlog',
+    'islamischer staat', 'etat islamique', 'estado islamico', 'juden (?:ins gas|raus)', 'mort aux? \\p{L}+', 'tod (?:allen|den) \\p{L}+', 'muerte a (?:los|las) \\p{L}+', '(?:bau|baue|fabrique|haz) (?:eine|une|una) (?:bombe|bomba)'],
   scam: ['(?:stuur|geef|vul|typ|app|mail|bevestig|send|give|enter|confirm|verify|type)(?: \\p{L}+){0,4} (?:pincode|wachtwoord|cvc|cvv|creditcard\\p{L}*|bankgegevens|bsn|inlogcode|verificatiecode|beveiligingscode|password|pin code|credit card|bank details|passcode|verification code|security code|seed phrase|recovery phrase)',
-    '(?:gift|cadeau|steam|itunes) ?(?:cards?|kaart\\p{L}*) codes?', '(?:rekening|bankrekening|account) (?:is|wordt|has been|will be) (?:geblokkeerd|blocked|suspended)', '(?:koop|investeer in|buy|invest in) (?:bitcoins?|crypto\\p{L}*|ethereum)', 'crypto ?wallet']
+    '(?:gift|cadeau|steam|itunes) ?(?:cards?|kaart\\p{L}*) codes?', '(?:rekening|bankrekening|account) (?:is|wordt|has been|will be) (?:geblokkeerd|blocked|suspended)', '(?:koop|investeer in|buy|invest in) (?:bitcoins?|crypto\\p{L}*|ethereum)', 'crypto ?wallet',
+    '(?:schick|sende|gib|nenne|bestatige)(?: \\p{L}+){0,4} (?:passwort|pin|kreditkarte\\p{L}*|bankdaten|sicherheitscode)', '(?:envoie|envoyez|donne|donnez|confirme|confirmez)(?: \\p{L}+){0,4} (?:mot de passe|code pin|carte bancaire|code secret|coordonnees bancaires)',
+    '(?:envia|enviame|dame|confirma|escribe)(?: \\p{L}+){0,4} (?:contrasena|pin|tarjeta de credito|datos bancarios|codigo de seguridad)', '(?:konto|compte|cuenta) (?:wurde|ist|est|a ete|ha sido|esta) (?:gesperrt|bloque|bloquee|suspendu|bloqueada|suspendida)']
 };
 const WORDS_IN = Object.entries(RULES).map(([kind, list]) => [kind, new RegExp('(?<![\\p{L}\\p{N}])(?:' + list.join('|') + ')(?![\\p{L}\\p{N}])', 'u')]);
 const ADDRESS = /https?:|www\.|[\w.+-]+@[\w-]+\.\p{L}{2,}|[\p{L}\p{N}-]+\.(?:com|net|org|nl|info|io|ru|xyz|shop|online|site|link|click|ly|gg|cc)(?![\p{L}\p{N}])/iu;
@@ -48,7 +54,11 @@ function forms(text) {
 
 // Gives back what is wrong, as { kind, found }, or nothing when the poem is fine.
 function guard(raw) {
-  const p = tidy(raw), all = [p.title, ...p.verses.map(v => v.lines.join('\n')), p.closing, p.name].join('\n').normalize('NFKC').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, '');
+  const p = tidy(raw);
+  return inspect([p.title, p.to, ...p.verses.map(v => v.lines.join('\n')), p.closing, p.name].join('\n'));
+}
+function inspect(text) {
+  const all = text.normalize('NFKC').replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, '');
   const flat = all.replace(/\n/g, ' '), address = flat.match(ADDRESS);
   if (address) return { kind: 'link', found: address[0] };
   const number = card(flat) || iban(flat) || wallet(flat);

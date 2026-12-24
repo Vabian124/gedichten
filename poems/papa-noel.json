@@ -1,0 +1,51 @@
+{
+  "title": "Papá Noel tiene hambre",
+  "theme": "christmas",
+  "verses": [
+    {
+      "lines": [
+        "Papá Noel, de barba blanca y gran tamaño",
+        "Tenía más hambre que un caballo este año"
+      ],
+      "drawing": "plate"
+    },
+    {
+      "lines": [
+        "Entró a comer una hamburguesa",
+        "Y la acabó con gran destreza"
+      ],
+      "drawing": "burger"
+    },
+    {
+      "lines": [
+        "Miró a la gente a su alrededor",
+        "Todos con móviles, ¡qué horror!"
+      ],
+      "drawing": "phones"
+    },
+    {
+      "lines": [
+        "Te vio volver de Disney contento",
+        "Y supo tu regalo al momento"
+      ],
+      "drawing": "castle"
+    },
+    {
+      "lines": [
+        "Un libro te trae para leer",
+        "Y muchas cosas por aprender"
+      ],
+      "drawing": "book"
+    },
+    {
+      "lines": [
+        "Bueno, son dos, lo voy a contar",
+        "¡Ups! No lo debía revelar"
+      ],
+      "drawing": "books"
+    }
+  ],
+  "closing": "Muchas gracias y felices fiestas,",
+  "name": "Papá Noel",
+  "lang": "es"
+}

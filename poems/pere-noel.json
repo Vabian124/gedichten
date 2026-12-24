@@ -1,0 +1,51 @@
+{
+  "title": "Le père Noël a faim",
+  "theme": "christmas",
+  "verses": [
+    {
+      "lines": [
+        "Le père Noël à la barbe blanche",
+        "Avait une faim de cheval ce dimanche"
+      ],
+      "drawing": "plate"
+    },
+    {
+      "lines": [
+        "Il est entré prendre un burger",
+        "Et l’a mangé de très bon cœur"
+      ],
+      "drawing": "burger"
+    },
+    {
+      "lines": [
+        "Autour de lui, quelle drôle d’affaire",
+        "Des téléphones et rien d’autre à faire"
+      ],
+      "drawing": "phones"
+    },
+    {
+      "lines": [
+        "Puis il t’a vu rentrer de Disney",
+        "Et il a su quoi te donner"
+      ],
+      "drawing": "castle"
+    },
+    {
+      "lines": [
+        "Un très beau livre bien emballé",
+        "Que tu liras sous l’oreiller"
+      ],
+      "drawing": "book"
+    },
+    {
+      "lines": [
+        "Et puis non, j’en ai mis deux",
+        "Oups, le secret est fichu, tant mieux"
+      ],
+      "drawing": "books"
+    }
+  ],
+  "closing": "Merci et joyeux Noël,",
+  "name": "le père Noël",
+  "lang": "fr"
+}

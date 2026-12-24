@@ -1,0 +1,25 @@
+{
+ "name": "Gedichtenmaker",
+ "short_name": "Gedichtenmaker",
+ "description": "Maak een Sinterklaasgedicht, kerstgedicht of verjaardagsgedicht dat beweegt. Typ je tekst, de tekeningen komen vanzelf. Geef het met een link of QR-code.",
+ "lang": "nl",
+ "start_url": "./",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#081522",
+ "theme_color": "#081522",
+ "icons": [
+  {
+   "src": "../img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

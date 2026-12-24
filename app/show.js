@@ -6,7 +6,7 @@ function show(raw, credit, still) {
   const p = tidy(raw), at = scrollY;
   if (stop) stop();
   document.documentElement.lang = p.lang;
-  document.documentElement.className = still ? 'preview' : 'js';
+  document.documentElement.className = still ? 'preview' : parent !== window ? 'preview js' : 'js';
   document.title = heading(p);
   document.getElementById('look').textContent = style(p);
   place.className = classes(p);
@@ -32,11 +32,12 @@ async function open() {
       if (!/^[a-z0-9-]{1,60}$/.test(file)) throw new Error('bad name');
       const answer = await fetch('../poems/' + file + '.json');
       if (!answer.ok) throw new Error('no such poem');
-      show(await answer.json(), { href: '../maak/' });
+      const poem = tidy(await answer.json());
+      show(poem, { href: '../' + MAKER[poem.lang] });
     } else {
       const code = location.hash.slice(1), poem = await fromLink(code);
       if (blockedLink(code) || guard(poem)) return refuse('Dit gedicht laten we niet zien, omdat er iets in staat dat hier niet mag. Vertrouw je de afzender niet? Vul dan nergens gegevens in.<br>We don’t show this poem, because it has something in it that is not allowed here.');
-      show(poem, { href: '../maak/', visitor: true });
+      show(poem, { href: '../' + MAKER[poem.lang], visitor: true });
     }
   } catch {
     refuse('Dit gedicht is niet te openen. Misschien is de link niet helemaal meegekomen.<br>This poem won’t open. The link may have been cut off.');
@@ -46,7 +47,7 @@ async function open() {
 if (parent !== window && new URLSearchParams(location.search).has('preview')) {
   addEventListener('message', e => {
     if (e.source !== parent || e.origin !== location.origin || !e.data) return;
-    if (e.data.poem) show(e.data.poem, null, true);
+    if (e.data.poem) show(e.data.poem, null, !e.data.unwrap);
     if (Number.isInteger(e.data.go)) {
       const spot = e.data.go < 0 ? place.querySelector('.start') : place.querySelectorAll('.verse')[e.data.go];
       // Not scrollIntoView: that would move the maker around this page as well.

@@ -1,0 +1,308 @@
+{
+ "name": "Français",
+ "locale": "fr_FR",
+ "path": "fr/",
+ "example": "pere-noel",
+ "title": "Créer un poème à offrir, gratuit | Fabrique à poèmes",
+ "desc": "Transforme ton poème en page animée pour Noël, un anniversaire ou une déclaration. Les dessins viennent tout seuls. Offre-le avec un lien ou un QR code.",
+ "ui": {
+  "brand": "Fabrique à poèmes",
+  "navMake": "Créer",
+  "navExamples": "Exemples",
+  "navHelp": "Aide",
+  "navPoem": "Le poème de Noël",
+  "menu": "Menu",
+  "language": "Langue",
+  "head": "Crée un poème à offrir",
+  "lead": "Écris ou colle ton texte. Les dessins, l’ambiance et les majuscules viennent tout seuls.",
+  "poem": "Ton poème",
+  "hint": "Laisse une ligne vide pour un nouvel écran. Les longs textes sont découpés pour toi.",
+  "example": "Commencer avec cet exemple",
+  "load": "Ouvrir un poème enregistré",
+  "clear": "Effacer",
+  "title": "Titre",
+  "to": "C’est pour qui ?",
+  "closing": "Formule de fin",
+  "name": "De la part de",
+  "wrap": "Emballe-le comme un cadeau. On touche le papier pour l’ouvrir.",
+  "auto": "Automatique",
+  "caps": "Majuscules",
+  "signs": "Ponctuation soignée et smileys",
+  "symbols": "Dessins dans le texte",
+  "theme": "Ambiance",
+  "art": "Dessins",
+  "private": "Ton poème reste dans ce navigateur et dans le lien que tu partages. Il n’est enregistré nulle part.",
+  "give": "Offrir le poème",
+  "look": "Voir",
+  "edit": "Continuer à écrire",
+  "pick": "Choisis un dessin",
+  "search": "Cherche, par exemple chien ou fête",
+  "nothing": "Rien trouvé. Essaie un autre mot ou un emoji.",
+  "none": "Aucun",
+  "emoji": "Ou un emoji",
+  "use": "Utiliser",
+  "gift": "Prêt à offrir",
+  "saveCode": "Enregistrer le QR code",
+  "link": "Lien",
+  "copy": "Copier le lien",
+  "send": "Envoyer",
+  "open": "Le voir",
+  "inside": "Tout le poème est dans le lien. Si tu changes quelque chose, partage le nouveau lien.",
+  "tooLong": "Ce poème est trop long pour un lien. Enregistre-le ci-dessous comme page web et envoie ce fichier.",
+  "files": "En fichier",
+  "savePage": "Page web",
+  "saveFile": "Poème à modifier plus tard",
+  "copied": "Lien copié",
+  "first": "Écris d’abord une ligne, ou commence avec l’exemple",
+  "cleared": "Effacé.",
+  "replaced": "Ton poème précédent a été remplacé.",
+  "back": "Récupérer",
+  "wrong": "Ce n’est pas un fichier de poème",
+  "long": "Trop long pour un QR code. Le lien fonctionne.",
+  "change": "Changer",
+  "scan": "QR code avec ton poème",
+  "close": "Fermer",
+  "preview": "Aperçu de ton poème",
+  "big": "Imprime-le sur au moins {n} cm de large pour que tous les téléphones le lisent.",
+  "screens": "Réparti sur {n} écrans.",
+  "cut": "Cela fait {n} écrans. Seuls les {max} premiers tiennent.",
+  "fix": "Le retirer",
+  "fixed": "Corrigé.",
+  "exHead": "Des exemples pour commencer",
+  "exLead": "Choisis-en un et fais-en le tien.",
+  "useIt": "Utiliser ce poème",
+  "drawHead": "80 dessins qui reconnaissent tes mots",
+  "drawLead": "Écris chien et un chien apparaît. Écris Noël et les cloches se balancent. Ça marche en cinq langues.",
+  "faqHead": "Questions",
+  "foot": "Gratuit et dans le domaine public : chacun peut en faire ce qu’il veut. Sans compte, sans publicité, sans cookies.",
+  "code": "Code sur GitHub",
+  "kinds": {
+   "feast": "Fête",
+   "animals": "Animaux",
+   "food": "À manger",
+   "nature": "Nature",
+   "travel": "En route",
+   "play": "Jouer",
+   "things": "Objets"
+  },
+  "stop": {
+   "link": "Un lien ou une adresse mail ne peut pas être dans un poème",
+   "pay": "Un numéro de carte ou de compte ne peut pas être dans un poème",
+   "phone": "Un numéro de téléphone ne peut pas être dans un poème",
+   "scam": "Cela ressemble à une arnaque",
+   "threat": "Une menace ne peut pas être dans un poème",
+   "terror": "La haine et la violence n’ont pas leur place dans un poème",
+   "adult": "Le contenu pour adultes n’a pas sa place dans un poème"
+  }
+ },
+ "faq": [
+  [
+   "Comment créer un poème numérique ?",
+   "Écris ou colle ton texte et laisse une ligne vide entre les strophes. Chaque strophe a son propre écran, avec un dessin qui va avec les mots. Terminé ? Partage le lien."
+  ],
+  [
+   "Comment mettre un poème sur un cadeau ?",
+   "Choisis « Offrir le poème » et enregistre le QR code. Imprime-le et colle-le sur le cadeau. Il suffit de le scanner avec un téléphone pour voir le poème."
+  ],
+  [
+   "Est-ce gratuit ?",
+   "Oui, entièrement. Il ne faut pas de compte et il n’y a pas de publicité."
+  ],
+  [
+   "Où mon poème est-il enregistré ?",
+   "Nulle part sur internet. Tout le poème est dans le lien lui-même. Seules les personnes qui ont le lien peuvent le lire."
+  ],
+  [
+   "Puis-je modifier mon poème plus tard ?",
+   "Oui. Il reste dans ton navigateur et tu peux l’enregistrer comme fichier. Après une modification, tu obtiens un nouveau lien."
+  ],
+  [
+   "Le poème peut-il être lu à voix haute ?",
+   "Oui. Touche le bouton de lecture dans le poème. Ton téléphone le lit et fait défiler les écrans."
+  ]
+ ],
+ "poems": [
+  {
+   "title": "Joyeux anniversaire",
+   "theme": "birthday",
+   "verses": [
+    {
+     "lines": [
+      "Le gâteau attend, les ballons aussi",
+      "Tous tes amis sont réunis"
+     ]
+    },
+    {
+     "lines": [
+      "Souffle bien fort sur tes bougies",
+      "Et fais un vœu pour toute la vie"
+     ]
+    },
+    {
+     "lines": [
+      "On chante faux mais avec cœur",
+      "Une année de plus, que du bonheur"
+     ]
+    }
+   ],
+   "closing": "Gros bisous de",
+   "name": "nous tous"
+  },
+  {
+   "title": "Pour toi",
+   "theme": "love",
+   "verses": [
+    {
+     "lines": [
+      "Tu es mon soleil quand il pleut",
+      "Avec toi tout va toujours mieux"
+     ]
+    },
+    {
+     "lines": [
+      "Un thé bien chaud, ta main dans la mienne",
+      "Et je rayonne toute la semaine"
+     ]
+    },
+    {
+     "lines": [
+      "Reste avec moi encore longtemps",
+      "Je t’aime un peu plus à chaque instant"
+     ]
+    }
+   ],
+   "closing": "Je t’aime,",
+   "name": "moi"
+  },
+  {
+   "title": "Merci maman",
+   "theme": "spring",
+   "verses": [
+    {
+     "lines": [
+      "Ces fleurs du jardin sont pour toi",
+      "Pour tous les câlins dans tes bras"
+     ]
+    },
+    {
+     "lines": [
+      "Tu sais soigner tous mes chagrins",
+      "Et me faire rire chaque matin"
+     ]
+    },
+    {
+     "lines": [
+      "Quand le printemps revient ici",
+      "C’est ton sourire qui fleurit"
+     ]
+    }
+   ],
+   "closing": "Avec amour,",
+   "name": "ton plus grand fan"
+  },
+  {
+   "title": "Bonne année",
+   "theme": "newyear",
+   "verses": [
+    {
+     "lines": [
+      "Minuit sonne, le ciel s’allume",
+      "Les étoiles changent de costume"
+     ]
+    },
+    {
+     "lines": [
+      "On lève nos verres aux jours passés",
+      "Et à tous ceux qui vont arriver"
+     ]
+    },
+    {
+     "lines": [
+      "Santé, amour, éclats de rire",
+      "Voilà ce que je veux te dire"
+     ]
+    }
+   ],
+   "closing": "Bonne année,",
+   "name": "les voisins"
+  },
+  {
+   "title": "Bonne nuit",
+   "theme": "night",
+   "verses": [
+    {
+     "lines": [
+      "La lune passe à la fenêtre",
+      "Et voit tes rêves apparaître"
+     ]
+    },
+    {
+     "lines": [
+      "Ton ours en peluche dort déjà",
+      "Il t’a gardé une place dans ses bras"
+     ]
+    },
+    {
+     "lines": [
+      "Ferme les yeux, mon petit trésor",
+      "Demain le soleil brillera encore"
+     ]
+    }
+   ],
+   "closing": "Fais de beaux rêves,",
+   "name": "maman et papa"
+  },
+  {
+   "title": "Saint Nicolas est passé",
+   "theme": "sinterklaas",
+   "verses": [
+    {
+     "lines": [
+      "Saint Nicolas est passé cette nuit",
+      "Sur son cheval, sans faire de bruit"
+     ]
+    },
+    {
+     "lines": [
+      "Il a posé dans ton soulier",
+      "Un petit paquet bien ficelé"
+     ]
+    },
+    {
+     "lines": [
+      "Donne la carotte à son cheval",
+      "Et mange tes biscuits, c’est normal"
+     ]
+    }
+   ],
+   "closing": "Amicalement,",
+   "name": "Saint Nicolas"
+  },
+  {
+   "title": "Toujours avec nous",
+   "theme": "memory",
+   "verses": [
+    {
+     "lines": [
+      "Une bougie brille doucement",
+      "Tu nous manques énormément"
+     ]
+    },
+    {
+     "lines": [
+      "Mais dans une chanson, dans un rire",
+      "Revient toujours ton beau sourire"
+     ]
+    },
+    {
+     "lines": [
+      "Tu n’es pas loin, quand vient le soir",
+      "C’est ton étoile qu’on vient voir"
+     ]
+    }
+   ],
+   "closing": "Tu nous manques,",
+   "name": "nous tous"
+  }
+ ]
+}

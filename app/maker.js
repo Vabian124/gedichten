@@ -1,47 +1,35 @@
-const TEXT = {
-  nl: {
-    head: 'Maak een gedicht om te geven', poem: 'Je gedicht', hint: 'Laat een regel leeg voor een nieuw scherm. De tekeningen en de sfeer kiezen zichzelf uit je woorden.',
-    example: 'Begin met dit voorbeeld', load: 'Open een bewaard gedicht', clear: 'Maak leeg', title: 'Titel', closing: 'Groet', name: 'Van', theme: 'Sfeer', art: 'Tekeningen',
-    private: 'Je gedicht blijft in deze browser en in de link die je deelt. Het wordt nergens opgeslagen.', give: 'Geef je gedicht', look: 'Bekijk', edit: 'Schrijf verder',
-    pick: 'Kies een tekening', none: 'Geen', emoji: 'Of een emoji', use: 'Gebruik', gift: 'Klaar om te geven', saveCode: 'Bewaar QR-code', link: 'Link', copy: 'Kopieer link', send: 'Verstuur',
-    open: 'Bekijk het', inside: 'Het hele gedicht zit in de link. Verander je iets, deel dan de nieuwe link.', files: 'Als bestand', savePage: 'Webpagina', saveFile: 'Gedicht om later te bewerken',
-    copied: 'Link gekopieerd', first: 'Schrijf eerst een regel, of begin met het voorbeeld', cleared: 'Leeggemaakt.', back: 'Terughalen', wrong: 'Dit is geen gedichtbestand', long: 'Te lang voor een QR-code. De link werkt wel.', change: 'Wijzig', scan: 'QR-code met je gedicht', close: 'Sluit', preview: 'Voorbeeld van je gedicht', from: 'kerstman',
-    stop: { link: 'Een link of mailadres kan niet in een gedicht', pay: 'Een kaart- of rekeningnummer kan niet in een gedicht', phone: 'Een telefoonnummer kan niet in een gedicht', scam: 'Dit lijkt op oplichting', threat: 'Een bedreiging kan niet in een gedicht', terror: 'Haat en geweld kunnen niet in een gedicht', adult: '18+ kan niet in een gedicht' }, alter: 'Verander dat stukje, dan kun je het delen.', big: n => `Print hem minstens ${n} cm breed, dan leest elke telefoon hem.`
-  },
-  en: {
-    head: 'Make a poem to give away', poem: 'Your poem', hint: 'Leave a line empty for a new screen. The drawings and the mood pick themselves from your words.',
-    example: 'Start with this example', load: 'Open a saved poem', clear: 'Clear', title: 'Title', closing: 'Greeting', name: 'From', theme: 'Mood', art: 'Drawings',
-    private: 'Your poem stays in this browser and in the link you share. It is not stored anywhere.', give: 'Give your poem', look: 'Look', edit: 'Keep writing',
-    pick: 'Choose a drawing', none: 'None', emoji: 'Or an emoji', use: 'Use', gift: 'Ready to give', saveCode: 'Save QR code', link: 'Link', copy: 'Copy link', send: 'Send',
-    open: 'Look at it', inside: 'The whole poem is inside the link. If you change something, share the new link.', files: 'As a file', savePage: 'Web page', saveFile: 'Poem to edit later',
-    copied: 'Link copied', first: 'Write a line first, or start with the example', cleared: 'Cleared.', back: 'Bring back', wrong: 'This is not a poem file', long: 'Too long for a QR code. The link does work.', change: 'Change', scan: 'QR code with your poem', close: 'Close', preview: 'Preview of your poem', from: 'santa',
-    stop: { link: 'A link or email address can’t be in a poem', pay: 'A card or account number can’t be in a poem', phone: 'A phone number can’t be in a poem', scam: 'This looks like a scam', threat: 'A threat can’t be in a poem', terror: 'Hate and violence can’t be in a poem', adult: 'Adult content can’t be in a poem' }, alter: 'Change that bit and you can share it.', big: n => `Print it at least ${n} cm wide, so every phone can read it.`
-  }
-};
+// The maker page. Its texts are in the page itself, see tools/build.py.
+const PAGE = JSON.parse(document.getElementById('texts').textContent), w = PAGE.ui, lang = PAGE.lang;
+const $ = id => document.getElementById(id), KEY = 'gedicht';
+const FIELDS = ['title', 'to', 'closing', 'name'], SWITCHES = ['caps', 'signs', 'symbols', 'wrap'];
+const blank = () => ({ text: '', title: '', to: '', closing: '', name: '', theme: '', art: [], caps: true, signs: true, symbols: true, wrap: false });
+let s = blank(), ready = false, row = 0, timer, noteTimer;
+const put = (text, values) => text.replace(/\{(\w+)\}/g, (m, k) => values[k]);
+
 // Words that give away the occasion. The mood follows them until somebody picks one.
 const OCCASION = [
-  ['sinterklaas', /sint|sinterklaas|pepernoot|pepernoten|stoomboot|mijter|schimmel|saint nicholas/], ['christmas', /kerst|kerstman|kerstboom|rendier|santa|christmas|xmas|reindeer/],
-  ['birthday', /jarig|verjaardag|gefeliciteerd|hoera|birthday|happy \w+teenth/], ['love', /liefste|verliefd|valentijn|hou van|houd van|trouw|bruid|valentine|love you|in love|wedding/],
-  ['night', /droom|dromen|slaap|slapen|welterusten|sterren|dream|sleep|good ?night|lullaby|stars/], ['spring', /lente|bloem|tuin|moeder|mama|bedankt|zomer|vakantie|spring|flower|garden|mother|summer|thank/]];
-const $ = id => document.getElementById(id), KEY = 'gedicht';
-const blank = () => ({ text: '', title: '', closing: '', name: '', theme: '', art: [] });
-const examples = {};
-let s = blank(), lang = navigator.language.startsWith('nl') ? 'nl' : 'en', ready = false, row = 0, timer, noteTimer;
-
-const chunks = text => text.split(/\n\s*\n/).map(c => c.split('\n').map(l => l.trim()).filter(Boolean)).filter(c => c.length);
+  ['memory', /overleden|overlijden|begrafenis|afscheid van|in memoriam|rust zacht|we missen je|wij missen je|passed away|funeral|rest in peace|we miss you|verstorben|gestorben|beerdigung|ruhe in frieden|wir vermissen|décédé|enterrement|repose en paix|tu nous manques|falleci|funeral|descansa en paz|te echamos de menos/],
+  ['newyear', /nieuwjaar|nieuw jaar|oud en nieuw|jaarwisseling|new year|neujahr|neues jahr|silvester|bonne année|nouvel an|nouvelle année|año nuevo|nochevieja/],
+  ['sinterklaas', /sint(?!\p{L})|sinterklaas|pepernoot|pepernoten|stoomboot|mijter|schimmel|saint nicholas|nikolaus|saint[ -]nicolas|san nicolás/u],
+  ['christmas', /kerst|rendier|santa|christmas|xmas|reindeer|weihnacht|christkind|rentier|noël|navidad|reyes magos/],
+  ['birthday', /jarig|verjaardag|gefeliciteerd|hoera|birthday|geburtstag|alles gute|glückwunsch|anniversaire|cumpleaños|felicidades/],
+  ['love', /liefste|verliefd|valentijn|hou van|houd van|bruiloft|bruid|valentine|love you|in love|wedding|liebe dich|verliebt|valentinstag|hochzeit|je t'aime|je t’aime|amoureu|mariage|saint-valentin|te quiero|te amo|enamorad|boda/],
+  ['night', /droom|dromen|slaap|slapen|welterusten|sterren|dream|sleep|good ?night|lullaby|stars|schlaf|gute nacht|träum|sterne|bonne nuit|dors |rêve|étoiles|buenas noches|duerm|sueñ|estrellas/],
+  ['spring', /lente|bloem|tuin|moeder|mama|bedankt|zomer|vakantie|spring|flower|garden|mother|summer|thank|frühling|blume|garten|mutter|danke|sommer|printemps|fleur|jardin|maman|merci|été|primavera|flor|mamá|gracias|verano/]];
 const own = () => chunks(s.text).length > 0;
-const mood = () => {
-  if (s.theme) return s.theme;
-  const words = (s.title + ' ' + s.text + ' ' + s.closing + ' ' + s.name).toLowerCase(), hit = OCCASION.find(o => o[1].test(words));
-  return hit ? hit[0] : 'christmas';
-};
+const words = () => [s.title, s.text, s.closing, s.name].join(' ').toLowerCase();
+const mood = () => s.theme || (OCCASION.find(o => o[1].test(words())) || ['christmas'])[0];
+const tongue = () => detect(s.text.slice(0, 5000), lang) || lang;
+
 // What the preview shows: your poem, or the example as long as there is none.
 function current() {
-  if (!own()) return { ...(examples[lang] || { verses: [] }), theme: s.theme || 'christmas' };
-  const verses = chunks(s.text).map((lines, i) => typeof s.art[i] === 'string' ? { lines, drawing: s.art[i] } : { lines });
-  return tidy({ title: s.title, theme: mood(), lang, verses, closing: s.closing, name: s.name });
+  if (!own()) return { ...PAGE.example, theme: s.theme || 'christmas', to: s.to, wrap: s.wrap };
+  const l = tongue(), fix = t => t.split('\n').map(x => neat(x, l, s)).join('\n');
+  const verses = chunks(s.text).slice(0, MAX_SCREENS).map((lines, i) => ({ lines: lines.map(x => neat(x, l, s)), ...(typeof s.art[i] === 'string' ? { drawing: s.art[i] } : {}) }));
+  return tidy({ title: fix(s.title), theme: mood(), lang: l, verses, closing: fix(s.closing), name: s.signs ? signs(s.name, l) : s.name, to: s.to, wrap: s.wrap, symbols: s.symbols });
 }
-// Chosen drawings stay with their verse when one is added or removed above it.
+// Chosen drawings stay with their verse when one is added or removed above it, and go when a verse is replaced by another.
+const alike = (x, y) => { const a = new Set(simple(x).match(/[\p{L}\p{N}]+/gu)), b = simple(y).match(/[\p{L}\p{N}]+/gu) || []; return b.filter(k => a.has(k)).length * 3 >= Math.min(a.size, b.length); };
 function follow(before, after) {
   const a = chunks(before).map(String), b = chunks(after).map(String), art = Array(b.length).fill(null);
   let top = 0, end = 0;
@@ -49,45 +37,30 @@ function follow(before, after) {
   while (end < a.length - top && end < b.length - top && a[a.length - 1 - end] === b[b.length - 1 - end]) end++;
   for (let i = 0; i < b.length; i++) {
     const old = i >= b.length - end ? i - b.length + a.length : i;
-    if (i < top || i >= b.length - end || old < a.length - end) art[i] = s.art[old] ?? null;
+    if (i < top || i >= b.length - end || old < a.length - end && alike(a[old], b[i])) art[i] = s.art[old] ?? null;
   }
   return art;
 }
 
 function note(text, action, run) {
   $('note').textContent = text; clearTimeout(noteTimer);
-  if (action) { const b = document.createElement('button'); b.textContent = action; b.onclick = () => { $('note').textContent = ''; run(); }; $('note').append(b); }
+  if (action) { const b = document.createElement('button'); b.type = 'button'; b.textContent = action; b.onclick = () => { $('note').textContent = ''; run(); }; $('note').append(b); }
   noteTimer = setTimeout(() => $('note').textContent = '', action ? 9000 : 3500);
 }
 const tell = data => { if (ready) $('view').contentWindow.postMessage(data, location.origin === 'null' ? '*' : location.origin); };
-
-function words() {
-  const w = TEXT[lang];
-  document.documentElement.lang = lang; document.title = w.head;
-  document.querySelectorAll('[data-t]').forEach(x => x.textContent = w[x.dataset.t]);
-  document.querySelectorAll('[data-close]').forEach(x => x.setAttribute('aria-label', w.close));
-  document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === lang));
-  $('look').textContent = document.body.classList.contains('looking') ? w.edit : w.look;
-  $('view').title = w.preview; $('code').setAttribute('aria-label', w.scan);
-  $('themes').replaceChildren(...Object.entries(THEMES).map(([id, t]) => {
-    const l = document.createElement('label');
-    l.innerHTML = `<input type="radio" name="theme" value="${id}"><i style="background:radial-gradient(circle at 42% 38%,${t.moon})"><svg viewBox="0 0 320 330" aria-hidden="true">${FACE[t.face]}</svg></i><span>${t[lang]}</span>`;
-    return l;
-  }));
-  const e = examples[lang];
-  if (e) $('poem').placeholder = e.verses.map(v => v.lines.join('\n')).join('\n\n');
-}
-function fields() { ['title', 'closing', 'name'].forEach(k => $(k).value = s[k]); $('poem').value = s.text; }
+const undo = old => () => { s = old; fields(); paint(); };
+function fields() { FIELDS.forEach(k => $(k).value = s[k]); SWITCHES.forEach(k => $(k).checked = s[k]); $('poem').value = s.text; }
 
 function paint() {
-  const p = tidy(current()), t = THEMES[p.theme], w = TEXT[lang], root = document.documentElement.style;
+  const p = tidy(current()), t = THEMES[p.theme], root = document.documentElement.style, mine = own(), count = chunks(s.text).length;
   root.colorScheme = p.theme === 'spring' ? 'light' : 'dark';
   root.setProperty('--sky', t.sky[0]); root.setProperty('--ink', t.ink); root.setProperty('--accent', t.accent);
   document.querySelector('meta[name=theme-color]').content = t.sky[0];
   document.querySelector(`#themes [value=${p.theme}]`).checked = true;
-  $('art-set').hidden = !own(); $('example').hidden = own(); $('clear').hidden = !(own() || s.title || s.closing || s.name);
-  const e = examples[lang];
-  if (e) { $('title').placeholder = own() ? chunks(s.text)[0][0] : e.title; $('closing').placeholder = own() ? '' : e.closing; $('name').placeholder = own() ? '' : e.name; }
+  $('art-set').hidden = !mine; $('example').hidden = mine; $('clear').hidden = !(mine || FIELDS.some(k => s[k]));
+  $('screens').textContent = !mine ? '' : count > MAX_SCREENS ? put(w.cut, { n: count, max: MAX_SCREENS }) : count > 1 ? put(w.screens, { n: count }) : '';
+  $('title').placeholder = mine ? heading({ ...p, title: '' }) : PAGE.example.title;
+  $('closing').placeholder = mine ? '' : PAGE.example.closing; $('name').placeholder = mine ? '' : PAGE.example.name;
   // Keep the rows themselves, so the keyboard focus stays where it is.
   const list = $('verses');
   while (list.children.length > p.verses.length) list.lastChild.remove();
@@ -102,18 +75,28 @@ function paint() {
     text.textContent = v.lines[0]; change.textContent = w.change;
   });
   tell({ poem: p }); warn();
-  try { localStorage.setItem(KEY, JSON.stringify({ ...s, lang })); } catch {}
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
 }
 const soon = () => { clearTimeout(timer); timer = setTimeout(paint, 200); };
 
+// All drawings, in groups, found by any of their words in any language.
+function gallery(search, now) {
+  const want = simple(search.trim()), box = $('drawings'), groups = {};
+  const fits = id => !want || simple(DRAWINGS[id].words.replace(/\*/g, '')).split(/[|,]/).some(x => x.startsWith(want) || want.length > 3 && want.startsWith(x) && x.length > 3);
+  Object.keys(DRAWINGS).filter(fits).forEach(id => (groups[DRAWINGS[id].kind] ??= []).push(id));
+  const button = id => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', id === now);
+    b.innerHTML = `<span class="thumb" aria-hidden="true">${id ? picture(id, 'pick' + id) : ''}</span>${id ? esc(nameOf(id, lang)) : w.none}`;
+    b.onclick = () => take(id); return b;
+  };
+  box.replaceChildren(...Object.entries(groups).flatMap(([kind, ids]) => { const h = document.createElement('h3'); h.textContent = w.kinds[kind]; return [h, ...ids.map(button)]; }));
+  if (!want) box.prepend(button(''));
+  if (!box.children.length) box.textContent = w.nothing;
+}
 function choose(i) {
   row = i; tell({ go: i });
   const now = tidy(current()).verses[i].drawing;
-  $('drawings').replaceChildren(...['', ...Object.keys(DRAWINGS)].map(n => {
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', n === now);
-    b.innerHTML = `<span class="thumb" aria-hidden="true">${n ? picture(n, 'pick' + n) : ''}</span>${n ? DRAWINGS[n][lang] : TEXT[lang].none}`;
-    b.onclick = () => take(n); return b;
-  }));
+  $('search').value = ''; gallery('', now);
   $('emoji').value = has(DRAWINGS, now) ? '' : now;
   $('pick').showModal();
 }
@@ -124,79 +107,94 @@ function take(drawing) {
 }
 
 function fill(raw) {
-  $('note').textContent = '';
-  const p = tidy(raw);
-  s = { text: p.verses.map(v => v.lines.join('\n')).join('\n\n'), title: p.title, closing: p.closing, name: p.name, theme: p.theme, art: p.verses.map(v => v.drawing) };
+  const p = tidy(raw), old = s, had = own();
+  s = { ...blank(), text: p.verses.map(v => v.lines.join('\n')).join('\n\n'), title: p.title, to: p.to, closing: p.closing, name: p.name, theme: p.theme, art: p.verses.map(v => v.drawing), symbols: p.symbols, wrap: p.wrap };
   fields(); paint(); tell({ go: -1 });
+  if (had) note(w.replaced, w.back, undo(old)); else $('note').textContent = '';
 }
 function save(name, blob) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 9000);
 }
-const fileName = p => heading(p).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'gedicht';
+const fileName = p => simple(heading(p)).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'gedicht';
 
-// Says what can't be shared, while typing and before giving.
+// Says what can't be shared, while typing and before giving, and offers to take it out.
 function warn() {
-  const bad = own() && guard(current()), w = TEXT[lang], text = bad ? `${w.stop[bad.kind]}: “${bad.found}”. ${w.alter}` : '';
-  if ($('stop').textContent !== text) $('stop').textContent = text;
+  const bad = own() && guard(current()), text = bad ? `${w.stop[bad.kind]}: “${bad.found}”. ` : '';
+  if ($('stop-text').textContent !== text) $('stop-text').textContent = text;
+  $('stop').hidden = !bad;
   return bad;
+}
+function mend() {
+  const old = s; s = { ...s };
+  const text = repair(s.text); s.art = follow(s.text, text); s.text = text;
+  FIELDS.forEach(k => { if (inspect(s[k])) s[k] = repair(s[k]); });
+  // Still wrong when put together, such as half a sentence in the title: drop the small fields.
+  for (const k of ['title', 'closing', 'name', 'to']) if (own() && guard(current())) s[k] = '';
+  fields(); paint(); $('poem').focus({ preventScroll: true });
+  note(w.fixed, w.back, undo(old));
 }
 
 async function give() {
-  if (!own()) { note(TEXT[lang].first); $('poem').focus(); return; }
+  if (!own()) { note(w.first); $('poem').focus(); return; }
   clearTimeout(timer); paint();
-  if (warn()) { $('stop').scrollIntoView({ block: 'center' }); $('poem').focus({ preventScroll: true }); return; }
-  const p = tidy(current()), url = new URL('../g/#' + await toLink(p), location.href).href, c = $('code'), pen = c.getContext('2d');
-  $('link').value = url; $('open').href = url; $('send').hidden = !navigator.share;
-  pen.fillStyle = '#fff'; pen.fillRect(0, 0, c.width, c.height);
-  const fits = url.length < 2300; $('size').textContent = '';
+  if (warn()) { $('stop').scrollIntoView({ block: 'center' }); $('fix').focus({ preventScroll: true }); return; }
+  const p = tidy(current()), code = await toLink(p), url = new URL('../g/#' + code, location.href).href, c = $('code'), pen = c.getContext('2d');
+  const linked = code.length <= MAX_LINK, fits = url.length < 2300;
+  $('link-set').hidden = !linked; $('too-long').hidden = linked;
+  $('link').value = url; $('open').href = url; $('send').hidden = !navigator.share; $('size').textContent = !linked ? '' : w.long;
   if (fits) {
     const m = qr(url), dot = Math.max(4, Math.floor(900 / (m.length + 8)));
     c.width = c.height = dot * (m.length + 8);
     pen.fillStyle = '#fff'; pen.fillRect(0, 0, c.width, c.height); pen.fillStyle = '#081522';
-    $('size').textContent = TEXT[lang].big(Math.max(3, Math.ceil(m.length * .06 + .5)));
+    $('size').textContent = put(w.big, { n: Math.max(3, Math.ceil(m.length * .06 + .5)) });
     m.forEach((r, y) => r.forEach((on, x) => { if (on) pen.fillRect((x + 4) * dot, (y + 4) * dot, dot, dot); }));
   }
   c.hidden = $('save-code').hidden = !fits;
   if (!$('gift').open) $('gift').showModal();
-  if (!fits) note(TEXT[lang].long);
 }
+
+$('themes').innerHTML = Object.entries(THEMES).map(([id, t]) => `<label><input type="radio" name="theme" value="${id}"><i style="background:radial-gradient(circle at 42% 38%,${t.moon})"><svg viewBox="0 0 320 330" aria-hidden="true">${FACE[t.face]}</svg></i><span>${esc(t.name[LANGS.indexOf(lang)])}</span></label>`).join('');
+document.querySelectorAll('[data-face]').forEach(x => { const t = THEMES[x.dataset.face]; x.style.background = `radial-gradient(circle at 42% 38%,${t.moon})`; x.innerHTML = `<svg viewBox="0 0 320 330">${FACE[t.face]}</svg>`; });
+document.querySelectorAll('[data-draw]').forEach(x => x.innerHTML = picture(x.dataset.draw, 'show' + x.dataset.draw));
+$('poem').placeholder = PAGE.example.verses.map(v => v.lines.join('\n')).join('\n\n');
 
 $('poem').addEventListener('input', e => { s.art = follow(s.text, e.target.value); s.text = e.target.value; soon(); });
 $('poem').addEventListener('click', e => { if (own()) tell({ go: Math.max(0, chunks(s.text.slice(0, e.target.selectionStart) + 'x').length - 1) }); });
-['title', 'closing', 'name'].forEach(k => $(k).addEventListener('input', e => { s[k] = e.target.value; soon(); }));
+FIELDS.forEach(k => $(k).addEventListener('input', e => { s[k] = e.target.value; soon(); }));
+SWITCHES.forEach(k => $(k).addEventListener('change', e => { s[k] = e.target.checked; paint(); if (k === 'wrap' && s.wrap) tell({ poem: tidy(current()), unwrap: true }); }));
 $('form').addEventListener('submit', e => e.preventDefault());
 $('themes').addEventListener('change', e => { s.theme = e.target.value; paint(); });
-document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; words(); paint(); });
-$('example').onclick = () => { if (examples[lang]) fill(examples[lang]); };
-$('clear').onclick = () => { const old = s; s = blank(); fields(); paint(); tell({ go: -1 }); note(TEXT[lang].cleared, TEXT[lang].back, () => { s = old; fields(); paint(); }); };
+$('example').onclick = () => fill(PAGE.example);
+$('clear').onclick = () => { const old = s; s = blank(); fields(); paint(); tell({ go: -1 }); note(w.cleared, w.back, undo(old)); };
+$('fix').onclick = mend;
 $('load').onclick = () => $('file').click();
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
     if (f.size > 200000) throw 0;
     const p = JSON.parse(await f.text()); if (!tidy(p).verses.length) throw 0;
-    if (p.lang === 'nl' || p.lang === 'en') { lang = p.lang; words(); }
     fill(p);
-  } catch { note(TEXT[lang].wrong); }
+  } catch { note(w.wrong); }
 };
+document.querySelectorAll('[data-use]').forEach(b => b.onclick = () => { fill(b.dataset.use === 'main' ? PAGE.example : { ...PAGE.poems[b.dataset.use], symbols: true }); $('maker').scrollIntoView(); });
+$('search').addEventListener('input', e => gallery(e.target.value, s.art[row]));
 $('own').onsubmit = () => { const e = $('emoji').value.trim(); if (e) take(e); };
 $('give').onclick = give;
-$('look').onclick = () => { const on = document.body.classList.toggle('looking'); $('look').setAttribute('aria-expanded', on); $('look').textContent = TEXT[lang][on ? 'edit' : 'look']; };
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('link').value); } catch { $('link').select(); document.execCommand('copy'); } $('copy').textContent = TEXT[lang].copied; setTimeout(() => $('copy').textContent = TEXT[lang].copy, 2500); };
+const looking = on => { document.body.classList.toggle('looking', on); $('look').setAttribute('aria-expanded', on); $('look').textContent = on ? w.edit : w.look; };
+$('look').onclick = () => looking(!document.body.classList.contains('looking'));
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('link').value); } catch { $('link').select(); document.execCommand('copy'); } $('copy').textContent = w.copied; setTimeout(() => $('copy').textContent = w.copy, 2500); };
 $('send').onclick = () => navigator.share({ title: heading(tidy(current())), url: $('link').value }).catch(() => {});
 $('save-code').onclick = () => $('code').toBlob(b => save(fileName(tidy(current())) + '-qr.png', b));
 $('save-page').onclick = () => { const p = tidy(current()); save(fileName(p) + '.html', new Blob([page(p)], { type: 'text/html' })); };
 $('save-file').onclick = () => { const p = tidy(current()); save(fileName(p) + '.json', new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' })); };
+$('menu').onclick = () => { const on = $('nav').classList.toggle('open'); $('menu').setAttribute('aria-expanded', on); };
+$('nav').addEventListener('click', e => { if (e.target.closest('a')) { $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded', false); looking(false); } });
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 addEventListener('message', e => { if (e.source === $('view').contentWindow && e.data === 'ready') { ready = true; paint(); } });
 
-(async () => {
-  try { const old = JSON.parse(localStorage.getItem(KEY)); if (old) { if (TEXT[old.lang]) lang = old.lang; for (const k in s) if (typeof old[k] === typeof s[k]) s[k] = old[k]; if (!Array.isArray(s.art)) s.art = []; } } catch {}
-  words(); fields();
-  await Promise.all(['nl', 'en'].map(async l => { try { examples[l] = tidy(await (await fetch(`../poems/${TEXT[l].from}.json`)).json()); } catch {} }));
-  words(); paint();
-  // The preview may have been ready before this script was listening.
-  if (!ready && $('view').contentDocument && $('view').contentDocument.readyState === 'complete') { ready = true; paint(); }
-})();
+try { const old = JSON.parse(localStorage.getItem(KEY)); if (old) for (const k in s) if (typeof old[k] === typeof s[k]) s[k] = old[k]; if (!Array.isArray(s.art)) s.art = []; } catch {}
+fields(); paint();
+// The preview may have been ready before this script was listening.
+if (!ready && $('view').contentDocument && $('view').contentDocument.readyState === 'complete') { ready = true; paint(); }

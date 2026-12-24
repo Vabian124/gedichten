@@ -1,0 +1,51 @@
+{
+  "title": "Der hungrige Weihnachtsmann",
+  "theme": "christmas",
+  "verses": [
+    {
+      "lines": [
+        "Der Weihnachtsmann, so alt und verehrt",
+        "Hatte Hunger wie ein Pferd"
+      ],
+      "drawing": "plate"
+    },
+    {
+      "lines": [
+        "Da ging er schnell zum Burgerstand",
+        "Und hielt schon bald zwei in der Hand"
+      ],
+      "drawing": "burger"
+    },
+    {
+      "lines": [
+        "Er kaute froh und sah sich um",
+        "Nur Handys, alle blieben stumm"
+      ],
+      "drawing": "phones"
+    },
+    {
+      "lines": [
+        "Dann sah er dich, zurück aus Disneyland",
+        "Und hat dein Geschenk sofort erkannt"
+      ],
+      "drawing": "castle"
+    },
+    {
+      "lines": [
+        "Ein Buch bekommst du, schön und dick",
+        "Das bringt dir stundenlang viel Glück"
+      ],
+      "drawing": "book"
+    },
+    {
+      "lines": [
+        "Ach nein, es sind ja sogar zwei",
+        "Ups, nun ist das Geheimnis vorbei"
+      ],
+      "drawing": "books"
+    }
+  ],
+  "closing": "Herzlichen Dank und frohe Grüße,",
+  "name": "der Weihnachtsmann",
+  "lang": "de"
+}

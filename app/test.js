@@ -15,7 +15,7 @@ const poem = t => ({ verses: [{ lines: t.split('\n') }] });
   check('split over verses', guard({ verses: [{ lines: ['Ik ga je'] }, { lines: ['vermoorden'] }] }));
   check('no text as a drawing', tidy({ verses: [{ lines: ['x'], drawing: 'www.x.nl' }] }).verses[0].drawing !== 'www.x.nl');
   for (const e of ['🎸', '👨‍👩‍👧', '🇳🇱', '❤️', '👍🏽']) check('emoji ' + e, tidy({ verses: [{ lines: ['x'], drawing: e }] }).verses[0].drawing === e);
-  for (const f of ['kerstman', 'santa', 'birthday']) {
+  for (const f of ['kerstman', 'santa', 'birthday', 'weihnachtsmann', 'pere-noel', 'papa-noel']) {
     const p = tidy(await (await fetch(`poems/${f}.json`)).json());
     check(f + ' is fine', !guard(p)); check(f + ' survives a link', JSON.stringify(await fromLink(await toLink(p))) === JSON.stringify(p));
   }
@@ -23,6 +23,63 @@ const poem = t => ({ verses: [{ lines: t.split('\n') }] });
   const page1 = new DOMParser().parseFromString(page({ title: '<img src=x onerror=alert(1)>', theme: '__proto__', verses: [{ lines: ['</p><script>1</script>'] }], closing: '<b>', name: '"><i>' }), 'text/html');
   check('HTML stays text', !page1.querySelector('img,b,i') && page1.scripts.length === 2);
   check('QR sizes', qr('A').length === 21 && qr('x'.repeat(500)).length === 77);
+
+  // Drawings: each has a label in five languages, valid SVG, and turns up when you write its word.
+  for (const [id, d] of Object.entries(DRAWINGS)) {
+    const x = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${picture(id, 't').replace(/&nbsp;/g, ' ')}</svg>`, 'text/xml');
+    check('drawing ' + id + ' is valid', !x.querySelector('parsererror') && !/\bID\b/.test(picture(id, 't')));
+    LANGS.forEach((l, i) => {
+      const first = d.words.split('|')[i].split(',')[0].replace('*', ''), got = first && spot(`xx ${first} yy`, l).map(h => h.id);
+      check(`${l}: ${first} -> ${id}` + (got && got.includes(id) ? '' : ' got ' + got), got && got.includes(id));
+    });
+  }
+  // Words that look like another one get no drawing.
+  for (const [l, t] of Object.entries({ en: 'belly skin sky wing sandals planet europe flamenco lovely burnish coincidence', nl: 'trouwens tijdens sleept engels bandiet europa hartelijk geldig poster', de: 'hundert zeitung herzlich reichen europa sekte lieber', fr: 'dans heureux baguette marie clochard garer lunettes argentin souris', es: 'ganas ponía saludos vino casado escalera te suena' }))
+    for (const word of t.split(' ')) { const h = spot(word, l); check(`${l}: ${word} gets no drawing` + (h.length ? ' -> ' + h[0].id : ''), !h.length); }
+  // Themes: text is readable on every colour behind it.
+  const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  for (const [id, t] of Object.entries(THEMES)) {
+    const least = Math.min(...t.sky.map(c => ratio(t.ink, c))), large = Math.min(...t.sky.map(c => ratio(t.accent, c)));
+    check(`${id}: text ${least.toFixed(1)}, headings ${large.toFixed(1)}`, least >= 7 && large >= 4.5 && FACE[t.face] && t.name.length === 5 && t.draw.every(d => has(DRAWINGS, d)));
+  }
+  // Neat text
+  const all = { caps: true, signs: true }, NEAT = [['nl', "ijs is lekker... of niet ?", 'IJs is lekker… of niet?'], ['nl', "'t is feest. hoera!kom mee", '’t Is feest. Hoera! Kom mee'], ['nl', 'hij zei "dag sinterklaas" :)', 'Hij zei “dag Sinterklaas” 🙂'], ['nl', 'om 12:30, voor €2.50 bijv. morgen', 'Om 12:30, voor €2.50 bijv. morgen'],
+    ['nl', "z'n paard - een schimmel", 'Z’n paard – een schimmel'], ['en', "i think i'm in love <3", 'I think I’m in love ❤️'], ['en', 'on monday santa said "hi"', 'On Monday Santa said “hi”'], ['de', 'er sagte "hallo"', 'Er sagte „hallo“'], ['fr', 'joyeux noël !', 'Joyeux Noël\u202f!'], ['es', '¿cómo estás? bien', '¿Cómo estás? Bien'], ['en', 'SHOUTING IS OK', 'SHOUTING IS OK'], ['nl', '', ''], ['nl', '🎄 kerst', '🎄 Kerst']];
+  NEAT.forEach(([l, from, to]) => { const got = neat(from, l, all); check(`${l} neat: ${from}` + (got === to ? '' : ' -> ' + got), got === to); });
+  NEAT.forEach(([l, from]) => { const once = neat(from, l, all); check('neat twice is the same: ' + from, neat(once, l, all) === once); });
+  check('neat can be off', neat("i'm", 'en', {}) === "i'm");
+  check('a symbol comes after the punctuation', /hond!<i/.test(withSymbols('Dag hond! Kom', 'nl', [], 'x')) && withSymbols('Dag hond! Kom', 'nl', ['dog'], 'x') === 'Dag hond! Kom');
+  // Splitting: nothing gets lost
+  const script = Array.from({ length: 137 }, (_, i) => 'line number ' + i).join('\n'), parts = chunks(script);
+  check('splits long texts evenly', parts.every(p => p.length >= 3 && p.length <= 4) && parts.flat().join('\n') === script);
+  check('keeps short verses', JSON.stringify(chunks('a\nb\n\n \nc\r\nd')) === '[["a","b"],["c","d"]]' && !chunks(' \n\n ').length);
+  const long = 'This is a sentence. '.repeat(20).trim(); check('splits a paragraph', chunks(long).flat().join(' ') === long && chunks(long).length === 5);
+  // Repair: whatever is stopped can be fixed, and good lines stay
+  for (const [kind, list] of Object.entries(BAD)) for (const t of list) { const got = repair('Een lieve regel\n' + t + '\n\nNog een regel'); check(`repairs ${kind}: ${t.replace(/\n/g, ' / ')}`, !inspect(got) && got.includes('Een lieve regel') && got.includes('Nog een regel')); }
+  check('repair leaves good text alone', FINE.every(t => repair(t) === t)); check('repair keeps the sentence', repair('Kijk op www.voorbeeld.nl voor meer') === 'Kijk op voor meer');
+  let t0 = performance.now(); const huge = repair(Array.from({ length: 1500 }, (_, i) => i % 300 ? 'The bee, of course, flies anyway ' + i : 'see https://x.y/' + i).join('\n')); t0 = performance.now() - t0; check(`repairs 1500 lines in ${Math.round(t0)} ms`, !inspect(huge) && t0 < 3000);
+  // Languages
+  for (const [l, t] of Object.entries({ nl: 'Ik hou van je, en jij van mij', en: 'I love you and you love me', de: 'Ich liebe dich und du liebst mich', fr: 'Je t’aime et tu es dans mon cœur', es: 'Te quiero y tú eres mi sol' })) check('knows ' + l, detect(t, 'nl') === l);
+  // The rest of the filter in German, French and Spanish
+  for (const [kind, t] of [['threat', 'Ich werde dich umbringen'], ['threat', 'je vais te tuer'], ['threat', 'te voy a matar'], ['scam', 'Schick mir dein Passwort'], ['scam', 'donne moi ton mot de passe'], ['scam', 'dame tu contraseña'], ['adult', 'wir ficken'], ['adult', 'baise moi']]) { const g = inspect(t); check(`${kind}: ${t}` + (g ? '' : ' -> nothing found'), g && g.kind === kind); }
+  // Links: new fields survive, links from before them still open
+  const full = tidy({ title: 'T', theme: 'newyear', lang: 'fr', verses: [{ lines: ['bonne année'] }], to: 'Zoé', wrap: true, symbols: true }), back = await fromLink(await toLink(full));
+  check('gift, name and symbols survive a link', JSON.stringify(back) === JSON.stringify(full) && back.wrap && back.symbols && back.to === 'Zoé');
+  const old = await fromLink('i1byL01R0lHKyS9LVdJRSs1T0omOVspITSwqUdJRys8DCZaU5yvFxuooJVWCeLmpSrEA'); check('old links still open', old.verses[0].lines.length === 2 && !old.wrap && !old.symbols && old.to === '');
+  check('name on the gift is checked', guard({ to: 'www.x.nl', verses: [{ lines: ['x'] }] }));
+  check('gift paper and symbols stay text', !new DOMParser().parseFromString(page({ to: '<img src=x>', wrap: true, symbols: true, verses: [{ lines: ['<img src=x> hond'] }] }), 'text/html').querySelector('img'));
+  // The pages in every language
+  const keys = [];
+  for (const [l, dir] of Object.entries(MAKER)) {
+    const d = new DOMParser().parseFromString(await (await fetch(dir)).text(), 'text/html'), texts = JSON.parse(d.getElementById('texts').textContent), q = x => d.querySelector(x);
+    keys.push(Object.keys(texts.ui).join()); JSON.parse(q('[type="application/ld+json"]').textContent);
+    check(l + ' page', d.documentElement.lang === l && d.querySelectorAll('h1').length === 1 && d.querySelectorAll('[hreflang][rel=alternate]').length === 6 && q('link[rel=canonical]').href.endsWith('/' + dir) && d.title.length <= 60 && q('meta[name=description]').content.length <= 160);
+    check(l + ' labels', [...d.querySelectorAll('input:not([type=file]),textarea')].every(x => x.closest('label') || d.querySelector(`label[for=${x.id}]`) || x.getAttribute('aria-label')) && ![...d.querySelectorAll('[id]')].some((x, i, a) => a.findIndex(y => y.id === x.id) !== i));
+    for (const p of [texts.example, ...texts.poems]) { const g = guard(p), seen = detect(p.verses.map(v => v.lines.join(' ')).join(' ')); check(`${l} example: ${p.title}` + (g ? ' ' + g.found : ''), !g && tidy(p).verses.length >= 3 && seen === l && p.verses.flatMap(v => v.lines).every(x => neat(x, l, { caps: true }) === x)); }
+  }
+  check('all languages have the same texts', new Set(keys).size === 1);
+
   const bad = out.filter(l => l.startsWith('FAIL'));
   document.getElementById('out').textContent = `${out.length - bad.length} of ${out.length} passed\n\n` + [...bad, ...out.filter(l => !bad.includes(l))].join('\n');
 })();

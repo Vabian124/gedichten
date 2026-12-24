@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Make a digital poem and share it, free | Poem Maker</title>
+<meta name="description" content="Turn your poem into a page that moves, for Christmas, a birthday or love. Type your text, the drawings come by themselves. Give it with a link or QR code.">
+<link rel="canonical" href="https://aalsmeer.lol/en/">
+<link rel="alternate" hreflang="nl" href="https://aalsmeer.lol/maak/">
+<link rel="alternate" hreflang="en" href="https://aalsmeer.lol/en/">
+<link rel="alternate" hreflang="de" href="https://aalsmeer.lol/de/">
+<link rel="alternate" hreflang="fr" href="https://aalsmeer.lol/fr/">
+<link rel="alternate" hreflang="es" href="https://aalsmeer.lol/es/">
+<link rel="alternate" hreflang="x-default" href="https://aalsmeer.lol/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Poem Maker">
+<meta property="og:title" content="Make a poem to give away">
+<meta property="og:description" content="Turn your poem into a page that moves, for Christmas, a birthday or love. Type your text, the drawings come by themselves. Give it with a link or QR code.">
+<meta property="og:url" content="https://aalsmeer.lol/en/">
+<meta property="og:image" content="https://aalsmeer.lol/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081522">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../app/maker.css?v=9c737de9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Poem Maker", "url": "https://aalsmeer.lol/en/", "description": "Turn your poem into a page that moves, for Christmas, a birthday or love. Type your text, the drawings come by themselves. Give it with a link or QR code.", "inLanguage": "en", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://aalsmeer.lol/img/share.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How do I make a digital poem?", "acceptedAnswer": {"@type": "Answer", "text": "Type or paste your text and leave a line empty between verses. Each verse gets its own screen, with a drawing that fits the words. Done? Share the link."}}, {"@type": "Question", "name": "How do I put a poem on a present?", "acceptedAnswer": {"@type": "Answer", "text": "Choose \"Give your poem\" and save the QR code. Print it and stick it on the present. Whoever scans it with a phone sees the poem."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely. You don’t need an account and there are no ads."}}, {"@type": "Question", "name": "Where is my poem stored?", "acceptedAnswer": {"@type": "Answer", "text": "Nowhere on the internet. The whole poem is inside the link itself. Only people with the link can read it."}}, {"@type": "Question", "name": "Can I change my poem later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It stays in your browser, and you can save it as a file. After a change you get a new link."}}, {"@type": "Question", "name": "Can the poem be read aloud?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap the play button in the poem. Your phone reads it aloud and turns the screens."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#maker">Make</a>
+<div class="site">
+  <a class="brand" href="#top"><img src="../img/icon.svg" alt="" width="34" height="34">Poem Maker</a>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Menu">
+    <a href="#maker">Make</a><a href="#examples">Examples</a><a href="#help">Help</a><a href="../">The Christmas poem</a>
+    <div class="langs" role="group" aria-label="Language"><a href="../maak/" hreflang="nl" lang="nl">Nederlands</a><a href="../en/" hreflang="en" lang="en" aria-current=page>English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a></div>
+  </nav>
+</div>
+<main id="top">
+<div class="intro"><h1>Make a poem to give away</h1><p>Type or paste your text. Drawings, mood and capitals come by themselves.</p></div>
+<div class="desk" id="maker">
+  <form id="form" autocomplete="off">
+    <div class="field">
+      <label for="poem">Your poem</label>
+      <textarea id="poem" rows="9" maxlength="60000" aria-describedby="poem-hint screens"></textarea>
+      <p class="hint" id="poem-hint">Leave a line empty for a new screen. Long texts are divided for you.</p>
+      <p class="hint strong" id="screens" role="status"></p>
+      <div id="stop" role="alert" hidden><p id="stop-text"></p><button type="button" id="fix">Take it out</button></div>
+      <div class="links"><button type="button" id="example">Start with this example</button><button type="button" id="load">Open a saved poem</button><button type="button" id="clear">Clear</button></div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="pair">
+      <div class="field"><label for="title">Title</label><input id="title" maxlength="120"></div>
+      <div class="field"><label for="to">Who is it for?</label><input id="to" maxlength="60"></div>
+    </div>
+    <div class="pair">
+      <div class="field"><label for="closing">Greeting</label><textarea id="closing" rows="2" maxlength="400"></textarea></div>
+      <div class="field"><label for="name">From</label><input id="name" maxlength="60"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="wrap"><span>Wrap it as a present. A tap tears the paper open.</span></label>
+    <fieldset class="checks"><legend>Automatic</legend><label class="check"><input type="checkbox" id="caps"><span>Capital letters</span></label><label class="check"><input type="checkbox" id="signs"><span>Neat punctuation and smileys</span></label><label class="check"><input type="checkbox" id="symbols"><span>Drawings in the text</span></label></fieldset>
+    <fieldset><legend>Mood</legend><div id="themes"></div></fieldset>
+    <fieldset id="art-set"><legend>Drawings</legend><ol id="verses"></ol></fieldset>
+    <p class="hint">Your poem stays in this browser and in the link you share. It is not stored anywhere.</p>
+  </form>
+  <aside id="stage"><div class="phone"><iframe id="view" src="../g/?preview" title="Preview of your poem"></iframe></div></aside>
+</div>
+
+<section id="examples"><h2>Examples to start from</h2><p class="lead">Pick one and make it your own.</p>
+<div class="cards">
+<article class="card christmas"><i class="face" data-face="christmas" aria-hidden="true"></i><h3>Santa and his big white beard</h3>
+<div class="lines"><p>Santa and his big white beard<br>Was hungry as a horse, I feared</p><p>So off he went to grab a snack<br>One burger there, one burger back</p><p>He munched away and looked around<br>All eyes on phones, without a sound</p></div>
+<button type="button" data-use="main">Use this poem</button></article>
+<article class="card birthday"><i class="face" data-face="birthday" aria-hidden="true"></i><h3>One more candle</h3>
+<div class="lines"><p>There&#x27;s one more candle on your cake<br>And just as many wishes to make</p><p>Balloons are up, the kettle&#x27;s on<br>We&#x27;ll dance until the crumbs are gone</p><p>So turn the music way up loud<br>And take a bow, you&#x27;ve done us proud</p></div>
+<button type="button" data-use="0">Use this poem</button></article>
+<article class="card love"><i class="face" data-face="love" aria-hidden="true"></i><h3>For you</h3>
+<div class="lines"><p>You are the sun on rainy days<br>You warm my heart in a hundred ways</p><p>A cup of tea, a quiet night<br>With you beside me, all is right</p><p>So take my hand and don’t let go<br>I love you more than you could know</p></div>
+<button type="button" data-use="1">Use this poem</button></article>
+<article class="card spring"><i class="face" data-face="spring" aria-hidden="true"></i><h3>Thank you, Mum</h3>
+<div class="lines"><p>These flowers grew for only you<br>For every hug when I felt blue</p><p>You found my shoes, you made my tea<br>You’re everything a mum should be</p><p>And when the garden starts to bloom<br>You bring the sunshine to the room</p></div>
+<button type="button" data-use="2">Use this poem</button></article>
+<article class="card newyear"><i class="face" data-face="newyear" aria-hidden="true"></i><h3>Happy New Year</h3>
+<div class="lines"><p>The clock strikes twelve, the rockets fly<br>And paint their colours in the sky</p><p>We raise a glass to all that’s past<br>And hope the happy moments last</p><p>So here’s to you, to health and cheer<br>And to a bright and brand new year</p></div>
+<button type="button" data-use="3">Use this poem</button></article>
+<article class="card night"><i class="face" data-face="night" aria-hidden="true"></i><h3>Sleep tight</h3>
+<div class="lines"><p>The moon looks in and dims her light<br>The stars have come to say goodnight</p><p>Your teddy bear is tucked in too<br>He’s keeping half the bed for you</p><p>So close your eyes and drift away<br>Tomorrow is a brand new day</p></div>
+<button type="button" data-use="4">Use this poem</button></article>
+<article class="card sinterklaas"><i class="face" data-face="sinterklaas" aria-hidden="true"></i><h3>Look inside your shoe</h3>
+<div class="lines"><p>Saint Nicholas came riding by<br>Across the rooftops, way up high</p><p>He stopped his horse and thought of you<br>And left this present in your shoe</p><p>So thank the horse and tie your lace<br>And put a smile upon your face</p></div>
+<button type="button" data-use="5">Use this poem</button></article>
+<article class="card memory"><i class="face" data-face="memory" aria-hidden="true"></i><h3>Always with us</h3>
+<div class="lines"><p>We light a candle, small and still<br>We miss you and we always will</p><p>But in a song, a laugh, a smile<br>You’re here with us a little while</p><p>You are not gone, you’re just as far<br>As every night’s first shining star</p></div>
+<button type="button" data-use="6">Use this poem</button></article>
+</div></section>
+
+<section class="parade"><h2>80 drawings that know your words</h2><p class="lead">Write dog and there sits a dog. Write Christmas and the bells start to swing. It works in five languages.</p>
+<div class="row" aria-hidden="true"><i data-draw="horse"></i><i data-draw="cat"></i><i data-draw="unicorn"></i><i data-draw="boat"></i><i data-draw="cake"></i><i data-draw="burger"></i><i data-draw="rocket"></i><i data-draw="windmill"></i><i data-draw="guitar"></i><i data-draw="snowman"></i><i data-draw="bee"></i><i data-draw="heart"></i></div></section>
+
+<section id="help"><h2>Questions</h2>
+<details><summary>How do I make a digital poem?</summary><p>Type or paste your text and leave a line empty between verses. Each verse gets its own screen, with a drawing that fits the words. Done? Share the link.</p></details>
+<details><summary>How do I put a poem on a present?</summary><p>Choose &quot;Give your poem&quot; and save the QR code. Print it and stick it on the present. Whoever scans it with a phone sees the poem.</p></details>
+<details><summary>Is it free?</summary><p>Yes, completely. You don’t need an account and there are no ads.</p></details>
+<details><summary>Where is my poem stored?</summary><p>Nowhere on the internet. The whole poem is inside the link itself. Only people with the link can read it.</p></details>
+<details><summary>Can I change my poem later?</summary><p>Yes. It stays in your browser, and you can save it as a file. After a change you get a new link.</p></details>
+<details><summary>Can the poem be read aloud?</summary><p>Yes. Tap the play button in the poem. Your phone reads it aloud and turns the screens.</p></details>
+</section>
+</main>
+<footer class="end"><p>Free, and in the public domain: everyone may do anything with it. No account, no ads, no cookies.</p><p><a href="https://github.com/Vabian124/gedichten">Code on GitHub</a></p></footer>
+
+<div class="bar"><button type="button" id="look" class="plain" aria-expanded="false">Look</button><button type="button" id="give">Give your poem</button></div>
+<p id="note" role="status"></p>
+
+<dialog id="pick" aria-labelledby="pick-head">
+  <div class="topline"><h2 id="pick-head">Choose a drawing</h2><button type="button" class="close" data-close aria-label="Close">×</button></div>
+  <input id="search" type="search" placeholder="Search, like dog or party" aria-label="Search, like dog or party">
+  <div id="drawings"></div>
+  <form id="own" method="dialog"><label for="emoji">Or an emoji</label><input id="emoji" maxlength="16" placeholder="🦄"><button>Use</button></form>
+</dialog>
+
+<dialog id="gift" aria-labelledby="gift-head">
+  <div class="topline"><h2 id="gift-head">Ready to give</h2><button type="button" class="close" data-close aria-label="Close">×</button></div>
+  <div class="give">
+    <div><canvas id="code" width="720" height="720" role="img" aria-label="QR code with your poem"></canvas><p class="hint" id="size"></p><button type="button" class="plain" id="save-code">Save QR code</button></div>
+    <div>
+      <div id="link-set">
+        <label for="link">Link</label><input id="link" readonly>
+        <button type="button" id="copy">Copy link</button>
+        <button type="button" class="plain" id="send" hidden>Send</button>
+        <a id="open" target="_blank" rel="noopener">Look at it</a>
+        <p class="hint">The whole poem is inside the link. If you change something, share the new link.</p>
+      </div>
+      <p id="too-long" hidden>This poem is too long for a link. Save it as a web page below and send that file.</p>
+      <h3>As a file</h3>
+      <button type="button" class="plain" id="save-page">Web page</button>
+      <button type="button" class="plain" id="save-file">Poem to edit later</button>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="texts">{"lang": "en", "ui": {"brand": "Poem Maker", "navMake": "Make", "navExamples": "Examples", "navHelp": "Help", "navPoem": "The Christmas poem", "menu": "Menu", "language": "Language", "head": "Make a poem to give away", "lead": "Type or paste your text. Drawings, mood and capitals come by themselves.", "poem": "Your poem", "hint": "Leave a line empty for a new screen. Long texts are divided for you.", "example": "Start with this example", "load": "Open a saved poem", "clear": "Clear", "title": "Title", "to": "Who is it for?", "closing": "Greeting", "name": "From", "wrap": "Wrap it as a present. A tap tears the paper open.", "auto": "Automatic", "caps": "Capital letters", "signs": "Neat punctuation and smileys", "symbols": "Drawings in the text", "theme": "Mood", "art": "Drawings", "private": "Your poem stays in this browser and in the link you share. It is not stored anywhere.", "give": "Give your poem", "look": "Look", "edit": "Keep writing", "pick": "Choose a drawing", "search": "Search, like dog or party", "nothing": "Nothing found. Try another word or an emoji.", "none": "None", "emoji": "Or an emoji", "use": "Use", "gift": "Ready to give", "saveCode": "Save QR code", "link": "Link", "copy": "Copy link", "send": "Send", "open": "Look at it", "inside": "The whole poem is inside the link. If you change something, share the new link.", "tooLong": "This poem is too long for a link. Save it as a web page below and send that file.", "files": "As a file", "savePage": "Web page", "saveFile": "Poem to edit later", "copied": "Link copied", "first": "Write a line first, or start with the example", "cleared": "Cleared.", "replaced": "Your last poem was replaced.", "back": "Bring back", "wrong": "This is not a poem file", "long": "Too long for a QR code. The link does work.", "change": "Change", "scan": "QR code with your poem", "close": "Close", "preview": "Preview of your poem", "big": "Print it at least {n} cm wide, so every phone can read it.", "screens": "Divided over {n} screens.", "cut": "This makes {n} screens. Only the first {max} fit.", "fix": "Take it out", "fixed": "Fixed.", "exHead": "Examples to start from", "exLead": "Pick one and make it your own.", "useIt": "Use this poem", "drawHead": "80 drawings that know your words", "drawLead": "Write dog and there sits a dog. Write Christmas and the bells start to swing. It works in five languages.", "faqHead": "Questions", "foot": "Free, and in the public domain: everyone may do anything with it. No account, no ads, no cookies.", "code": "Code on GitHub", "kinds": {"feast": "Celebrate", "animals": "Animals", "food": "Food", "nature": "Nature", "travel": "Travel", "play": "Play", "things": "Things"}, "stop": {"link": "A link or email address can’t be in a poem", "pay": "A card or account number can’t be in a poem", "phone": "A phone number can’t be in a poem", "scam": "This looks like a scam", "threat": "A threat can’t be in a poem", "terror": "Hate and violence can’t be in a poem", "adult": "Adult content can’t be in a poem"}}, "example": {"title": "Santa and his big white beard", "theme": "christmas", "lang": "en", "verses": [{"drawing": "plate", "lines": ["Santa and his big white beard", "Was hungry as a horse, I feared"]}, {"drawing": "burger", "lines": ["So off he went to grab a snack", "One burger there, one burger back"]}, {"drawing": "phones", "lines": ["He munched away and looked around", "All eyes on phones, without a sound"]}, {"drawing": "castle", "lines": ["Then he saw you, home from Disney", "And knew at once what it should be"]}, {"drawing": "book", "lines": ["A book for you, from this kind man", "So read it slowly, if you can"]}, {"drawing": "books", "lines": ["Well, two of them, if truth be told", "Oops, that was not for me to unfold"]}], "closing": "Many thanks and merry wishes\nfrom the jolliest of them all,", "name": "Santa"}, "poems": [{"title": "One more candle", "theme": "birthday", "verses": [{"lines": ["There's one more candle on your cake", "And just as many wishes to make"]}, {"lines": ["Balloons are up, the kettle's on", "We'll dance until the crumbs are gone"]}, {"lines": ["So turn the music way up loud", "And take a bow, you've done us proud"]}], "closing": "Happy birthday from", "name": "all of us", "lang": "en"}, {"title": "For you", "theme": "love", "verses": [{"lines": ["You are the sun on rainy days", "You warm my heart in a hundred ways"]}, {"lines": ["A cup of tea, a quiet night", "With you beside me, all is right"]}, {"lines": ["So take my hand and don’t let go", "I love you more than you could know"]}], "closing": "Always yours,", "name": "me", "lang": "en"}, {"title": "Thank you, Mum", "theme": "spring", "verses": [{"lines": ["These flowers grew for only you", "For every hug when I felt blue"]}, {"lines": ["You found my shoes, you made my tea", "You’re everything a mum should be"]}, {"lines": ["And when the garden starts to bloom", "You bring the sunshine to the room"]}], "closing": "With love from", "name": "your biggest fan", "lang": "en"}, {"title": "Happy New Year", "theme": "newyear", "verses": [{"lines": ["The clock strikes twelve, the rockets fly", "And paint their colours in the sky"]}, {"lines": ["We raise a glass to all that’s past", "And hope the happy moments last"]}, {"lines": ["So here’s to you, to health and cheer", "And to a bright and brand new year"]}], "closing": "Cheers from", "name": "next door", "lang": "en"}, {"title": "Sleep tight", "theme": "night", "verses": [{"lines": ["The moon looks in and dims her light", "The stars have come to say goodnight"]}, {"lines": ["Your teddy bear is tucked in too", "He’s keeping half the bed for you"]}, {"lines": ["So close your eyes and drift away", "Tomorrow is a brand new day"]}], "closing": "Sweet dreams from", "name": "Mum and Dad", "lang": "en"}, {"title": "Look inside your shoe", "theme": "sinterklaas", "verses": [{"lines": ["Saint Nicholas came riding by", "Across the rooftops, way up high"]}, {"lines": ["He stopped his horse and thought of you", "And left this present in your shoe"]}, {"lines": ["So thank the horse and tie your lace", "And put a smile upon your face"]}], "closing": "With kind regards from", "name": "Saint Nicholas", "lang": "en"}, {"title": "Always with us", "theme": "memory", "verses": [{"lines": ["We light a candle, small and still", "We miss you and we always will"]}, {"lines": ["But in a song, a laugh, a smile", "You’re here with us a little while"]}, {"lines": ["You are not gone, you’re just as far", "As every night’s first shining star"]}], "closing": "We miss you,", "name": "all of us", "lang": "en"}]}</script>
+<script src="../app/drawings.js?v=b64d447d"></script>
+<script src="../app/engine.js?v=82635c6f"></script>
+<script src="../app/guard.js?v=b8795d4a"></script>
+<script src="../app/polish.js?v=327c5467"></script>
+<script src="../app/qr.js?v=7a4078e7"></script>
+<script src="../app/maker.js?v=775d794b"></script>
+</body>
+</html>

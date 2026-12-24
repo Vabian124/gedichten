@@ -5,7 +5,9 @@ const FACE = {
   cake: '<ellipse cx="160" cy="292" rx="118" ry="16" fill="#fff"/><g class="glow" fill="#ff9d2e"><path d="M112 74c-16-18-2-30 0-46 12 16 18 30 0 46zM160 60c-16-18-2-30 0-46 12 16 18 30 0 46zM208 74c-16-18-2-30 0-46 12 16 18 30 0 46z"/></g><path d="M112 82v60M160 68v74M208 82v60" stroke="#3aa99b" stroke-width="13" stroke-linecap="round"/><rect x="64" y="136" width="192" height="154" rx="20" fill="#ef7f9b"/><path d="M64 160c0-16 10-24 24-24h144c14 0 24 8 24 24v14c0 24-28 24-30 0-2 30-34 30-36 0-2 20-28 20-30 0-2 30-34 30-36 0-2 20-28 20-30 0 0 18-30 18-30 0z" fill="#fff"/><circle class="eye" cx="128" cy="222" r="9" fill="#26170f"/><circle class="eye" cx="192" cy="222" r="9" fill="#26170f"/><circle cx="104" cy="240" r="12" fill="#d5476c" opacity=".6"/><circle cx="216" cy="240" r="12" fill="#d5476c" opacity=".6"/><path d="M138 240q22 28 44 0z" fill="#8f1d3a"/>',
   heart: '<path class="beat" d="M160 284C46 202 28 146 38 104 54 44 128 38 160 98c32-60 106-54 122 6 10 42-8 98-122 180z" fill="#d8314a"/><path d="M72 114c4-24 20-36 40-36" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".55"/><circle class="eye" cx="126" cy="150" r="9" fill="#2a0a1c"/><circle class="eye" cx="194" cy="150" r="9" fill="#2a0a1c"/><circle cx="100" cy="172" r="14" fill="#ff8c9c" opacity=".6"/><circle cx="220" cy="172" r="14" fill="#ff8c9c" opacity=".6"/><path d="M138 172q22 26 44 0" fill="none" stroke="#2a0a1c" stroke-width="8" stroke-linecap="round"/>',
   moon: '<g fill="#c9d2ea" opacity=".55"><circle cx="252" cy="236" r="18"/><circle cx="62" cy="206" r="12"/><circle cx="226" cy="280" r="10"/></g><path d="M52 116C70 40 150 4 226 30c44 16 66 50 72 92-18-22-38-28-56-26l18 26z" fill="#4766b8"/><path d="M240 96c18-4 40 4 58 26-4-28-14-52-34-72 0 20-6 34-24 46z" fill="#33498c"/><g class="pom"><circle cx="292" cy="134" r="19" fill="#fff"/></g><rect x="38" y="102" width="232" height="34" rx="17" fill="#fff"/><path d="M96 184q18 16 36 0M188 184q18 16 36 0" fill="none" stroke="#25315c" stroke-width="8" stroke-linecap="round"/><circle cx="94" cy="214" r="16" fill="#f0a6b4" opacity=".6"/><circle cx="226" cy="214" r="16" fill="#f0a6b4" opacity=".6"/><path d="M144 224q16 14 32 0" fill="none" stroke="#25315c" stroke-width="8" stroke-linecap="round"/>',
-  flower: '<g fill="#fff"><ellipse cx="160" cy="76" rx="38" ry="56"/><ellipse cx="160" cy="254" rx="38" ry="56"/><ellipse cx="71" cy="165" rx="56" ry="38"/><ellipse cx="249" cy="165" rx="56" ry="38"/></g><g fill="#fbd3dd"><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(45 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(135 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(225 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(315 160 165)"/></g><circle cx="160" cy="165" r="68" fill="#f3a93c"/><circle class="eye" cx="136" cy="154" r="8" fill="#26170f"/><circle class="eye" cx="184" cy="154" r="8" fill="#26170f"/><circle cx="116" cy="176" r="12" fill="#e2653f" opacity=".55"/><circle cx="204" cy="176" r="12" fill="#e2653f" opacity=".55"/><path d="M138 178q22 24 44 0z" fill="#7d2a16"/>'
+  flower: '<g fill="#fff"><ellipse cx="160" cy="76" rx="38" ry="56"/><ellipse cx="160" cy="254" rx="38" ry="56"/><ellipse cx="71" cy="165" rx="56" ry="38"/><ellipse cx="249" cy="165" rx="56" ry="38"/></g><g fill="#fbd3dd"><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(45 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(135 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(225 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(315 160 165)"/></g><circle cx="160" cy="165" r="68" fill="#f3a93c"/><circle class="eye" cx="136" cy="154" r="8" fill="#26170f"/><circle class="eye" cx="184" cy="154" r="8" fill="#26170f"/><circle cx="116" cy="176" r="12" fill="#e2653f" opacity=".55"/><circle cx="204" cy="176" r="12" fill="#e2653f" opacity=".55"/><path d="M138 178q22 24 44 0z" fill="#7d2a16"/>',
+  clock: '<path d="M160 2l52 84H108z" fill="#ef5f86"/><path d="M160 2l18 29-44 15 10-18zM125 60l63-13 13 21-90 18z" fill="#ffd75e"/><circle cx="160" cy="8" r="13" fill="#7fd0c4"/><circle cx="160" cy="194" r="116" fill="#4766b8"/><circle cx="160" cy="194" r="94" fill="#fff"/><g stroke="#25315c" stroke-width="8" stroke-linecap="round"><path d="M160 112v12M160 264v12M78 194h12M230 194h12"/></g><path class="tick" d="M160 194V130M160 194l-10-46" stroke="#d93a2b" stroke-width="9" stroke-linecap="round"/><circle class="eye" cx="128" cy="184" r="9" fill="#25315c"/><circle class="eye" cx="192" cy="184" r="9" fill="#25315c"/><circle cx="106" cy="206" r="12" fill="#f0a6b4" opacity=".7"/><circle cx="214" cy="206" r="12" fill="#f0a6b4" opacity=".7"/><path d="M134 212q26 34 52 0z" fill="#8f1d3a"/>',
+  candle: '<path d="M112 160h96v128q-48 18-96 0z" fill="#fff"/><path d="M176 160h32v128q-16 6-32 9z" fill="#ece3cf"/><ellipse cx="160" cy="160" rx="48" ry="14" fill="#fffaf0"/><path d="M112 160c0 26 4 52 14 52s6-24 16-24 6 40 16 40 6-46 18-50" fill="#fffaf0"/><path d="M160 160v-24" stroke="#3a3f4a" stroke-width="6" stroke-linecap="round"/><g class="glow"><path d="M160 34c40 44 40 104 0 108-40-4-40-64 0-108z" fill="#f08a3c"/><path d="M160 76c20 24 20 60 0 64-20-4-20-40 0-64z" fill="#ffe08a"/></g>'
 };
 
 const pine = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-40 0L0-96 40 0zM-32-36L0-120 32-36z"/></g>`;
@@ -14,48 +16,93 @@ const cottage = (wall, roof, door) => `<path d="M548 236h110v90H548z" fill="${wa
 
 // sky: top to bottom. moon: the disc behind the face. fall: what comes down. land: the last screen.
 const THEMES = {
-  christmas: { nl: 'Kerst', en: 'Christmas', icon: '🎅', face: 'santa', ink: '#fff4dc', accent: '#f6bd4f',
+  christmas: { name: ['Kerst', 'Christmas', 'Weihnachten', 'Noël', 'Navidad'], icon: '🎅', face: 'santa', ink: '#fff4dc', accent: '#f6bd4f',
     sky: ['#081522', '#0c2738', '#123d49', '#1a544f', '#1b5a50'], moon: ['#ffeec2', '#f7cf7d', '#e9ae52'], fall: 'snow', stars: true,
-    hills: ['#8fb6b8', '#dbe9e4', '#ffffff'], draw: ['tree', 'present', 'snowman', 'star', 'house'],
+    hills: ['#8fb6b8', '#dbe9e4', '#ffffff'], draw: ['tree', 'bell', 'snowman', 'present', 'reindeer', 'candle', 'stocking', 'snowflake', 'sleigh', 'star'],
     land: pine(370, 268, 1, '#0e3a38') + pine(846, 262, 1.1, '#0e3a38') + pine(750, 276, .75, '#0e3a38'), front: cottage('#7b3a24', '#fff', '#d93a2b') },
-  sinterklaas: { nl: 'Sinterklaas', en: 'Saint Nicholas', icon: '🎁', face: 'sint', ink: '#fff4dc', accent: '#ffc65c',
+  sinterklaas: { name: ['Sinterklaas', 'Saint Nicholas', 'Nikolaus', 'Saint-Nicolas', 'San Nicolás'], icon: '🎁', face: 'sint', ink: '#fff4dc', accent: '#ffc65c',
     sky: ['#14122e', '#2c1c47', '#57264f', '#7a2f48', '#8a3a2c'], moon: ['#fff0c4', '#fbd27e', '#eca94c'], fall: 'cookies', stars: true,
-    hills: ['#3f7fa6', '#2b5f84', '#1b4463'], draw: ['present', 'boat', 'clog', 'house', 'book'],
+    hills: ['#3f7fa6', '#2b5f84', '#1b4463'], draw: ['present', 'boat', 'clog', 'cookies', 'horse', 'house', 'envelope', 'book'],
     land: '', front: '<g transform="translate(440 86)"><g class="sail"><g fill="#fff4dc" opacity=".6"><circle cx="196" cy="42" r="15"/><circle cx="224" cy="22" r="20"/><circle cx="262" cy="8" r="25"/></g><rect x="172" y="62" width="40" height="70" fill="#d93a2b"/><rect x="172" y="74" width="40" height="14" fill="#fff4dc"/><rect x="84" y="112" width="156" height="66" rx="6" fill="#fff4dc"/><g class="glow" fill="#f6bd4f"><circle cx="114" cy="146" r="13"/><circle cx="160" cy="146" r="13"/><circle cx="206" cy="146" r="13"/></g><path d="M20 172h280c-6 50-26 88-54 96H82c-34-8-56-46-62-96z" fill="#a82318"/><path d="M20 172h280l-3 20H23z" fill="#f6bd4f"/></g></g>' },
-  birthday: { nl: 'Verjaardag', en: 'Birthday', icon: '🎂', face: 'cake', ink: '#fff6e6', accent: '#ffd75e',
+  birthday: { name: ['Verjaardag', 'Birthday', 'Geburtstag', 'Anniversaire', 'Cumpleaños'], icon: '🎂', face: 'cake', ink: '#fff6e6', accent: '#ffd75e',
     sky: ['#1b1147', '#34196b', '#5c2280', '#7c2a7c', '#892c69'], moon: ['#fff1d0', '#ffd9a0', '#ffbe85'], fall: 'confetti', stars: false,
-    hills: ['#4fa89d', '#37877f', '#1d5a55'], draw: ['cake', 'balloons', 'present', 'heart', 'cup'],
+    hills: ['#4fa89d', '#37877f', '#1d5a55'], draw: ['cake', 'balloons', 'present', 'crown', 'music', 'star', 'champagne'],
     land: '<g fill="none" stroke="#fff6e6" stroke-width="3" opacity=".8"><path d="M330 262q-8-50 0-84M880 262q8-60 0-100M910 262q-4-40 6-60"/></g><ellipse cx="330" cy="146" rx="30" ry="37" fill="#ff7d9c"/><ellipse cx="880" cy="128" rx="32" ry="40" fill="#ffd75e"/><ellipse cx="920" cy="172" rx="26" ry="32" fill="#7fd0c4"/>', front: cottage('#fff0d8', '#d5476c', '#4766b8') },
-  love: { nl: 'Liefde', en: 'Love', icon: '❤️', face: 'heart', ink: '#fff0ea', accent: '#ffc4b3',
+  love: { name: ['Liefde', 'Love', 'Liebe', 'Amour', 'Amor'], icon: '❤️', face: 'heart', ink: '#fff0ea', accent: '#ffc4b3',
     sky: ['#2a0a1c', '#4a1029', '#6d1a36', '#832740', '#8a2b45'], moon: ['#ffe9de', '#ffcdbd', '#f7ab9c'], fall: 'hearts', stars: true,
-    hills: ['#b9596a', '#8c3a50', '#5e2138'], draw: ['heart', 'flowers', 'star', 'cup', 'house'],
+    hills: ['#b9596a', '#8c3a50', '#5e2138'], draw: ['heart', 'flowers', 'ring', 'butterfly', 'star', 'envelope', 'cup'],
     land: round(350, 268, 1, '#e58a93') + round(410, 262, .7, '#f3a9ab') + round(850, 268, 1.1, '#e58a93'), front: cottage('#ffe2d6', '#5e2138', '#d8314a') },
-  night: { nl: 'Sterrennacht', en: 'Starry night', icon: '🌙', face: 'moon', ink: '#f1f4ff', accent: '#a9c8ff',
+  night: { name: ['Sterrennacht', 'Starry night', 'Sternennacht', 'Nuit étoilée', 'Noche estrellada'], icon: '🌙', face: 'moon', ink: '#f1f4ff', accent: '#a9c8ff',
     sky: ['#05060f', '#0b1230', '#14214b', '#1f3163', '#2a3f74'], moon: ['#ffffff', '#e6ebf8', '#c6d0ea'], fall: 'none', stars: true,
-    hills: ['#1d2f5c', '#152449', '#0d1834'], draw: ['star', 'house', 'cup', 'book', 'heart'],
+    hills: ['#1d2f5c', '#152449', '#0d1834'], draw: ['moon', 'star', 'owl', 'bear', 'house', 'rocket', 'book'],
     land: pine(340, 264, 1.1, '#101d3f') + pine(420, 262, .7, '#101d3f') + pine(860, 262, 1, '#101d3f'), front: cottage('#33498c', '#0d1834', '#0d1834') },
-  spring: { nl: 'Lente', en: 'Spring', icon: '🌷', face: 'flower', ink: '#17382c', accent: '#7a1832',
+  spring: { name: ['Lente', 'Spring', 'Frühling', 'Printemps', 'Primavera'], icon: '🌷', face: 'flower', ink: '#17382c', accent: '#7a1832',
     sky: ['#bce5f9', '#c8eaf5', '#d5efec', '#e6f5dd', '#eff7cf'], moon: ['#fff3b0', '#ffe07a', '#ffd053'], fall: 'petals', stars: false,
-    hills: ['#7dbb6c', '#9ccf86', '#b9e09f'], draw: ['flowers', 'bike', 'cup', 'heart', 'house'],
-    land: round(350, 270, 1, '#f4a9bd') + round(420, 264, .7, '#f8c3cf') + round(860, 270, 1.1, '#f4a9bd'), front: cottage('#fffaf0', '#d95f43', '#3f7fa6') }
+    hills: ['#7dbb6c', '#9ccf86', '#b9e09f'], draw: ['flowers', 'butterfly', 'sun', 'bee', 'bird', 'rainbow', 'bike'],
+    land: round(350, 270, 1, '#f4a9bd') + round(420, 264, .7, '#f8c3cf') + round(860, 270, 1.1, '#f4a9bd'), front: cottage('#fffaf0', '#d95f43', '#3f7fa6') },
+  newyear: { name: ['Nieuwjaar', 'New Year', 'Neujahr', 'Nouvel An', 'Año Nuevo'], icon: '🎆', face: 'clock', ink: '#fff6e6', accent: '#ffd75e',
+    sky: ['#07061a', '#140f3a', '#271a5c', '#3a2270', '#462a7c'], moon: ['#fffbe8', '#ffe9b0', '#ffd27a'], fall: 'confetti', stars: true,
+    hills: ['#3b3580', '#28245f', '#17153d'], draw: ['fireworks', 'champagne', 'clock', 'star', 'music', 'rocket', 'heart'],
+    land: '<g fill="none" stroke-width="7" stroke-linecap="round"><path class="spark" stroke="#ffd75e" d="M300 74V44M300 116v30M264 95h-30M336 95h30M274 69l-21-21M326 121l21 21M326 69l21-21M274 121l-21 21"/><path class="spark" stroke="#ff7d9c" d="M900 94V64M900 136v30M864 115h-30M936 115h30M874 89l-21-21M926 141l21 21M926 89l21-21M874 141l-21 21"/><path class="spark" stroke="#7fd0c4" d="M760 34V14M760 66v20M736 50h-20M784 50h20M743 33l-14-14M777 67l14 14M777 33l14-14M743 67l-14 14"/></g>', front: cottage('#4b3f96', '#fff6e6', '#ef5f86') },
+  memory: { name: ['In gedachten', 'In memory', 'In Gedenken', 'En souvenir', 'En recuerdo'], icon: '🕯️', face: 'candle', ink: '#f7f3ea', accent: '#f5d595',
+    sky: ['#12161f', '#1b2431', '#28364a', '#35455a', '#3d4d61'], moon: ['#fff6df', '#f3deb0', '#dcc089'], fall: 'lights', stars: true,
+    hills: ['#5b7084', '#3f5266', '#27364a'], draw: ['candle', 'star', 'butterfly', 'flowers', 'bird', 'heart', 'leaf'],
+    land: pine(350, 266, 1, '#1e2b3b') + pine(424, 262, .7, '#1e2b3b') + pine(850, 262, 1.1, '#1e2b3b'), front: cottage('#1e2b3b', '#131c28', '#5b7084') }
 };
+const LANGS = ['nl', 'en', 'de', 'fr', 'es'];
 
 const WORDS = {
-  nl: { read: 'Lees het gedicht', bite: 'Neem een hap van de burger', again: 'Op! Nog een burger', make: 'Maak zelf een gedicht', by: 'Geschreven door een bezoeker, niet door deze site.', title: 'Een gedicht' },
-  en: { read: 'Read the poem', bite: 'Take a bite of the burger', again: 'All gone! Another burger', make: 'Make your own poem', by: 'Written by a visitor, not by this site.', title: 'A poem' }
+  nl: { read: 'Lees het gedicht', bite: 'Neem een hap van de burger', again: 'Op! Nog een burger', make: 'Maak zelf een gedicht', by: 'Geschreven door een bezoeker, niet door deze site.', title: 'Een gedicht', to: 'Voor', unwrap: 'Tik om uit te pakken', play: 'Lees voor', pause: 'Stop met voorlezen' },
+  en: { read: 'Read the poem', bite: 'Take a bite of the burger', again: 'All gone! Another burger', make: 'Make your own poem', by: 'Written by a visitor, not by this site.', title: 'A poem', to: 'For', unwrap: 'Tap to unwrap', play: 'Read aloud', pause: 'Stop reading' },
+  de: { read: 'Gedicht lesen', bite: 'Beiß in den Burger', again: 'Alles weg! Noch ein Burger', make: 'Mach dein eigenes Gedicht', by: 'Von einem Besucher geschrieben, nicht von dieser Website.', title: 'Ein Gedicht', to: 'Für', unwrap: 'Tippe zum Auspacken', play: 'Vorlesen', pause: 'Vorlesen beenden' },
+  fr: { read: 'Lire le poème', bite: 'Croque dans le burger', again: 'Tout mangé ! Encore un burger', make: 'Crée ton propre poème', by: 'Écrit par un visiteur, pas par ce site.', title: 'Un poème', to: 'Pour', unwrap: 'Touche pour déballer', play: 'Lire à voix haute', pause: 'Arrêter la lecture' },
+  es: { read: 'Leer el poema', bite: 'Dale un mordisco a la hamburguesa', again: '¡Se acabó! Otra hamburguesa', make: 'Crea tu propio poema', by: 'Escrito por un visitante, no por este sitio.', title: 'Un poema', to: 'Para', unwrap: 'Toca para desenvolver', play: 'Leer en voz alta', pause: 'Dejar de leer' }
 };
+// Where the maker lives in each language, seen from the main folder.
+const MAKER = { nl: 'maak/', en: 'en/', de: 'de/', fr: 'fr/', es: 'es/' };
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
-// The unused drawing with the longest matching word in the verse, as long words say most. Otherwise the next one that suits the theme.
-function suggest(lines, theme, used) {
-  const text = lines.join(' ').toLowerCase();
-  const hits = Object.keys(DRAWINGS).map(n => {
-    const found = [...text.matchAll(new RegExp('(?<!\\p{L})(?:' + DRAWINGS[n].words + ')(?!\\p{L})', 'gu'))].map(m => m[0].length);
-    return [n, Math.max(0, ...found)];
-  }).filter(h => h[1]).sort((a, b) => b[1] - a[1]).map(h => h[0]);
-  return hits.find(n => !used.includes(n)) || THEMES[theme].draw.find(n => !used.includes(n)) || hits[0] || THEMES[theme].draw[used.length % THEMES[theme].draw.length];
+// Which language a text is in, by its small words.
+const SMALL = {
+  nl: 'de het een en van ik je jij hij zij wij dat die niet met voor op is was zijn jou mijn naar maar ook aan er om toen dan nog wel weer heb hebt heeft ben bent jouw ons al bij uit wat',
+  en: 'the a and of i you he she we that this not with for on is was are your my to but also at in it be have has do does me us our from what when so all they them him her',
+  de: 'der die das ein eine und von ich du er sie wir nicht mit für auf ist war sind dich dir mein dein nach aber auch an es im zum zur dem den noch hat hast bin bist uns was wenn so',
+  fr: 'le la les un une et de je tu il elle nous que qui ne pas avec pour sur est était sont ton ta mon ma tes mes mais aussi à dans du des au aux ce se plus tout son sa quand toi moi',
+  es: 'el la los las un una y de yo tú él ella que no con para en es era son tu mi tus mis pero también al del se lo por más todo su cuando ti como muy este esta eres soy'
+};
+const SMALL_SETS = Object.fromEntries(LANGS.map(l => [l, new Set(SMALL[l].split(' '))]));
+function detect(text, otherwise) {
+  const count = Object.fromEntries(LANGS.map(l => [l, 0]));
+  for (const w of text.toLowerCase().match(/\p{L}+/gu) || []) for (const l of LANGS) if (SMALL_SETS[l].has(w)) count[l]++;
+  const best = LANGS.reduce((a, b) => count[b] > count[a] ? b : a, LANGS.includes(otherwise) ? otherwise : 'nl');
+  return count[best] ? best : otherwise;
+}
+
+// The words of all drawings, per language: whole words and beginnings of words.
+const simple = t => t.toLowerCase().normalize('NFD').replace(/n\u0303/g, 'ñ').replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/ß/g, 'ss');
+const nameOf = (id, lang) => { const n = DRAWINGS[id].words.split('|')[LANGS.indexOf(lang)].split(',')[0].replace('*', ''); return n[0].toUpperCase() + n.slice(1); };
+const LEXICON = Object.fromEntries(LANGS.map(l => [l, { whole: new Map(), start: new Map() }]));
+Object.entries(DRAWINGS).forEach(([id, d]) => d.words.split('|').forEach((list, i) => list.split(',').forEach(w => {
+  const open = w.endsWith('*'), key = simple(w.replace('*', '')).replace(/[^\p{L}\p{N}]+/gu, ' '), box = LEXICON[LANGS[i]][open ? 'start' : 'whole'];
+  if (!box.has(key)) box.set(key, id);
+})));
+// Every word in a line that has a drawing, with its place in the line.
+function spot(line, lang) {
+  const tokens = [...line.matchAll(/[\p{L}\p{M}\p{N}]+/gu)].map(m => ({ word: simple(m[0]), at: m.index, end: m.index + m[0].length })), found = [], { whole, start } = LEXICON[lang];
+  for (let i = 0; i < tokens.length; i++) for (let n = Math.min(3, tokens.length - i); n > 0; n--) {
+    const words = tokens.slice(i, i + n).map(t => t.word).join(' ');
+    let id = whole.get(words);
+    for (let k = words.length; !id && k > 1; k--) id = start.get(words.slice(0, k));
+    if (id && (n === 1 || words.includes(' ') && (whole.has(words) || [...start.keys()].some(s => s.includes(' ') && words.startsWith(s))))) { found.push({ id, at: tokens[i].at, end: tokens[i + n - 1].end, size: words.length }); i += n - 1; break; }
+  }
+  return found;
+}
+// The unused drawing with the longest matching word, as long words say most. Otherwise the next one that suits the theme.
+function suggest(lines, theme, used, lang) {
+  const hits = l => lines.flatMap(x => spot(x, l)).sort((a, b) => b.size - a.size).map(h => h.id), mine = hits(lang), draw = THEMES[theme].draw;
+  return mine.find(n => !used.includes(n)) || draw.find(n => !used.includes(n)) || mine[0] || draw[used.length % draw.length];
 }
 
 // Makes a safe, complete poem from whatever comes in: a file, a link, or the form.
@@ -63,22 +110,33 @@ function tidy(raw) {
   const p = raw && typeof raw === 'object' ? raw : {};
   const text = (v, max) => typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u202a-\u202e\u2066-\u2069]/g, ' ').trim().slice(0, max) : '';
   const theme = has(THEMES, p.theme) ? p.theme : 'christmas', used = [];
+  const all = Array.isArray(p.verses) ? p.verses.map(v => v && Array.isArray(v.lines) ? v.lines.join(' ') : '').join(' ') : '';
+  const lang = LANGS.includes(p.lang) ? p.lang : detect(all.slice(0, 5000), 'nl');
   const verses = (Array.isArray(p.verses) ? p.verses : []).slice(0, 60).map(v => {
     const lines = (Array.isArray(v && v.lines) ? v.lines : []).slice(0, 30).map(l => text(l, 300)).filter(Boolean);
     let drawing = v && typeof v.drawing === 'string' ? text(v.drawing, 16) : null;
     // Besides our own drawings only an emoji, so no text can hide here.
     if (drawing && !has(DRAWINGS, drawing) && (!/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(drawing) || /[\p{L}\p{N}\p{P}<>]/u.test(drawing))) drawing = null;
-    if (drawing === null) drawing = suggest(lines, theme, used);
+    if (drawing === null) drawing = suggest(lines, theme, used, lang);
     if (drawing) used.push(drawing);
     return { lines, drawing };
   }).filter(v => v.lines.length);
-  return { title: text(p.title, 120), theme, lang: p.lang === 'en' ? 'en' : 'nl', verses, closing: text(p.closing, 400), name: text(p.name, 60) };
+  return { title: text(p.title, 120), theme, lang, verses, closing: text(p.closing, 400), name: text(p.name, 60), to: text(p.to, 60), wrap: p.wrap === true, symbols: p.symbols === true };
 }
 
 function picture(name, id) {
   if (!has(DRAWINGS, name)) return `<svg class="float" viewBox="0 0 320 300"><text x="160" y="215" text-anchor="middle" font-size="190">${esc(name)}</text></svg>`;
   const d = DRAWINGS[name];
-  return `<svg${d.float ? ' class="float"' : ''} viewBox="${d.box}">${d.svg.replace(/\bID\b/g, 'mask' + id)}</svg>`;
+  return `<svg${d.float ? ' class="float"' : ''} viewBox="${d.box || '0 0 320 300'}">${d.svg.replace(/\bID\b/g, 'mask' + id)}</svg>`;
+}
+
+// Puts a small drawing behind the words that have one: one in each line, and none twice in a verse.
+function withSymbols(line, lang, used, id) {
+  const s = spot(line, lang).sort((a, b) => b.size - a.size).find(x => !used.includes(x.id));
+  if (!s) return esc(line);
+  used.push(s.id);
+  const after = s.end + line.slice(s.end).match(/^\u202f?[.,!?…;:”“’»)]*/)[0].length;
+  return `${esc(line.slice(0, s.at))}<b class="near">${esc(line.slice(s.at, after))}<i class="sym" aria-hidden="true">${picture(s.id, id)}</i></b>${esc(line.slice(after))}`;
 }
 
 const heading = p => p.title || (p.verses[0] ? p.verses[0].lines[0] : WORDS[p.lang].title);
@@ -87,8 +145,9 @@ function body(p, credit) {
   const t = THEMES[p.theme], w = WORDS[p.lang];
   const verses = p.verses.map((v, i) => {
     const half = Math.ceil(v.lines.length / 2), letters = v.lines.join('').length;
+    const drawn = [v.drawing];
     const size = v.lines.length > 6 || letters > 260 ? ' small' : v.lines.length > 3 || letters > 130 ? ' medium' : '';
-    const lines = v.lines.map((l, n) => `<span${v.lines.length > 1 && n >= half ? ` class="second${n === half ? ' gap' : ''}"` : ''}>${esc(l)}</span>`).join('');
+    const lines = v.lines.map((l, n) => `<span${v.lines.length > 1 && n >= half ? ` class="second${n === half ? ' gap' : ''}"` : ''}>${p.symbols ? withSymbols(l, p.lang, drawn, `s${i}-${n}`) : esc(l)}</span>`).join('');
     const art = !v.drawing ? '' : v.drawing === 'burger'
       ? `<button class="art burger" type="button" aria-label="${w.bite}" data-again="${w.again}">${picture('burger', i)}</button>`
       : `<div class="art" aria-hidden="true">${picture(v.drawing, i)}</div>`;
@@ -96,14 +155,19 @@ function body(p, credit) {
   }).join('\n');
   const closing = p.closing || p.name ? `<p>${esc(p.closing).replace(/\n/g, '<br>')}${p.name ? ` <span class="name">${esc(p.name)}</span>` : ''}</p>` : '';
   const link = credit ? `<div class="credit">${credit.visitor ? w.by + ' ' : ''}<a href="${esc(credit.href)}">${w.make}</a></div>` : '';
-  return `<canvas id="air" aria-hidden="true" data-fall="${t.fall}" data-stars="${t.stars ? 1 : ''}"></canvas>
+  const wrap = p.wrap ? `<div id="wrap"><button type="button"><svg class="float" viewBox="0 0 320 180" aria-hidden="true"><path d="M160 92C104-24-10 6 16 78c14 40 92 34 144 14zM160 92C216-24 330 6 304 78c-14 40-92 34-144 14z" fill="${t.accent}"/><path d="M160 90C130 34 62 20 50 56c-6 24 60 38 110 34zM160 90c30-56 98-70 110-34 6 24-60 38-110 34z" fill="#000" opacity=".18"/><path d="M150 96L104 176l34-10 14 14 14-80zM170 96l46 80-34-10-14 14-14-80z" fill="${t.accent}"/><rect x="134" y="66" width="52" height="46" rx="16" fill="${t.accent}"/><rect x="134" y="66" width="52" height="46" rx="16" fill="#fff" opacity=".3"/></svg><strong>${p.to ? `${w.to} ${esc(p.to)}` : w.title}</strong><span>${w.unwrap}</span></button></div>
+` : '';
+  return `${wrap}<canvas id="air" aria-hidden="true" data-fall="${t.fall}" data-stars="${t.stars ? 1 : ''}"></canvas>
 <main>
 <header class="start"><div class="moon" aria-hidden="true"><svg viewBox="0 0 320 330">${FACE[t.face]}</svg></div>
-<h1>${esc(heading(p))}</h1>
+<h1>${esc(heading(p))}</h1>${p.to ? `
+<p class="to">${w.to} ${esc(p.to)}</p>` : ''}${credit && credit.top ? `
+<a class="top" href="${esc(credit.href)}">${w.make}</a>` : ''}
 ${verses ? `<a class="more" href="#poem" aria-label="${w.read}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>` : ''}</header>
 ${verses}
 <footer class="end">${closing}<div class="land" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice"><path d="M0 250c180-90 330-70 520-10s420 50 680-60v240H0z" fill="${t.hills[0]}"/>${t.land}<path d="M0 330c240-90 470-70 660-30s360 30 540-30v150H0z" fill="${t.hills[1]}"/>${t.front}<path d="M0 380c300-60 620-64 1200-14v54H0z" fill="${t.hills[2]}"/></svg></div>${link}</footer>
-</main>`;
+</main>${verses ? `
+<button id="play" type="button" aria-label="${w.play}" title="${w.play}" data-stop="${w.pause}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4l13 8-13 8z" fill="currentColor"/><path class="halt" d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg></button>` : ''}`;
 }
 
 function style(p) {
@@ -139,10 +203,27 @@ button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:
 .land{margin:1rem -1.5rem 0}.land svg{height:clamp(13rem,36vw,27rem);overflow:hidden}
 .credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(1.5rem + env(safe-area-inset-bottom));background:var(--ground);color:${light ? '#17382c' : t.ink};font-size:1.05rem}
 .credit a{display:inline-block;padding:.6rem .2rem;color:inherit;font-weight:700;text-underline-offset:.2em}
+.to{margin:.9rem 0 0;color:var(--accent);font:700 clamp(1.5rem,6.5vw,2.8rem)/1.3 "Snell Roundhand","Segoe Script","Dancing Script",cursive;overflow-wrap:anywhere}
+.top{position:absolute;top:calc(.6rem + env(safe-area-inset-top));right:1rem;padding:.7rem .4rem;color:inherit;font-size:1.05rem;text-underline-offset:.25em}
+.near{font-weight:inherit;white-space:nowrap}.sym{display:inline-block;width:1.15em;margin:0 .08em 0 .22em;vertical-align:-.18em}.sym *{animation:none!important}
+div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#play{position:fixed;z-index:3;right:calc(1rem + env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));width:3.25rem;height:3.25rem;padding:.85rem;border:0;border-radius:50%;background:var(--accent);color:${t.sky[0]};cursor:pointer;display:none;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.js #play,.preview #play{display:block}.halt,.on .go{display:none}.on .halt{display:inline}
+#wrap{display:none}
+.js #wrap{position:fixed;inset:0;z-index:9;display:block;overflow:hidden}
+#wrap::before,#wrap::after{content:"";position:absolute;top:0;bottom:0;width:50.2%;background:radial-gradient(circle,${t.accent} 0 5px,transparent 6px) 0 0/54px 54px,radial-gradient(circle,${t.accent} 0 3px,transparent 4px) 27px 27px/54px 54px,${t.sky[2]};transition:transform 1.1s cubic-bezier(.7,0,.25,1)}
+#wrap::before{left:0;border-right:clamp(12px,4vw,26px) solid ${t.accent}}#wrap::after{right:0;border-left:clamp(12px,4vw,26px) solid ${t.accent}}
+#wrap button{position:absolute;z-index:1;inset:0;width:100%;display:grid;place-content:center;justify-items:center;border:0;background:none;color:${t.sky[0]};font:inherit;cursor:pointer;transition:opacity .35s,transform .5s}
+#wrap svg{width:min(78vw,24rem);margin-bottom:-.5rem}
+#wrap strong{padding:.9rem 1.6rem .3rem;background:#fffaf0;color:#1c2430;border-radius:.8rem .8rem 0 0;font-size:clamp(1.5rem,6vw,2.4rem);line-height:1.2;width:min(84vw,20rem);box-sizing:border-box;overflow-wrap:anywhere}
+#wrap span{padding:.2rem 1.6rem 1rem;background:#fffaf0;color:#1c2430;border-radius:0 0 .8rem .8rem;font-size:1.1rem;width:min(84vw,20rem);box-sizing:border-box;margin-top:-1px}
+#wrap.open::before{transform:translateX(-102%)}#wrap.open::after{transform:translateX(102%)}#wrap.open button{opacity:0;transform:scale(1.5)}
+.wrapped{overflow:hidden}.wrapped #play{visibility:hidden}
 .bite{opacity:0}.b1 .bite1,.b2 .bite1,.b2 .bite2,.b3 .bite1,.b3 .bite2,.b3 .bite3{opacity:1}
 @media(prefers-reduced-motion:no-preference){
 .beard{transform-origin:160px 200px;animation:sway 5s ease-in-out infinite}.pom{transform-origin:236px 88px;animation:sway 3.4s ease-in-out infinite}
-.eye,.beat,.shake,.spark,.sail{transform-box:fill-box;transform-origin:center}
+.eye,.beat,.shake,.spark,.sail,.turn,.wing{transform-box:fill-box;transform-origin:center}.rock{transform-box:fill-box;transform-origin:50% 0;animation:rock 2.6s ease-in-out infinite}
+.turn{animation:turn 24s linear infinite}.wing{animation:wing 1.4s ease-in-out infinite}.hit{animation:hit .5s ease-out}
 .eye{animation:blink 5.5s infinite}.beat{animation:beat 1.8s ease-in-out infinite}.sail{animation:sway 6s ease-in-out infinite}
 .more svg{animation:dip 2.2s ease-in-out infinite}.bob{animation:dip 3s ease-in-out infinite}.float{animation:float 6s ease-in-out infinite}
 .shake{animation:shake 3.2s infinite}.shake:nth-child(2){animation-delay:.5s}.shake:nth-child(3){animation-delay:1s}
@@ -151,6 +232,10 @@ button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:
 .js .art,.js .verse span,.js .end p{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .art{transform:translateY(40px) scale(.86) rotate(-5deg)}.js .second{transition-delay:.4s}
 .js .in .art,.js .in span,.js .end.in p{opacity:1;transform:none}.js .end.in .name{transform:rotate(-4deg)}}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes wing{50%{transform:scaleX(.82)}}
+@keyframes hit{30%{transform:scale(1.12) rotate(4deg)}60%{transform:scale(.96) rotate(-3deg)}}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
 @keyframes dip{50%{transform:translateY(7px)}}
 @keyframes float{50%{transform:translateY(-9px) rotate(1.2deg)}}
@@ -181,8 +266,51 @@ function start(still) {
     });
   });
 
+  const sparks = [], party = (x, y, n) => { if (!calm) for (let i = 0; i < n; i++) { const a = R() * 6.28, v = 120 + R() * 340; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 160, r: 3 + R() * 5, life: 1, c: mix[Math.floor(R() * mix.length)] }); } };
+  document.querySelectorAll('.art').forEach(a => a.addEventListener('click', e => {
+    const b = a.getBoundingClientRect();
+    party(e.clientX || b.left + b.width / 2, e.clientY || b.top + b.height / 2, 34);
+    a.classList.remove('hit'); void a.offsetWidth; a.classList.add('hit');
+  }));
+
+  // Reads the poem aloud, screen by screen. Without a voice for this language it scrolls at reading speed.
+  const play = document.getElementById('play'), voice = window.speechSynthesis, scenes = [...document.querySelectorAll('.start,.verse,.end')];
+  let turn = 0;
+  const halt = () => { turn++; if (voice) voice.cancel(); if (play) { play.classList.remove('on'); play.setAttribute('aria-label', play.title); } };
+  const say = text => new Promise(done => {
+    const lang = document.documentElement.lang, pause = 1100 + text.length * 62;
+    const who = voice && voice.getVoices().find(v => v.lang.toLowerCase().startsWith(lang));
+    if (!who || !text) return setTimeout(done, pause);
+    const u = new SpeechSynthesisUtterance(text); u.voice = who; u.lang = who.lang; u.rate = .92; u.onend = () => setTimeout(done, 450); u.onerror = () => setTimeout(done, 450);
+    setTimeout(done, pause * 3 + 4000); voice.speak(u);
+  });
+  const read = async () => {
+    const mine = ++turn; play.classList.add('on'); play.setAttribute('aria-label', play.dataset.stop);
+    let from = scenes.findIndex(x => x.getBoundingClientRect().bottom > innerHeight * .5); if (from < 0 || from === scenes.length - 1) from = 0;
+    for (const s of scenes.slice(from)) {
+      scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: calm ? 'auto' : 'smooth' });
+      await say([...s.querySelectorAll('h1,p')].map(x => x.innerText).join('. '));
+      if (mine !== turn) return;
+    }
+    halt();
+  };
+  if (play) { if (voice) voice.getVoices(); play.addEventListener('click', () => play.classList.contains('on') ? halt() : read()); }
+  const byHand = () => { if (play && play.classList.contains('on')) halt(); };
+  addEventListener('wheel', byHand, { passive: true }); addEventListener('touchmove', byHand, { passive: true });
+
+  const gift = document.getElementById('wrap'), main = document.querySelector('main');
+  if (gift && still) gift.remove();
+  else if (gift) {
+    document.documentElement.classList.add('wrapped'); main.inert = true;
+    gift.firstElementChild.addEventListener('click', () => {
+      gift.classList.add('open'); main.inert = false; party(innerWidth / 2, innerHeight / 2, 120);
+      document.documentElement.classList.remove('wrapped'); setTimeout(() => gift.remove(), calm ? 0 : 1200);
+    }, { once: true });
+  }
+
   const sheet = document.getElementById('air'), pen = sheet.getContext('2d'), fall = sheet.dataset.fall, R = Math.random;
-  const colours = { snow: ['#ffffff'], cookies: ['#c98a4b', '#a8682f', '#dba263'], confetti: ['#ffd75e', '#ff7d9c', '#7fd0c4', '#8fb4ff', '#ffffff'], hearts: ['#ff8c9c', '#ffc4b3', '#e8566d'], petals: ['#f4a9bd', '#ffffff', '#f7c4d0'] }[fall] || [];
+  const colours = { snow: ['#ffffff'], cookies: ['#c98a4b', '#a8682f', '#dba263'], confetti: ['#ffd75e', '#ff7d9c', '#7fd0c4', '#8fb4ff', '#ffffff'], hearts: ['#ff8c9c', '#ffc4b3', '#e8566d'], petals: ['#f4a9bd', '#ffffff', '#f7c4d0'], lights: ['#ffe2a6', '#f5d595'] }[fall] || [];
+  const mix = colours.length > 1 ? colours : ['#f6bd4f', '#ffffff', '#ff7d6b', '#7fd0c4'];
   const amount = !colours.length ? 0 : fall === 'snow' ? 110 : 46, small = innerWidth < 700;
   const stars = Array.from({ length: sheet.dataset.stars ? (amount ? 70 : 170) : 0 }, () => ({ x: R(), y: R(), r: .5 + R() * (amount ? 1.1 : 1.6), f: R() * 6.28 }));
   const flakes = Array.from({ length: small ? amount / 2 : amount }, () => { const z = R(); return { x: R(), y: R(), r: 1 + z * z * 3.4, f: R() * 6.28, c: colours[Math.floor(R() * colours.length)] }; });
@@ -200,11 +328,12 @@ function start(still) {
     pen.fillStyle = '#fff4dc';
     for (const s of stars) { pen.globalAlpha = (.35 + .3 * Math.sin(now / 900 + s.f)) * (1 - far * (amount ? .8 : .4)); dot(s.x * w, s.y * h, s.r); }
     for (const v of flakes) {
-      if (!calm) v.y += v.r * 17 * dt / h;
-      if (v.y > 1.03) { v.y = -.03; v.x = R(); }
+      if (!calm) v.y += v.r * (fall === 'lights' ? -9 : 17) * dt / h;
+      if (v.y > 1.03) { v.y = -.03; v.x = R(); } else if (v.y < -.03) { v.y = 1.03; v.x = R(); }
       const x = v.x * w + Math.sin(now / 1600 + v.f) * 14, y = v.y * h;
       pen.fillStyle = v.c; pen.globalAlpha = Math.min(.9, .35 + v.r / 8);
       if (fall === 'snow') { dot(x, y, v.r); continue; }
+      if (fall === 'lights') { pen.globalAlpha *= .22; dot(x, y, v.r * 4); pen.globalAlpha *= 4; dot(x, y, v.r); continue; }
       pen.save(); pen.translate(x, y); pen.rotate(v.f + now / 1400 * (v.f > 3 ? 1 : -1));
       const s = 2.5 + v.r * 1.5;
       if (fall === 'confetti') pen.fillRect(-s / 2, -s, s, s * 2 * Math.abs(Math.cos(now / 500 + v.f)));
@@ -213,13 +342,18 @@ function start(still) {
       else { pen.beginPath(); pen.ellipse(0, 0, s, s * .82, 0, 0, 6.28); pen.fill(); }
       pen.restore();
     }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i]; s.life -= dt / 1.3; if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      s.vy += 620 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      pen.fillStyle = s.c; pen.globalAlpha = Math.min(1, s.life * 2); dot(s.x, s.y, s.r);
+    }
     pen.globalAlpha = 1;
     if (!calm) requestAnimationFrame(draw);
   };
   const resized = () => { fit(); if (calm) draw(0); };
   fit(); addEventListener('resize', resized);
   if (calm) draw(0); else requestAnimationFrame(draw);
-  return () => { alive = false; look.disconnect(); removeEventListener('resize', resized); };
+  return () => { alive = false; halt(); look.disconnect(); removeEventListener('resize', resized); removeEventListener('wheel', byHand); removeEventListener('touchmove', byHand); };
 }
 
 // One complete page without any other files, ready to put online or send along.
@@ -234,7 +368,12 @@ function page(raw, credit) {
 <meta name="description" content="${about}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${about}">
-<meta name="theme-color" content="${t.sky[0]}">
+<meta name="theme-color" content="${t.sky[0]}">${credit && credit.site ? `
+<link rel="canonical" href="${esc(credit.site)}">
+<meta property="og:url" content="${esc(credit.site)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${esc(credit.site)}img/share.png">
+<meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${t.icon}</text></svg>">
 <style>
 ${style(p)}
@@ -253,7 +392,7 @@ ${body(p, credit)}
 
 // A shared link holds the whole poem, squeezed together, after the #. Browsers never send that part to a server.
 const MAX_LINK = 20000, MAX_POEM = 100000;
-const short = p => JSON.stringify([p.title, p.theme, p.lang, p.verses.map(v => [v.drawing, ...v.lines]), p.closing, p.name]);
+const short = p => JSON.stringify([p.title, p.theme, p.lang, p.verses.map(v => [v.drawing, ...v.lines]), p.closing, p.name, p.to, (p.wrap ? 1 : 0) + (p.symbols ? 2 : 0)]);
 async function pour(bytes, stream, max) {
   const reader = new Blob([bytes]).stream().pipeThrough(stream).getReader(), parts = []; let size = 0;
   for (;;) {
@@ -272,7 +411,7 @@ async function fromLink(code) {
   if (!/^[\w-]+$/.test(code) || code.length > MAX_LINK) throw new Error('not a poem');
   const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   const a = JSON.parse(new TextDecoder().decode(await pour(bytes, new DecompressionStream('deflate-raw'), MAX_POEM)));
-  const p = tidy({ title: a[0], theme: a[1], lang: a[2], verses: a[3].map(v => ({ drawing: v[0], lines: v.slice(1) })), closing: a[4], name: a[5] });
+  const p = tidy({ title: a[0], theme: a[1], lang: a[2], verses: a[3].map(v => ({ drawing: v[0], lines: v.slice(1) })), closing: a[4], name: a[5], to: a[6], wrap: (a[7] & 1) === 1, symbols: (a[7] & 2) === 2 });
   if (!p.verses.length) throw new Error('empty');
   return p;
 }

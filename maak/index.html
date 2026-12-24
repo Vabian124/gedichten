@@ -3,75 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Maak een gedicht om te geven</title>
-<meta name="description" content="Typ een gedicht en geef het als bewegende pagina, met een link of een QR-code voor op het cadeau.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Gedicht maken en versturen, gratis | Gedichtenmaker</title>
+<meta name="description" content="Maak een Sinterklaasgedicht, kerstgedicht of verjaardagsgedicht dat beweegt. Typ je tekst, de tekeningen komen vanzelf. Geef het met een link of QR-code.">
+<link rel="canonical" href="https://aalsmeer.lol/maak/">
+<link rel="alternate" hreflang="nl" href="https://aalsmeer.lol/maak/">
+<link rel="alternate" hreflang="en" href="https://aalsmeer.lol/en/">
+<link rel="alternate" hreflang="de" href="https://aalsmeer.lol/de/">
+<link rel="alternate" hreflang="fr" href="https://aalsmeer.lol/fr/">
+<link rel="alternate" hreflang="es" href="https://aalsmeer.lol/es/">
+<link rel="alternate" hreflang="x-default" href="https://aalsmeer.lol/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Gedichtenmaker">
 <meta property="og:title" content="Maak een gedicht om te geven">
-<meta property="og:description" content="Typ een gedicht en geef het als bewegende pagina, met een link of een QR-code voor op het cadeau.">
+<meta property="og:description" content="Maak een Sinterklaasgedicht, kerstgedicht of verjaardagsgedicht dat beweegt. Typ je tekst, de tekeningen komen vanzelf. Geef het met een link of QR-code.">
+<meta property="og:url" content="https://aalsmeer.lol/maak/">
+<meta property="og:image" content="https://aalsmeer.lol/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#081522">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
-<link rel="stylesheet" href="../app/maker.css?v=2">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../app/maker.css?v=9c737de9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Gedichtenmaker", "url": "https://aalsmeer.lol/maak/", "description": "Maak een Sinterklaasgedicht, kerstgedicht of verjaardagsgedicht dat beweegt. Typ je tekst, de tekeningen komen vanzelf. Geef het met een link of QR-code.", "inLanguage": "nl", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://aalsmeer.lol/img/share.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}, {"@type": "FAQPage", "inLanguage": "nl", "mainEntity": [{"@type": "Question", "name": "Hoe maak ik een digitaal gedicht?", "acceptedAnswer": {"@type": "Answer", "text": "Typ of plak je tekst en laat een regel leeg tussen de verzen. Elk vers krijgt een eigen scherm met een tekening die bij de woorden past. Klaar? Deel de link."}}, {"@type": "Question", "name": "Hoe zet ik een gedicht op een cadeau?", "acceptedAnswer": {"@type": "Answer", "text": "Kies \"Geef je gedicht\" en bewaar de QR-code. Print hem en plak hem op het cadeau. Wie hem scant met een telefoon, ziet het gedicht."}}, {"@type": "Question", "name": "Is het gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, helemaal. Er is geen account nodig en er is geen reclame."}}, {"@type": "Question", "name": "Waar wordt mijn gedicht bewaard?", "acceptedAnswer": {"@type": "Answer", "text": "Nergens op internet. Het hele gedicht zit in de link zelf. Alleen wie de link heeft, kan het lezen."}}, {"@type": "Question", "name": "Kan ik mijn gedicht later nog veranderen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Het blijft in je browser staan, en je kunt het bewaren als bestand. Na een wijziging krijg je een nieuwe link."}}, {"@type": "Question", "name": "Kan het gedicht worden voorgelezen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Tik op de afspeelknop in het gedicht. Je telefoon leest het voor en bladert mee."}}]}]}</script>
 </head>
 <body>
-<div class="desk">
+<a class="skip" href="#maker">Maken</a>
+<div class="site">
+  <a class="brand" href="#top"><img src="../img/icon.svg" alt="" width="34" height="34">Gedichtenmaker</a>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Menu">
+    <a href="#maker">Maken</a><a href="#examples">Voorbeelden</a><a href="#help">Uitleg</a><a href="../">Het kerstgedicht</a>
+    <div class="langs" role="group" aria-label="Taal"><a href="../maak/" hreflang="nl" lang="nl" aria-current=page>Nederlands</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a></div>
+  </nav>
+</div>
+<main id="top">
+<div class="intro"><h1>Maak een gedicht om te geven</h1><p>Typ of plak je tekst. Tekeningen, sfeer en hoofdletters komen vanzelf.</p></div>
+<div class="desk" id="maker">
   <form id="form" autocomplete="off">
-    <header>
-      <h1 data-t="head"></h1>
-      <div class="langs" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl">NL</button><button type="button" data-lang="en">EN</button></div>
-    </header>
-
     <div class="field">
-      <label for="poem" data-t="poem"></label>
-      <textarea id="poem" rows="9" maxlength="20000" aria-describedby="poem-hint"></textarea>
-      <p class="hint" id="poem-hint" data-t="hint"></p>
-      <p id="stop" role="alert"></p>
-      <div class="links"><button type="button" id="example" data-t="example"></button><button type="button" id="load" data-t="load"></button><button type="button" id="clear" data-t="clear"></button></div>
+      <label for="poem">Je gedicht</label>
+      <textarea id="poem" rows="9" maxlength="60000" aria-describedby="poem-hint screens"></textarea>
+      <p class="hint" id="poem-hint">Laat een regel leeg voor een nieuw scherm. Lange teksten worden vanzelf verdeeld.</p>
+      <p class="hint strong" id="screens" role="status"></p>
+      <div id="stop" role="alert" hidden><p id="stop-text"></p><button type="button" id="fix">Haal het eruit</button></div>
+      <div class="links"><button type="button" id="example">Begin met dit voorbeeld</button><button type="button" id="load">Open een bewaard gedicht</button><button type="button" id="clear">Maak leeg</button></div>
       <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
-
-    <div class="field"><label for="title" data-t="title"></label><input id="title" maxlength="120"></div>
     <div class="pair">
-      <div class="field"><label for="closing" data-t="closing"></label><textarea id="closing" rows="2" maxlength="400"></textarea></div>
-      <div class="field"><label for="name" data-t="name"></label><input id="name" maxlength="60"></div>
+      <div class="field"><label for="title">Titel</label><input id="title" maxlength="120"></div>
+      <div class="field"><label for="to">Voor wie?</label><input id="to" maxlength="60"></div>
     </div>
-
-    <fieldset><legend data-t="theme"></legend><div id="themes"></div></fieldset>
-    <fieldset id="art-set"><legend data-t="art"></legend><ol id="verses"></ol></fieldset>
-    <p class="hint" data-t="private"></p>
+    <div class="pair">
+      <div class="field"><label for="closing">Groet</label><textarea id="closing" rows="2" maxlength="400"></textarea></div>
+      <div class="field"><label for="name">Van</label><input id="name" maxlength="60"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="wrap"><span>Pak het in als cadeau. Je tikt het papier open.</span></label>
+    <fieldset class="checks"><legend>Automatisch</legend><label class="check"><input type="checkbox" id="caps"><span>Hoofdletters</span></label><label class="check"><input type="checkbox" id="signs"><span>Nette leestekens en smileys</span></label><label class="check"><input type="checkbox" id="symbols"><span>Tekeningen in de tekst</span></label></fieldset>
+    <fieldset><legend>Sfeer</legend><div id="themes"></div></fieldset>
+    <fieldset id="art-set"><legend>Tekeningen</legend><ol id="verses"></ol></fieldset>
+    <p class="hint">Je gedicht blijft in deze browser en in de link die je deelt. Het wordt nergens opgeslagen.</p>
   </form>
-
-  <aside id="stage"><div class="phone"><iframe id="view" src="../g/?preview" title="Voorbeeld"></iframe></div></aside>
+  <aside id="stage"><div class="phone"><iframe id="view" src="../g/?preview" title="Voorbeeld van je gedicht"></iframe></div></aside>
 </div>
 
-<div class="bar"><button type="button" id="look" class="plain" aria-expanded="false"></button><button type="button" id="give" data-t="give"></button></div>
+<section id="examples"><h2>Voorbeelden om mee te beginnen</h2><p class="lead">Kies er een en maak hem van jezelf.</p>
+<div class="cards">
+<article class="card christmas"><i class="face" data-face="christmas" aria-hidden="true"></i><h3>De Kerstman met z&#x27;n baard</h3>
+<div class="lines"><p>De Kerstman met z&#x27;n baard<br>Had honger als een paard</p><p>Hij ging toen naar de Mac<br>Zag een burger en kreeg trek</p><p>Hij knabbelt lekker aan zijn snack<br>Maar vindt al die mensen met mobieltjes maar gek</p></div>
+<button type="button" data-use="main">Gebruik dit gedicht</button></article>
+<article class="card sinterklaas"><i class="face" data-face="sinterklaas" aria-hidden="true"></i><h3>Kijk eens in je schoen</h3>
+<div class="lines"><p>De Sint zat peinzend op zijn paard<br>En dacht: wie is een cadeau waard?</p><p>Toen viel jouw naam, hij lachte luid<br>En haalde snel dit pakje eruit</p><p>Dus kijk maar gauw eens in je schoen<br>Hier kun je vast iets leuks mee doen</p></div>
+<button type="button" data-use="0">Gebruik dit gedicht</button></article>
+<article class="card birthday"><i class="face" data-face="birthday" aria-hidden="true"></i><h3>Hoera, je bent jarig</h3>
+<div class="lines"><p>De slingers hangen, de taart staat klaar<br>Je bent weer jarig, net als vorig jaar</p><p>Blaas alle kaarsjes in één keer uit<br>En doe een wens, maar niet te luid</p><p>Wij zingen vals, maar wel heel blij<br>Want niemand is zo leuk als jij</p></div>
+<button type="button" data-use="1">Gebruik dit gedicht</button></article>
+<article class="card love"><i class="face" data-face="love" aria-hidden="true"></i><h3>Voor jou</h3>
+<div class="lines"><p>Jij bent de zon, ook als het giet<br>Een liever mens bestaat er niet</p><p>Bij jou op de bank met warme thee<br>Daar doe ik elke avond aan mee</p><p>Dus blijf bij mij, een leven lang<br>Dan ben ik nergens meer voor bang</p></div>
+<button type="button" data-use="2">Gebruik dit gedicht</button></article>
+<article class="card spring"><i class="face" data-face="spring" aria-hidden="true"></i><h3>Bedankt, lieve mama</h3>
+<div class="lines"><p>Een bos met bloemen, speciaal voor jou<br>Omdat ik zoveel van je hou</p><p>Je troost me als ik ben gevallen<br>Jij bent de liefste van ons allen</p><p>En is het gras weer groen en fris<br>Weet dan hoe fijn jouw knuffel is</p></div>
+<button type="button" data-use="3">Gebruik dit gedicht</button></article>
+<article class="card newyear"><i class="face" data-face="newyear" aria-hidden="true"></i><h3>Gelukkig nieuwjaar</h3>
+<div class="lines"><p>De klok slaat twaalf, het vuurwerk knalt<br>Terwijl confetti op ons valt</p><p>We proosten op wat is geweest<br>En op een jaar vol zon en feest</p><p>Veel liefde, geluk, een beetje geld<br>En elke dag een mop verteld</p></div>
+<button type="button" data-use="4">Gebruik dit gedicht</button></article>
+<article class="card night"><i class="face" data-face="night" aria-hidden="true"></i><h3>Slaap lekker</h3>
+<div class="lines"><p>De maan kijkt zachtjes door het raam<br>En alle sterren fluisteren je naam</p><p>Je knuffel ligt al klaar in bed<br>De wekker is nog niet gezet</p><p>Doe nu je oogjes maar goed dicht<br>Tot morgen, in het zonnelicht</p></div>
+<button type="button" data-use="5">Gebruik dit gedicht</button></article>
+<article class="card memory"><i class="face" data-face="memory" aria-hidden="true"></i><h3>Voor altijd bij ons</h3>
+<div class="lines"><p>We branden een kaars, heel stil en klein<br>Omdat je hier niet meer kunt zijn</p><p>Maar in een liedje, een geur, een lach<br>Kom je voorbij, op elke dag</p><p>Je bent niet weg, alleen wat ver<br>We zien je terug in elke ster</p></div>
+<button type="button" data-use="6">Gebruik dit gedicht</button></article>
+</div></section>
+
+<section class="parade"><h2>80 tekeningen die je woorden herkennen</h2><p class="lead">Schrijf hond en er zit een hond. Schrijf Sinterklaas en de stoomboot vaart voorbij. Het werkt in vijf talen.</p>
+<div class="row" aria-hidden="true"><i data-draw="horse"></i><i data-draw="cat"></i><i data-draw="unicorn"></i><i data-draw="boat"></i><i data-draw="cake"></i><i data-draw="burger"></i><i data-draw="rocket"></i><i data-draw="windmill"></i><i data-draw="guitar"></i><i data-draw="snowman"></i><i data-draw="bee"></i><i data-draw="heart"></i></div></section>
+
+<section id="help"><h2>Vragen</h2>
+<details><summary>Hoe maak ik een digitaal gedicht?</summary><p>Typ of plak je tekst en laat een regel leeg tussen de verzen. Elk vers krijgt een eigen scherm met een tekening die bij de woorden past. Klaar? Deel de link.</p></details>
+<details><summary>Hoe zet ik een gedicht op een cadeau?</summary><p>Kies &quot;Geef je gedicht&quot; en bewaar de QR-code. Print hem en plak hem op het cadeau. Wie hem scant met een telefoon, ziet het gedicht.</p></details>
+<details><summary>Is het gratis?</summary><p>Ja, helemaal. Er is geen account nodig en er is geen reclame.</p></details>
+<details><summary>Waar wordt mijn gedicht bewaard?</summary><p>Nergens op internet. Het hele gedicht zit in de link zelf. Alleen wie de link heeft, kan het lezen.</p></details>
+<details><summary>Kan ik mijn gedicht later nog veranderen?</summary><p>Ja. Het blijft in je browser staan, en je kunt het bewaren als bestand. Na een wijziging krijg je een nieuwe link.</p></details>
+<details><summary>Kan het gedicht worden voorgelezen?</summary><p>Ja. Tik op de afspeelknop in het gedicht. Je telefoon leest het voor en bladert mee.</p></details>
+</section>
+</main>
+<footer class="end"><p>Gratis en vrij: iedereen mag er alles mee doen. Geen account, geen reclame, geen cookies.</p><p><a href="https://github.com/Vabian124/gedichten">Code op GitHub</a></p></footer>
+
+<div class="bar"><button type="button" id="look" class="plain" aria-expanded="false">Bekijk</button><button type="button" id="give">Geef je gedicht</button></div>
 <p id="note" role="status"></p>
 
 <dialog id="pick" aria-labelledby="pick-head">
-  <div class="top"><h2 id="pick-head" data-t="pick"></h2><button type="button" class="close" data-close>×</button></div>
+  <div class="topline"><h2 id="pick-head">Kies een tekening</h2><button type="button" class="close" data-close aria-label="Sluit">×</button></div>
+  <input id="search" type="search" placeholder="Zoek, zoals hond of feest" aria-label="Zoek, zoals hond of feest">
   <div id="drawings"></div>
-  <form id="own" method="dialog"><label for="emoji" data-t="emoji"></label><input id="emoji" maxlength="16" placeholder="🦄"><button data-t="use"></button></form>
+  <form id="own" method="dialog"><label for="emoji">Of een emoji</label><input id="emoji" maxlength="16" placeholder="🦄"><button>Gebruik</button></form>
 </dialog>
 
 <dialog id="gift" aria-labelledby="gift-head">
-  <div class="top"><h2 id="gift-head" data-t="gift"></h2><button type="button" class="close" data-close>×</button></div>
+  <div class="topline"><h2 id="gift-head">Klaar om te geven</h2><button type="button" class="close" data-close aria-label="Sluit">×</button></div>
   <div class="give">
-    <div><canvas id="code" width="720" height="720" role="img"></canvas><p class="hint" id="size"></p><button type="button" class="plain" id="save-code" data-t="saveCode"></button></div>
+    <div><canvas id="code" width="720" height="720" role="img" aria-label="QR-code met je gedicht"></canvas><p class="hint" id="size"></p><button type="button" class="plain" id="save-code">Bewaar QR-code</button></div>
     <div>
-      <label for="link" data-t="link"></label><input id="link" readonly>
-      <button type="button" id="copy" data-t="copy"></button>
-      <button type="button" class="plain" id="send" data-t="send" hidden></button>
-      <a id="open" target="_blank" rel="noopener" data-t="open"></a>
-      <p class="hint" data-t="inside"></p>
-      <h3 data-t="files"></h3>
-      <button type="button" class="plain" id="save-page" data-t="savePage"></button>
-      <button type="button" class="plain" id="save-file" data-t="saveFile"></button>
+      <div id="link-set">
+        <label for="link">Link</label><input id="link" readonly>
+        <button type="button" id="copy">Kopieer link</button>
+        <button type="button" class="plain" id="send" hidden>Verstuur</button>
+        <a id="open" target="_blank" rel="noopener">Bekijk het</a>
+        <p class="hint">Het hele gedicht zit in de link. Verander je iets, deel dan de nieuwe link.</p>
+      </div>
+      <p id="too-long" hidden>Dit gedicht is te lang voor een link. Bewaar het hieronder als webpagina en stuur dat bestand.</p>
+      <h3>Als bestand</h3>
+      <button type="button" class="plain" id="save-page">Webpagina</button>
+      <button type="button" class="plain" id="save-file">Gedicht om later te bewerken</button>
     </div>
   </div>
 </dialog>
-<script src="../app/drawings.js?v=2"></script>
-<script src="../app/engine.js?v=2"></script>
-<script src="../app/guard.js?v=2"></script>
-<script src="../app/qr.js?v=2"></script>
-<script src="../app/maker.js?v=2"></script>
+<script type="application/json" id="texts">{"lang": "nl", "ui": {"brand": "Gedichtenmaker", "navMake": "Maken", "navExamples": "Voorbeelden", "navHelp": "Uitleg", "navPoem": "Het kerstgedicht", "menu": "Menu", "language": "Taal", "head": "Maak een gedicht om te geven", "lead": "Typ of plak je tekst. Tekeningen, sfeer en hoofdletters komen vanzelf.", "poem": "Je gedicht", "hint": "Laat een regel leeg voor een nieuw scherm. Lange teksten worden vanzelf verdeeld.", "example": "Begin met dit voorbeeld", "load": "Open een bewaard gedicht", "clear": "Maak leeg", "title": "Titel", "to": "Voor wie?", "closing": "Groet", "name": "Van", "wrap": "Pak het in als cadeau. Je tikt het papier open.", "auto": "Automatisch", "caps": "Hoofdletters", "signs": "Nette leestekens en smileys", "symbols": "Tekeningen in de tekst", "theme": "Sfeer", "art": "Tekeningen", "private": "Je gedicht blijft in deze browser en in de link die je deelt. Het wordt nergens opgeslagen.", "give": "Geef je gedicht", "look": "Bekijk", "edit": "Schrijf verder", "pick": "Kies een tekening", "search": "Zoek, zoals hond of feest", "nothing": "Niets gevonden. Probeer een ander woord of een emoji.", "none": "Geen", "emoji": "Of een emoji", "use": "Gebruik", "gift": "Klaar om te geven", "saveCode": "Bewaar QR-code", "link": "Link", "copy": "Kopieer link", "send": "Verstuur", "open": "Bekijk het", "inside": "Het hele gedicht zit in de link. Verander je iets, deel dan de nieuwe link.", "tooLong": "Dit gedicht is te lang voor een link. Bewaar het hieronder als webpagina en stuur dat bestand.", "files": "Als bestand", "savePage": "Webpagina", "saveFile": "Gedicht om later te bewerken", "copied": "Link gekopieerd", "first": "Schrijf eerst een regel, of begin met het voorbeeld", "cleared": "Leeggemaakt.", "replaced": "Je vorige gedicht is vervangen.", "back": "Terughalen", "wrong": "Dit is geen gedichtbestand", "long": "Te lang voor een QR-code. De link werkt wel.", "change": "Wijzig", "scan": "QR-code met je gedicht", "close": "Sluit", "preview": "Voorbeeld van je gedicht", "big": "Print hem minstens {n} cm breed, dan leest elke telefoon hem.", "screens": "Verdeeld over {n} schermen.", "cut": "Dit zijn {n} schermen. Alleen de eerste {max} passen erin.", "fix": "Haal het eruit", "fixed": "Gerepareerd.", "exHead": "Voorbeelden om mee te beginnen", "exLead": "Kies er een en maak hem van jezelf.", "useIt": "Gebruik dit gedicht", "drawHead": "80 tekeningen die je woorden herkennen", "drawLead": "Schrijf hond en er zit een hond. Schrijf Sinterklaas en de stoomboot vaart voorbij. Het werkt in vijf talen.", "faqHead": "Vragen", "foot": "Gratis en vrij: iedereen mag er alles mee doen. Geen account, geen reclame, geen cookies.", "code": "Code op GitHub", "kinds": {"feast": "Feest", "animals": "Dieren", "food": "Eten", "nature": "Natuur", "travel": "Onderweg", "play": "Spelen", "things": "Dingen"}, "stop": {"link": "Een link of mailadres kan niet in een gedicht", "pay": "Een kaart- of rekeningnummer kan niet in een gedicht", "phone": "Een telefoonnummer kan niet in een gedicht", "scam": "Dit lijkt op oplichting", "threat": "Een bedreiging kan niet in een gedicht", "terror": "Haat en geweld kunnen niet in een gedicht", "adult": "18+ kan niet in een gedicht"}}, "example": {"title": "De Kerstman met z'n baard", "theme": "christmas", "lang": "nl", "verses": [{"drawing": "plate", "lines": ["De Kerstman met z'n baard", "Had honger als een paard"]}, {"drawing": "burger", "lines": ["Hij ging toen naar de Mac", "Zag een burger en kreeg trek"]}, {"drawing": "phones", "lines": ["Hij knabbelt lekker aan zijn snack", "Maar vindt al die mensen met mobieltjes maar gek"]}, {"drawing": "castle", "lines": ["Toen zag hij jou terug uit Disney", "En in 1 keer wist 'ie"]}, {"drawing": "book", "lines": ["Jij krijgt van de beste man een boek", "En die is niet eens kloek"]}, {"drawing": "books", "lines": ["Nee het zijn er 2 bescheiden", "Oops ik heb het al verteld, dat moest ik eigenlijk mijden"]}], "closing": "Hartelijk bedankt en vriendelijke groet\nDe kerstelijkste kerstman,", "name": "de Kerstman"}, "poems": [{"title": "Kijk eens in je schoen", "theme": "sinterklaas", "verses": [{"lines": ["De Sint zat peinzend op zijn paard", "En dacht: wie is een cadeau waard?"]}, {"lines": ["Toen viel jouw naam, hij lachte luid", "En haalde snel dit pakje eruit"]}, {"lines": ["Dus kijk maar gauw eens in je schoen", "Hier kun je vast iets leuks mee doen"]}], "closing": "Met vriendelijke groet van", "name": "de Sint", "lang": "nl"}, {"title": "Hoera, je bent jarig", "theme": "birthday", "verses": [{"lines": ["De slingers hangen, de taart staat klaar", "Je bent weer jarig, net als vorig jaar"]}, {"lines": ["Blaas alle kaarsjes in één keer uit", "En doe een wens, maar niet te luid"]}, {"lines": ["Wij zingen vals, maar wel heel blij", "Want niemand is zo leuk als jij"]}], "closing": "Een dikke kus van", "name": "ons allemaal", "lang": "nl"}, {"title": "Voor jou", "theme": "love", "verses": [{"lines": ["Jij bent de zon, ook als het giet", "Een liever mens bestaat er niet"]}, {"lines": ["Bij jou op de bank met warme thee", "Daar doe ik elke avond aan mee"]}, {"lines": ["Dus blijf bij mij, een leven lang", "Dan ben ik nergens meer voor bang"]}], "closing": "Ik hou van je,", "name": "ik", "lang": "nl"}, {"title": "Bedankt, lieve mama", "theme": "spring", "verses": [{"lines": ["Een bos met bloemen, speciaal voor jou", "Omdat ik zoveel van je hou"]}, {"lines": ["Je troost me als ik ben gevallen", "Jij bent de liefste van ons allen"]}, {"lines": ["En is het gras weer groen en fris", "Weet dan hoe fijn jouw knuffel is"]}], "closing": "Liefs van", "name": "je grootste fan", "lang": "nl"}, {"title": "Gelukkig nieuwjaar", "theme": "newyear", "verses": [{"lines": ["De klok slaat twaalf, het vuurwerk knalt", "Terwijl confetti op ons valt"]}, {"lines": ["We proosten op wat is geweest", "En op een jaar vol zon en feest"]}, {"lines": ["Veel liefde, geluk, een beetje geld", "En elke dag een mop verteld"]}], "closing": "De beste wensen van", "name": "de buren", "lang": "nl"}, {"title": "Slaap lekker", "theme": "night", "verses": [{"lines": ["De maan kijkt zachtjes door het raam", "En alle sterren fluisteren je naam"]}, {"lines": ["Je knuffel ligt al klaar in bed", "De wekker is nog niet gezet"]}, {"lines": ["Doe nu je oogjes maar goed dicht", "Tot morgen, in het zonnelicht"]}], "closing": "Welterusten van", "name": "mama en papa", "lang": "nl"}, {"title": "Voor altijd bij ons", "theme": "memory", "verses": [{"lines": ["We branden een kaars, heel stil en klein", "Omdat je hier niet meer kunt zijn"]}, {"lines": ["Maar in een liedje, een geur, een lach", "Kom je voorbij, op elke dag"]}, {"lines": ["Je bent niet weg, alleen wat ver", "We zien je terug in elke ster"]}], "closing": "We missen je,", "name": "wij allemaal", "lang": "nl"}]}</script>
+<script src="../app/drawings.js?v=b64d447d"></script>
+<script src="../app/engine.js?v=82635c6f"></script>
+<script src="../app/guard.js?v=b8795d4a"></script>
+<script src="../app/polish.js?v=327c5467"></script>
+<script src="../app/qr.js?v=7a4078e7"></script>
+<script src="../app/maker.js?v=775d794b"></script>
 </body>
 </html>

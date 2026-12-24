@@ -1,0 +1,308 @@
+{
+ "name": "Español",
+ "locale": "es_ES",
+ "path": "es/",
+ "example": "papa-noel",
+ "title": "Crea un poema para regalar, gratis | Taller de poemas",
+ "desc": "Convierte tu poema en una página con movimiento para Navidad, un cumpleaños o el amor. Los dibujos llegan solos. Regálalo con un enlace o un código QR.",
+ "ui": {
+  "brand": "Taller de poemas",
+  "navMake": "Crear",
+  "navExamples": "Ejemplos",
+  "navHelp": "Ayuda",
+  "navPoem": "El poema de Navidad",
+  "menu": "Menú",
+  "language": "Idioma",
+  "head": "Crea un poema para regalar",
+  "lead": "Escribe o pega tu texto. Los dibujos, el ambiente y las mayúsculas llegan solos.",
+  "poem": "Tu poema",
+  "hint": "Deja una línea vacía para una pantalla nueva. Los textos largos se dividen solos.",
+  "example": "Empezar con este ejemplo",
+  "load": "Abrir un poema guardado",
+  "clear": "Vaciar",
+  "title": "Título",
+  "to": "¿Para quién es?",
+  "closing": "Despedida",
+  "name": "De parte de",
+  "wrap": "Envuélvelo como un regalo. Se abre al tocar el papel.",
+  "auto": "Automático",
+  "caps": "Mayúsculas",
+  "signs": "Puntuación cuidada y caritas",
+  "symbols": "Dibujos en el texto",
+  "theme": "Ambiente",
+  "art": "Dibujos",
+  "private": "Tu poema se queda en este navegador y en el enlace que compartes. No se guarda en ningún sitio.",
+  "give": "Regalar el poema",
+  "look": "Ver",
+  "edit": "Seguir escribiendo",
+  "pick": "Elige un dibujo",
+  "search": "Busca, por ejemplo perro o fiesta",
+  "nothing": "No hay resultados. Prueba con otra palabra o un emoji.",
+  "none": "Ninguno",
+  "emoji": "O un emoji",
+  "use": "Usar",
+  "gift": "Listo para regalar",
+  "saveCode": "Guardar código QR",
+  "link": "Enlace",
+  "copy": "Copiar enlace",
+  "send": "Enviar",
+  "open": "Verlo",
+  "inside": "Todo el poema está en el enlace. Si cambias algo, comparte el enlace nuevo.",
+  "tooLong": "Este poema es demasiado largo para un enlace. Guárdalo abajo como página web y envía ese archivo.",
+  "files": "Como archivo",
+  "savePage": "Página web",
+  "saveFile": "Poema para editar después",
+  "copied": "Enlace copiado",
+  "first": "Escribe primero una línea o empieza con el ejemplo",
+  "cleared": "Vaciado.",
+  "replaced": "Tu poema anterior se ha sustituido.",
+  "back": "Recuperar",
+  "wrong": "Esto no es un archivo de poema",
+  "long": "Demasiado largo para un código QR. El enlace sí funciona.",
+  "change": "Cambiar",
+  "scan": "Código QR con tu poema",
+  "close": "Cerrar",
+  "preview": "Vista previa de tu poema",
+  "big": "Imprímelo con al menos {n} cm de ancho para que lo lea cualquier móvil.",
+  "screens": "Repartido en {n} pantallas.",
+  "cut": "Son {n} pantallas. Solo caben las primeras {max}.",
+  "fix": "Quitarlo",
+  "fixed": "Arreglado.",
+  "exHead": "Ejemplos para empezar",
+  "exLead": "Elige uno y hazlo tuyo.",
+  "useIt": "Usar este poema",
+  "drawHead": "80 dibujos que reconocen tus palabras",
+  "drawLead": "Escribe perro y aparece un perro. Escribe Navidad y las campanas se balancean. Funciona en cinco idiomas.",
+  "faqHead": "Preguntas",
+  "foot": "Gratis y de dominio público: cualquiera puede hacer lo que quiera con ello. Sin cuenta, sin anuncios, sin cookies.",
+  "code": "Código en GitHub",
+  "kinds": {
+   "feast": "Fiesta",
+   "animals": "Animales",
+   "food": "Comida",
+   "nature": "Naturaleza",
+   "travel": "De viaje",
+   "play": "Jugar",
+   "things": "Cosas"
+  },
+  "stop": {
+   "link": "Un enlace o correo no puede estar en un poema",
+   "pay": "Un número de tarjeta o de cuenta no puede estar en un poema",
+   "phone": "Un número de teléfono no puede estar en un poema",
+   "scam": "Esto parece una estafa",
+   "threat": "Una amenaza no puede estar en un poema",
+   "terror": "El odio y la violencia no caben en un poema",
+   "adult": "El contenido para adultos no cabe en un poema"
+  }
+ },
+ "faq": [
+  [
+   "¿Cómo hago un poema digital?",
+   "Escribe o pega tu texto y deja una línea vacía entre las estrofas. Cada estrofa tiene su propia pantalla, con un dibujo que encaja con las palabras. ¿Listo? Comparte el enlace."
+  ],
+  [
+   "¿Cómo pongo un poema en un regalo?",
+   "Elige «Regalar el poema» y guarda el código QR. Imprímelo y pégalo en el regalo. Quien lo escanee con el móvil verá el poema."
+  ],
+  [
+   "¿Es gratis?",
+   "Sí, del todo. No necesitas una cuenta y no hay anuncios."
+  ],
+  [
+   "¿Dónde se guarda mi poema?",
+   "En ningún sitio de internet. Todo el poema está en el propio enlace. Solo puede leerlo quien tenga el enlace."
+  ],
+  [
+   "¿Puedo cambiar mi poema después?",
+   "Sí. Se queda en tu navegador y puedes guardarlo como archivo. Después de un cambio recibes un enlace nuevo."
+  ],
+  [
+   "¿Se puede leer el poema en voz alta?",
+   "Sí. Toca el botón de reproducir en el poema. Tu móvil lo lee y va pasando las pantallas."
+  ]
+ ],
+ "poems": [
+  {
+   "title": "Feliz cumpleaños",
+   "theme": "birthday",
+   "verses": [
+    {
+     "lines": [
+      "La tarta espera, los globos también",
+      "Hoy cumples años y te sientan bien"
+     ]
+    },
+    {
+     "lines": [
+      "Sopla las velas sin respirar",
+      "Y pide un deseo para empezar"
+     ]
+    },
+    {
+     "lines": [
+      "Cantamos mal, pero con amor",
+      "Porque tú eres lo mejor"
+     ]
+    }
+   ],
+   "closing": "Un abrazo de",
+   "name": "todos nosotros"
+  },
+  {
+   "title": "Para ti",
+   "theme": "love",
+   "verses": [
+    {
+     "lines": [
+      "Eres mi sol los días de frío",
+      "Me late fuerte el corazón mío"
+     ]
+    },
+    {
+     "lines": [
+      "Un té caliente, un beso, tu voz",
+      "Qué bien estamos siempre los dos"
+     ]
+    },
+    {
+     "lines": [
+      "Dame la mano y no te vayas",
+      "Te quiero más que el mar a las playas"
+     ]
+    }
+   ],
+   "closing": "Te quiero,",
+   "name": "yo"
+  },
+  {
+   "title": "Gracias, mamá",
+   "theme": "spring",
+   "verses": [
+    {
+     "lines": [
+      "Estas flores son para ti",
+      "Por todo lo que haces por mí"
+     ]
+    },
+    {
+     "lines": [
+      "Curas mis penas con un abrazo",
+      "Y me das calma en tu regazo"
+     ]
+    },
+    {
+     "lines": [
+      "Cuando florece todo el jardín",
+      "Tu risa suena como un violín"
+     ]
+    }
+   ],
+   "closing": "Con cariño,",
+   "name": "tu mayor fan"
+  },
+  {
+   "title": "Feliz año nuevo",
+   "theme": "newyear",
+   "verses": [
+    {
+     "lines": [
+      "Suenan las doce en el reloj",
+      "Y el cielo brilla como un farol"
+     ]
+    },
+    {
+     "lines": [
+      "Brindamos por lo que pasó",
+      "Y por el año que empezó"
+     ]
+    },
+    {
+     "lines": [
+      "Salud, amor y mucha risa",
+      "Y que la pena pase deprisa"
+     ]
+    }
+   ],
+   "closing": "Feliz año,",
+   "name": "los vecinos"
+  },
+  {
+   "title": "Buenas noches",
+   "theme": "night",
+   "verses": [
+    {
+     "lines": [
+      "La luna mira por tu ventana",
+      "Y te cuida hasta mañana"
+     ]
+    },
+    {
+     "lines": [
+      "Tu osito ya se quedó dormido",
+      "Y sueña contigo bien escondido"
+     ]
+    },
+    {
+     "lines": [
+      "Cierra los ojos, duerme también",
+      "Mañana el día saldrá muy bien"
+     ]
+    }
+   ],
+   "closing": "Dulces sueños,",
+   "name": "mamá y papá"
+  },
+  {
+   "title": "Mira en tu zapato",
+   "theme": "sinterklaas",
+   "verses": [
+    {
+     "lines": [
+      "San Nicolás pasó montado",
+      "En su caballo por el tejado"
+     ]
+    },
+    {
+     "lines": [
+      "Pensó en ti al ver la luna",
+      "Y hoy has tenido gran fortuna"
+     ]
+    },
+    {
+     "lines": [
+      "Mira deprisa en tu zapato",
+      "Hay un regalo desde hace rato"
+     ]
+    }
+   ],
+   "closing": "Un saludo de",
+   "name": "San Nicolás"
+  },
+  {
+   "title": "Siempre con nosotros",
+   "theme": "memory",
+   "verses": [
+    {
+     "lines": [
+      "Una vela encendida brilla por ti",
+      "Aunque ya no estés aquí"
+     ]
+    },
+    {
+     "lines": [
+      "En cada canción, en cada sonrisa",
+      "Vuelves a casa como la brisa"
+     ]
+    },
+    {
+     "lines": [
+      "No te has ido, solo estás lejos",
+      "En las estrellas vemos tus reflejos"
+     ]
+    }
+   ],
+   "closing": "Te echamos de menos,",
+   "name": "todos nosotros"
+  }
+ ]
+}

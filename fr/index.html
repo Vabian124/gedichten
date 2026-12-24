@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Créer un poème à offrir, gratuit | Fabrique à poèmes</title>
+<meta name="description" content="Transforme ton poème en page animée pour Noël, un anniversaire ou une déclaration. Les dessins viennent tout seuls. Offre-le avec un lien ou un QR code.">
+<link rel="canonical" href="https://aalsmeer.lol/fr/">
+<link rel="alternate" hreflang="nl" href="https://aalsmeer.lol/maak/">
+<link rel="alternate" hreflang="en" href="https://aalsmeer.lol/en/">
+<link rel="alternate" hreflang="de" href="https://aalsmeer.lol/de/">
+<link rel="alternate" hreflang="fr" href="https://aalsmeer.lol/fr/">
+<link rel="alternate" hreflang="es" href="https://aalsmeer.lol/es/">
+<link rel="alternate" hreflang="x-default" href="https://aalsmeer.lol/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Fabrique à poèmes">
+<meta property="og:title" content="Crée un poème à offrir">
+<meta property="og:description" content="Transforme ton poème en page animée pour Noël, un anniversaire ou une déclaration. Les dessins viennent tout seuls. Offre-le avec un lien ou un QR code.">
+<meta property="og:url" content="https://aalsmeer.lol/fr/">
+<meta property="og:image" content="https://aalsmeer.lol/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081522">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../app/maker.css?v=9c737de9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Fabrique à poèmes", "url": "https://aalsmeer.lol/fr/", "description": "Transforme ton poème en page animée pour Noël, un anniversaire ou une déclaration. Les dessins viennent tout seuls. Offre-le avec un lien ou un QR code.", "inLanguage": "fr", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://aalsmeer.lol/img/share.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}, {"@type": "FAQPage", "inLanguage": "fr", "mainEntity": [{"@type": "Question", "name": "Comment créer un poème numérique ?", "acceptedAnswer": {"@type": "Answer", "text": "Écris ou colle ton texte et laisse une ligne vide entre les strophes. Chaque strophe a son propre écran, avec un dessin qui va avec les mots. Terminé ? Partage le lien."}}, {"@type": "Question", "name": "Comment mettre un poème sur un cadeau ?", "acceptedAnswer": {"@type": "Answer", "text": "Choisis « Offrir le poème » et enregistre le QR code. Imprime-le et colle-le sur le cadeau. Il suffit de le scanner avec un téléphone pour voir le poème."}}, {"@type": "Question", "name": "Est-ce gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, entièrement. Il ne faut pas de compte et il n’y a pas de publicité."}}, {"@type": "Question", "name": "Où mon poème est-il enregistré ?", "acceptedAnswer": {"@type": "Answer", "text": "Nulle part sur internet. Tout le poème est dans le lien lui-même. Seules les personnes qui ont le lien peuvent le lire."}}, {"@type": "Question", "name": "Puis-je modifier mon poème plus tard ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il reste dans ton navigateur et tu peux l’enregistrer comme fichier. Après une modification, tu obtiens un nouveau lien."}}, {"@type": "Question", "name": "Le poème peut-il être lu à voix haute ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Touche le bouton de lecture dans le poème. Ton téléphone le lit et fait défiler les écrans."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#maker">Créer</a>
+<div class="site">
+  <a class="brand" href="#top"><img src="../img/icon.svg" alt="" width="34" height="34">Fabrique à poèmes</a>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Menu">
+    <a href="#maker">Créer</a><a href="#examples">Exemples</a><a href="#help">Aide</a><a href="../">Le poème de Noël</a>
+    <div class="langs" role="group" aria-label="Langue"><a href="../maak/" hreflang="nl" lang="nl">Nederlands</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr" aria-current=page>Français</a><a href="../es/" hreflang="es" lang="es">Español</a></div>
+  </nav>
+</div>
+<main id="top">
+<div class="intro"><h1>Crée un poème à offrir</h1><p>Écris ou colle ton texte. Les dessins, l’ambiance et les majuscules viennent tout seuls.</p></div>
+<div class="desk" id="maker">
+  <form id="form" autocomplete="off">
+    <div class="field">
+      <label for="poem">Ton poème</label>
+      <textarea id="poem" rows="9" maxlength="60000" aria-describedby="poem-hint screens"></textarea>
+      <p class="hint" id="poem-hint">Laisse une ligne vide pour un nouvel écran. Les longs textes sont découpés pour toi.</p>
+      <p class="hint strong" id="screens" role="status"></p>
+      <div id="stop" role="alert" hidden><p id="stop-text"></p><button type="button" id="fix">Le retirer</button></div>
+      <div class="links"><button type="button" id="example">Commencer avec cet exemple</button><button type="button" id="load">Ouvrir un poème enregistré</button><button type="button" id="clear">Effacer</button></div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="pair">
+      <div class="field"><label for="title">Titre</label><input id="title" maxlength="120"></div>
+      <div class="field"><label for="to">C’est pour qui ?</label><input id="to" maxlength="60"></div>
+    </div>
+    <div class="pair">
+      <div class="field"><label for="closing">Formule de fin</label><textarea id="closing" rows="2" maxlength="400"></textarea></div>
+      <div class="field"><label for="name">De la part de</label><input id="name" maxlength="60"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="wrap"><span>Emballe-le comme un cadeau. On touche le papier pour l’ouvrir.</span></label>
+    <fieldset class="checks"><legend>Automatique</legend><label class="check"><input type="checkbox" id="caps"><span>Majuscules</span></label><label class="check"><input type="checkbox" id="signs"><span>Ponctuation soignée et smileys</span></label><label class="check"><input type="checkbox" id="symbols"><span>Dessins dans le texte</span></label></fieldset>
+    <fieldset><legend>Ambiance</legend><div id="themes"></div></fieldset>
+    <fieldset id="art-set"><legend>Dessins</legend><ol id="verses"></ol></fieldset>
+    <p class="hint">Ton poème reste dans ce navigateur et dans le lien que tu partages. Il n’est enregistré nulle part.</p>
+  </form>
+  <aside id="stage"><div class="phone"><iframe id="view" src="../g/?preview" title="Aperçu de ton poème"></iframe></div></aside>
+</div>
+
+<section id="examples"><h2>Des exemples pour commencer</h2><p class="lead">Choisis-en un et fais-en le tien.</p>
+<div class="cards">
+<article class="card christmas"><i class="face" data-face="christmas" aria-hidden="true"></i><h3>Le père Noël a faim</h3>
+<div class="lines"><p>Le père Noël à la barbe blanche<br>Avait une faim de cheval ce dimanche</p><p>Il est entré prendre un burger<br>Et l’a mangé de très bon cœur</p><p>Autour de lui, quelle drôle d’affaire<br>Des téléphones et rien d’autre à faire</p></div>
+<button type="button" data-use="main">Utiliser ce poème</button></article>
+<article class="card birthday"><i class="face" data-face="birthday" aria-hidden="true"></i><h3>Joyeux anniversaire</h3>
+<div class="lines"><p>Le gâteau attend, les ballons aussi<br>Tous tes amis sont réunis</p><p>Souffle bien fort sur tes bougies<br>Et fais un vœu pour toute la vie</p><p>On chante faux mais avec cœur<br>Une année de plus, que du bonheur</p></div>
+<button type="button" data-use="0">Utiliser ce poème</button></article>
+<article class="card love"><i class="face" data-face="love" aria-hidden="true"></i><h3>Pour toi</h3>
+<div class="lines"><p>Tu es mon soleil quand il pleut<br>Avec toi tout va toujours mieux</p><p>Un thé bien chaud, ta main dans la mienne<br>Et je rayonne toute la semaine</p><p>Reste avec moi encore longtemps<br>Je t’aime un peu plus à chaque instant</p></div>
+<button type="button" data-use="1">Utiliser ce poème</button></article>
+<article class="card spring"><i class="face" data-face="spring" aria-hidden="true"></i><h3>Merci maman</h3>
+<div class="lines"><p>Ces fleurs du jardin sont pour toi<br>Pour tous les câlins dans tes bras</p><p>Tu sais soigner tous mes chagrins<br>Et me faire rire chaque matin</p><p>Quand le printemps revient ici<br>C’est ton sourire qui fleurit</p></div>
+<button type="button" data-use="2">Utiliser ce poème</button></article>
+<article class="card newyear"><i class="face" data-face="newyear" aria-hidden="true"></i><h3>Bonne année</h3>
+<div class="lines"><p>Minuit sonne, le ciel s’allume<br>Les étoiles changent de costume</p><p>On lève nos verres aux jours passés<br>Et à tous ceux qui vont arriver</p><p>Santé, amour, éclats de rire<br>Voilà ce que je veux te dire</p></div>
+<button type="button" data-use="3">Utiliser ce poème</button></article>
+<article class="card night"><i class="face" data-face="night" aria-hidden="true"></i><h3>Bonne nuit</h3>
+<div class="lines"><p>La lune passe à la fenêtre<br>Et voit tes rêves apparaître</p><p>Ton ours en peluche dort déjà<br>Il t’a gardé une place dans ses bras</p><p>Ferme les yeux, mon petit trésor<br>Demain le soleil brillera encore</p></div>
+<button type="button" data-use="4">Utiliser ce poème</button></article>
+<article class="card sinterklaas"><i class="face" data-face="sinterklaas" aria-hidden="true"></i><h3>Saint Nicolas est passé</h3>
+<div class="lines"><p>Saint Nicolas est passé cette nuit<br>Sur son cheval, sans faire de bruit</p><p>Il a posé dans ton soulier<br>Un petit paquet bien ficelé</p><p>Donne la carotte à son cheval<br>Et mange tes biscuits, c’est normal</p></div>
+<button type="button" data-use="5">Utiliser ce poème</button></article>
+<article class="card memory"><i class="face" data-face="memory" aria-hidden="true"></i><h3>Toujours avec nous</h3>
+<div class="lines"><p>Une bougie brille doucement<br>Tu nous manques énormément</p><p>Mais dans une chanson, dans un rire<br>Revient toujours ton beau sourire</p><p>Tu n’es pas loin, quand vient le soir<br>C’est ton étoile qu’on vient voir</p></div>
+<button type="button" data-use="6">Utiliser ce poème</button></article>
+</div></section>
+
+<section class="parade"><h2>80 dessins qui reconnaissent tes mots</h2><p class="lead">Écris chien et un chien apparaît. Écris Noël et les cloches se balancent. Ça marche en cinq langues.</p>
+<div class="row" aria-hidden="true"><i data-draw="horse"></i><i data-draw="cat"></i><i data-draw="unicorn"></i><i data-draw="boat"></i><i data-draw="cake"></i><i data-draw="burger"></i><i data-draw="rocket"></i><i data-draw="windmill"></i><i data-draw="guitar"></i><i data-draw="snowman"></i><i data-draw="bee"></i><i data-draw="heart"></i></div></section>
+
+<section id="help"><h2>Questions</h2>
+<details><summary>Comment créer un poème numérique ?</summary><p>Écris ou colle ton texte et laisse une ligne vide entre les strophes. Chaque strophe a son propre écran, avec un dessin qui va avec les mots. Terminé ? Partage le lien.</p></details>
+<details><summary>Comment mettre un poème sur un cadeau ?</summary><p>Choisis « Offrir le poème » et enregistre le QR code. Imprime-le et colle-le sur le cadeau. Il suffit de le scanner avec un téléphone pour voir le poème.</p></details>
+<details><summary>Est-ce gratuit ?</summary><p>Oui, entièrement. Il ne faut pas de compte et il n’y a pas de publicité.</p></details>
+<details><summary>Où mon poème est-il enregistré ?</summary><p>Nulle part sur internet. Tout le poème est dans le lien lui-même. Seules les personnes qui ont le lien peuvent le lire.</p></details>
+<details><summary>Puis-je modifier mon poème plus tard ?</summary><p>Oui. Il reste dans ton navigateur et tu peux l’enregistrer comme fichier. Après une modification, tu obtiens un nouveau lien.</p></details>
+<details><summary>Le poème peut-il être lu à voix haute ?</summary><p>Oui. Touche le bouton de lecture dans le poème. Ton téléphone le lit et fait défiler les écrans.</p></details>
+</section>
+</main>
+<footer class="end"><p>Gratuit et dans le domaine public : chacun peut en faire ce qu’il veut. Sans compte, sans publicité, sans cookies.</p><p><a href="https://github.com/Vabian124/gedichten">Code sur GitHub</a></p></footer>
+
+<div class="bar"><button type="button" id="look" class="plain" aria-expanded="false">Voir</button><button type="button" id="give">Offrir le poème</button></div>
+<p id="note" role="status"></p>
+
+<dialog id="pick" aria-labelledby="pick-head">
+  <div class="topline"><h2 id="pick-head">Choisis un dessin</h2><button type="button" class="close" data-close aria-label="Fermer">×</button></div>
+  <input id="search" type="search" placeholder="Cherche, par exemple chien ou fête" aria-label="Cherche, par exemple chien ou fête">
+  <div id="drawings"></div>
+  <form id="own" method="dialog"><label for="emoji">Ou un emoji</label><input id="emoji" maxlength="16" placeholder="🦄"><button>Utiliser</button></form>
+</dialog>
+
+<dialog id="gift" aria-labelledby="gift-head">
+  <div class="topline"><h2 id="gift-head">Prêt à offrir</h2><button type="button" class="close" data-close aria-label="Fermer">×</button></div>
+  <div class="give">
+    <div><canvas id="code" width="720" height="720" role="img" aria-label="QR code avec ton poème"></canvas><p class="hint" id="size"></p><button type="button" class="plain" id="save-code">Enregistrer le QR code</button></div>
+    <div>
+      <div id="link-set">
+        <label for="link">Lien</label><input id="link" readonly>
+        <button type="button" id="copy">Copier le lien</button>
+        <button type="button" class="plain" id="send" hidden>Envoyer</button>
+        <a id="open" target="_blank" rel="noopener">Le voir</a>
+        <p class="hint">Tout le poème est dans le lien. Si tu changes quelque chose, partage le nouveau lien.</p>
+      </div>
+      <p id="too-long" hidden>Ce poème est trop long pour un lien. Enregistre-le ci-dessous comme page web et envoie ce fichier.</p>
+      <h3>En fichier</h3>
+      <button type="button" class="plain" id="save-page">Page web</button>
+      <button type="button" class="plain" id="save-file">Poème à modifier plus tard</button>
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="texts">{"lang": "fr", "ui": {"brand": "Fabrique à poèmes", "navMake": "Créer", "navExamples": "Exemples", "navHelp": "Aide", "navPoem": "Le poème de Noël", "menu": "Menu", "language": "Langue", "head": "Crée un poème à offrir", "lead": "Écris ou colle ton texte. Les dessins, l’ambiance et les majuscules viennent tout seuls.", "poem": "Ton poème", "hint": "Laisse une ligne vide pour un nouvel écran. Les longs textes sont découpés pour toi.", "example": "Commencer avec cet exemple", "load": "Ouvrir un poème enregistré", "clear": "Effacer", "title": "Titre", "to": "C’est pour qui ?", "closing": "Formule de fin", "name": "De la part de", "wrap": "Emballe-le comme un cadeau. On touche le papier pour l’ouvrir.", "auto": "Automatique", "caps": "Majuscules", "signs": "Ponctuation soignée et smileys", "symbols": "Dessins dans le texte", "theme": "Ambiance", "art": "Dessins", "private": "Ton poème reste dans ce navigateur et dans le lien que tu partages. Il n’est enregistré nulle part.", "give": "Offrir le poème", "look": "Voir", "edit": "Continuer à écrire", "pick": "Choisis un dessin", "search": "Cherche, par exemple chien ou fête", "nothing": "Rien trouvé. Essaie un autre mot ou un emoji.", "none": "Aucun", "emoji": "Ou un emoji", "use": "Utiliser", "gift": "Prêt à offrir", "saveCode": "Enregistrer le QR code", "link": "Lien", "copy": "Copier le lien", "send": "Envoyer", "open": "Le voir", "inside": "Tout le poème est dans le lien. Si tu changes quelque chose, partage le nouveau lien.", "tooLong": "Ce poème est trop long pour un lien. Enregistre-le ci-dessous comme page web et envoie ce fichier.", "files": "En fichier", "savePage": "Page web", "saveFile": "Poème à modifier plus tard", "copied": "Lien copié", "first": "Écris d’abord une ligne, ou commence avec l’exemple", "cleared": "Effacé.", "replaced": "Ton poème précédent a été remplacé.", "back": "Récupérer", "wrong": "Ce n’est pas un fichier de poème", "long": "Trop long pour un QR code. Le lien fonctionne.", "change": "Changer", "scan": "QR code avec ton poème", "close": "Fermer", "preview": "Aperçu de ton poème", "big": "Imprime-le sur au moins {n} cm de large pour que tous les téléphones le lisent.", "screens": "Réparti sur {n} écrans.", "cut": "Cela fait {n} écrans. Seuls les {max} premiers tiennent.", "fix": "Le retirer", "fixed": "Corrigé.", "exHead": "Des exemples pour commencer", "exLead": "Choisis-en un et fais-en le tien.", "useIt": "Utiliser ce poème", "drawHead": "80 dessins qui reconnaissent tes mots", "drawLead": "Écris chien et un chien apparaît. Écris Noël et les cloches se balancent. Ça marche en cinq langues.", "faqHead": "Questions", "foot": "Gratuit et dans le domaine public : chacun peut en faire ce qu’il veut. Sans compte, sans publicité, sans cookies.", "code": "Code sur GitHub", "kinds": {"feast": "Fête", "animals": "Animaux", "food": "À manger", "nature": "Nature", "travel": "En route", "play": "Jouer", "things": "Objets"}, "stop": {"link": "Un lien ou une adresse mail ne peut pas être dans un poème", "pay": "Un numéro de carte ou de compte ne peut pas être dans un poème", "phone": "Un numéro de téléphone ne peut pas être dans un poème", "scam": "Cela ressemble à une arnaque", "threat": "Une menace ne peut pas être dans un poème", "terror": "La haine et la violence n’ont pas leur place dans un poème", "adult": "Le contenu pour adultes n’a pas sa place dans un poème"}}, "example": {"title": "Le père Noël a faim", "theme": "christmas", "verses": [{"lines": ["Le père Noël à la barbe blanche", "Avait une faim de cheval ce dimanche"], "drawing": "plate"}, {"lines": ["Il est entré prendre un burger", "Et l’a mangé de très bon cœur"], "drawing": "burger"}, {"lines": ["Autour de lui, quelle drôle d’affaire", "Des téléphones et rien d’autre à faire"], "drawing": "phones"}, {"lines": ["Puis il t’a vu rentrer de Disney", "Et il a su quoi te donner"], "drawing": "castle"}, {"lines": ["Un très beau livre bien emballé", "Que tu liras sous l’oreiller"], "drawing": "book"}, {"lines": ["Et puis non, j’en ai mis deux", "Oups, le secret est fichu, tant mieux"], "drawing": "books"}], "closing": "Merci et joyeux Noël,", "name": "le père Noël", "lang": "fr"}, "poems": [{"title": "Joyeux anniversaire", "theme": "birthday", "verses": [{"lines": ["Le gâteau attend, les ballons aussi", "Tous tes amis sont réunis"]}, {"lines": ["Souffle bien fort sur tes bougies", "Et fais un vœu pour toute la vie"]}, {"lines": ["On chante faux mais avec cœur", "Une année de plus, que du bonheur"]}], "closing": "Gros bisous de", "name": "nous tous", "lang": "fr"}, {"title": "Pour toi", "theme": "love", "verses": [{"lines": ["Tu es mon soleil quand il pleut", "Avec toi tout va toujours mieux"]}, {"lines": ["Un thé bien chaud, ta main dans la mienne", "Et je rayonne toute la semaine"]}, {"lines": ["Reste avec moi encore longtemps", "Je t’aime un peu plus à chaque instant"]}], "closing": "Je t’aime,", "name": "moi", "lang": "fr"}, {"title": "Merci maman", "theme": "spring", "verses": [{"lines": ["Ces fleurs du jardin sont pour toi", "Pour tous les câlins dans tes bras"]}, {"lines": ["Tu sais soigner tous mes chagrins", "Et me faire rire chaque matin"]}, {"lines": ["Quand le printemps revient ici", "C’est ton sourire qui fleurit"]}], "closing": "Avec amour,", "name": "ton plus grand fan", "lang": "fr"}, {"title": "Bonne année", "theme": "newyear", "verses": [{"lines": ["Minuit sonne, le ciel s’allume", "Les étoiles changent de costume"]}, {"lines": ["On lève nos verres aux jours passés", "Et à tous ceux qui vont arriver"]}, {"lines": ["Santé, amour, éclats de rire", "Voilà ce que je veux te dire"]}], "closing": "Bonne année,", "name": "les voisins", "lang": "fr"}, {"title": "Bonne nuit", "theme": "night", "verses": [{"lines": ["La lune passe à la fenêtre", "Et voit tes rêves apparaître"]}, {"lines": ["Ton ours en peluche dort déjà", "Il t’a gardé une place dans ses bras"]}, {"lines": ["Ferme les yeux, mon petit trésor", "Demain le soleil brillera encore"]}], "closing": "Fais de beaux rêves,", "name": "maman et papa", "lang": "fr"}, {"title": "Saint Nicolas est passé", "theme": "sinterklaas", "verses": [{"lines": ["Saint Nicolas est passé cette nuit", "Sur son cheval, sans faire de bruit"]}, {"lines": ["Il a posé dans ton soulier", "Un petit paquet bien ficelé"]}, {"lines": ["Donne la carotte à son cheval", "Et mange tes biscuits, c’est normal"]}], "closing": "Amicalement,", "name": "Saint Nicolas", "lang": "fr"}, {"title": "Toujours avec nous", "theme": "memory", "verses": [{"lines": ["Une bougie brille doucement", "Tu nous manques énormément"]}, {"lines": ["Mais dans une chanson, dans un rire", "Revient toujours ton beau sourire"]}, {"lines": ["Tu n’es pas loin, quand vient le soir", "C’est ton étoile qu’on vient voir"]}], "closing": "Tu nous manques,", "name": "nous tous", "lang": "fr"}]}</script>
+<script src="../app/drawings.js?v=b64d447d"></script>
+<script src="../app/engine.js?v=82635c6f"></script>
+<script src="../app/guard.js?v=b8795d4a"></script>
+<script src="../app/polish.js?v=327c5467"></script>
+<script src="../app/qr.js?v=7a4078e7"></script>
+<script src="../app/maker.js?v=775d794b"></script>
+</body>
+</html>
