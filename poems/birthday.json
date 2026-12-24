@@ -1,0 +1,12 @@
+{
+  "title": "One more candle",
+  "theme": "birthday",
+  "lang": "en",
+  "verses": [
+    { "lines": ["There's one more candle on your cake", "And just as many wishes to make"] },
+    { "lines": ["Balloons are up, the kettle's on", "We'll dance until the crumbs are gone"] },
+    { "drawing": "🎸", "lines": ["So turn the music way up loud", "And take a bow, you've done us proud"] }
+  ],
+  "closing": "Happy birthday from",
+  "name": "all of us"
+}

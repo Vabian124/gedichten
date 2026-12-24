@@ -1,0 +1,15 @@
+{
+  "title": "Santa and his big white beard",
+  "theme": "christmas",
+  "lang": "en",
+  "verses": [
+    { "drawing": "plate", "lines": ["Santa and his big white beard", "Was hungry as a horse, I feared"] },
+    { "drawing": "burger", "lines": ["So off he went to grab a snack", "One burger there, one burger back"] },
+    { "drawing": "phones", "lines": ["He munched away and looked around", "All eyes on phones, without a sound"] },
+    { "drawing": "castle", "lines": ["Then he saw you, home from Disney", "And knew at once what it should be"] },
+    { "drawing": "book", "lines": ["A book for you, from this kind man", "So read it slowly, if you can"] },
+    { "drawing": "books", "lines": ["Well, two of them, if truth be told", "Oops, that was not for me to unfold"] }
+  ],
+  "closing": "Many thanks and merry wishes\nfrom the jolliest of them all,",
+  "name": "Santa"
+}

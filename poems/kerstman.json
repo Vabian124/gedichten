@@ -1,0 +1,15 @@
+{
+  "title": "De Kerstman met z'n baard",
+  "theme": "christmas",
+  "lang": "nl",
+  "verses": [
+    { "drawing": "plate", "lines": ["De Kerstman met z'n baard", "Had honger als een paard"] },
+    { "drawing": "burger", "lines": ["Hij ging toen naar de Mac", "Zag een burger en kreeg trek"] },
+    { "drawing": "phones", "lines": ["Hij knabbelt lekker aan zijn snack", "Maar vindt al die mensen met mobieltjes maar gek"] },
+    { "drawing": "castle", "lines": ["Toen zag hij jou terug uit Disney", "En in 1 keer wist 'ie"] },
+    { "drawing": "book", "lines": ["Jij krijgt van de beste man een boek", "En die is niet eens kloek"] },
+    { "drawing": "books", "lines": ["Nee het zijn er 2 bescheiden", "Oops ik heb het al verteld, dat moest ik eigenlijk mijden"] }
+  ],
+  "closing": "Hartelijk bedankt en vriendelijke groet\nDe kerstelijkste kerstman,",
+  "name": "de Kerstman"
+}

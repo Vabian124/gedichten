@@ -1,0 +1,49 @@
+// Shows one poem: from the link itself (g/#...), from a file in poems/ (g/?p=name), or live from the maker.
+let stop;
+const place = document.body;
+
+function show(raw, credit, still) {
+  const p = tidy(raw), at = scrollY;
+  if (stop) stop();
+  document.documentElement.lang = p.lang;
+  document.documentElement.className = still ? 'preview' : 'js';
+  document.title = heading(p);
+  document.getElementById('look').textContent = style(p);
+  place.className = classes(p);
+  place.innerHTML = body(p, credit);
+  stop = start(still);
+  // The arrow may not change the part after the #, because that is the poem.
+  const more = place.querySelector('.more');
+  if (more) more.addEventListener('click', e => { e.preventDefault(); document.getElementById('poem').scrollIntoView(); });
+  if (still) scrollTo({ top: at, behavior: 'instant' });
+}
+
+async function open() {
+  const file = new URLSearchParams(location.search).get('p');
+  try {
+    if (file !== null) {
+      if (!/^[a-z0-9-]{1,60}$/.test(file)) throw new Error('bad name');
+      const answer = await fetch('../poems/' + file + '.json');
+      if (!answer.ok) throw new Error('no such poem');
+      show(await answer.json(), { href: '../maak/' });
+    } else show(await fromLink(location.hash.slice(1)), { href: '../maak/', visitor: true });
+  } catch {
+    place.innerHTML = '<p>Dit gedicht is niet te openen. Misschien is de link niet helemaal meegekomen.<br>This poem won’t open. The link may have been cut off.</p><p><a href="../maak/">Maak zelf een gedicht / Make your own</a></p>';
+  }
+}
+
+if (parent !== window && new URLSearchParams(location.search).has('preview')) {
+  addEventListener('message', e => {
+    if (e.source !== parent || e.origin !== location.origin || !e.data) return;
+    if (e.data.poem) show(e.data.poem, null, true);
+    if (Number.isInteger(e.data.go)) {
+      const spot = e.data.go < 0 ? place.querySelector('.start') : place.querySelectorAll('.verse')[e.data.go];
+      // Not scrollIntoView: that would move the maker around this page as well.
+      if (spot) scrollTo(0, spot.getBoundingClientRect().top + scrollY);
+    }
+  });
+  parent.postMessage('ready', location.origin === 'null' ? '*' : location.origin);
+} else {
+  open();
+  addEventListener('hashchange', open);
+}

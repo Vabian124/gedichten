@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Maak een gedicht om te geven</title>
+<meta name="description" content="Typ een gedicht en geef het als bewegende pagina, met een link of een QR-code voor op het cadeau.">
+<meta property="og:title" content="Maak een gedicht om te geven">
+<meta property="og:description" content="Typ een gedicht en geef het als bewegende pagina, met een link of een QR-code voor op het cadeau.">
+<meta name="theme-color" content="#081522">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="stylesheet" href="../app/maker.css">
+</head>
+<body>
+<div class="desk">
+  <form id="form" autocomplete="off">
+    <header>
+      <h1 data-t="head"></h1>
+      <div class="langs" role="group" aria-label="Taal / Language"><button type="button" data-lang="nl">NL</button><button type="button" data-lang="en">EN</button></div>
+    </header>
+
+    <div class="field">
+      <label for="poem" data-t="poem"></label>
+      <textarea id="poem" rows="9" maxlength="20000" aria-describedby="poem-hint"></textarea>
+      <p class="hint" id="poem-hint" data-t="hint"></p>
+      <div class="links"><button type="button" id="example" data-t="example"></button><button type="button" id="load" data-t="load"></button><button type="button" id="clear" data-t="clear"></button></div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+
+    <div class="field"><label for="title" data-t="title"></label><input id="title" maxlength="120"></div>
+    <div class="pair">
+      <div class="field"><label for="closing" data-t="closing"></label><textarea id="closing" rows="2" maxlength="400"></textarea></div>
+      <div class="field"><label for="name" data-t="name"></label><input id="name" maxlength="60"></div>
+    </div>
+
+    <fieldset><legend data-t="theme"></legend><div id="themes"></div></fieldset>
+    <fieldset id="art-set"><legend data-t="art"></legend><ol id="verses"></ol></fieldset>
+    <p class="hint" data-t="private"></p>
+  </form>
+
+  <aside id="stage"><div class="phone"><iframe id="view" src="../g/?preview" title="Voorbeeld"></iframe></div></aside>
+</div>
+
+<div class="bar"><button type="button" id="look" class="plain" aria-expanded="false"></button><button type="button" id="give" data-t="give"></button></div>
+<p id="note" role="status"></p>
+
+<dialog id="pick" aria-labelledby="pick-head">
+  <div class="top"><h2 id="pick-head" data-t="pick"></h2><button type="button" class="close" data-close>×</button></div>
+  <div id="drawings"></div>
+  <form id="own" method="dialog"><label for="emoji" data-t="emoji"></label><input id="emoji" maxlength="16" placeholder="🦄"><button data-t="use"></button></form>
+</dialog>
+
+<dialog id="gift" aria-labelledby="gift-head">
+  <div class="top"><h2 id="gift-head" data-t="gift"></h2><button type="button" class="close" data-close>×</button></div>
+  <div class="give">
+    <div><canvas id="code" width="720" height="720" role="img"></canvas><button type="button" class="plain" id="save-code" data-t="saveCode"></button></div>
+    <div>
+      <label for="link" data-t="link"></label><input id="link" readonly>
+      <button type="button" id="copy" data-t="copy"></button>
+      <button type="button" class="plain" id="send" data-t="send" hidden></button>
+      <a id="open" target="_blank" rel="noopener" data-t="open"></a>
+      <p class="hint" data-t="inside"></p>
+      <h3 data-t="files"></h3>
+      <button type="button" class="plain" id="save-page" data-t="savePage"></button>
+      <button type="button" class="plain" id="save-file" data-t="saveFile"></button>
+    </div>
+  </div>
+</dialog>
+<script src="../app/drawings.js"></script>
+<script src="../app/engine.js"></script>
+<script src="../app/qr.js"></script>
+<script src="../app/maker.js"></script>
+</body>
+</html>

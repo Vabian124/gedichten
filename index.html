@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De Kerstman met z&#39;n baard</title>
+<meta name="description" content="De Kerstman met z&#39;n baard Had honger als een paard">
+<meta property="og:title" content="De Kerstman met z&#39;n baard">
+<meta property="og:description" content="De Kerstman met z&#39;n baard Had honger als een paard">
+<meta name="theme-color" content="#081522">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<style>
+:root{--ink:#fff4dc;--accent:#f6bd4f;--ground:#ffffff;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif}
+*{box-sizing:border-box}
+html{background:#081522;color-scheme:dark;scroll-behavior:smooth}
+.preview{scrollbar-width:none}
+body{margin:0;overflow-x:hidden;color:var(--ink);font-family:var(--serif);background:linear-gradient(#081522,#0c2738 30%,#123d49 62%,#1a544f 86%,#1f6156)}
+#air{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.start{min-height:100vh;min-height:100svh;padding:1.5rem 1.25rem 5.5rem;position:relative;display:grid;place-items:center;align-content:center;text-align:center}
+.moon{width:min(74vw,46vh,25rem);width:min(74vw,46svh,25rem);position:relative}
+.moon::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(circle at 42% 38%,#ffeec2,#f7cf7d 58%,#e9ae52);box-shadow:0 0 60px 18px #f7cf7d52,0 0 190px 80px #f7cf7d29}
+.moon svg{position:relative}
+h1{margin:3.4rem 0 0;max-width:15em;font-weight:700;font-size:clamp(2.5rem,10.5vw,6rem);line-height:1;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.long h1{font-size:clamp(2rem,7.5vw,4rem)}
+.more{position:absolute;bottom:calc(1.25rem + env(safe-area-inset-bottom));left:50%;margin-left:-1.5rem;width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;color:var(--accent)}
+.more svg{width:1.6rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.verse{max-width:68rem;margin:0 auto;padding:3.5rem 1.5rem;min-height:86vh;min-height:86svh;display:grid;align-content:center;justify-items:center;gap:2.25rem}
+.verse p{margin:0;max-width:17em;text-align:center;font-size:clamp(1.75rem,7.6vw,3.4rem);line-height:1.2;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:anywhere}
+.medium p{font-size:clamp(1.45rem,6vw,2.5rem);max-width:20em}.small p{font-size:clamp(1.2rem,4.8vw,1.75rem);max-width:26em;line-height:1.35}
+.verse span{display:block}.second{color:var(--accent)}.gap{margin-top:.5em}
+.art{width:min(76vw,42vh,24rem);width:min(76vw,42svh,24rem)}
+button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:2rem;-webkit-tap-highlight-color:transparent}
+@media(min-width:820px){.verse{grid-template-columns:1fr 1.25fr;align-items:center;gap:5rem}.verse p{text-align:left}.flip{grid-template-columns:1.25fr 1fr}.flip .art{order:2}.bare{grid-template-columns:1fr}.bare p{text-align:center}}
+.end{position:relative;padding:5rem 1.5rem 0;text-align:center}
+.end p{margin:0 auto;max-width:22em;font-size:clamp(1.35rem,5.2vw,2rem);line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
+.name{display:block;margin-top:.3em;color:var(--accent);font:700 clamp(2rem,11.5vw,6rem)/1.3 "Snell Roundhand","Segoe Script","Dancing Script",cursive;transform:rotate(-4deg)}
+.long-name .name{font-size:clamp(1.6rem,7vw,3.6rem)}
+.land{margin:1rem -1.5rem 0}.land svg{height:clamp(13rem,36vw,27rem);overflow:hidden}
+.credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(1.5rem + env(safe-area-inset-bottom));background:var(--ground);color:#17382c;font-size:1.05rem}
+.credit a{display:inline-block;padding:.6rem .2rem;color:inherit;font-weight:700;text-underline-offset:.2em}
+.bite{opacity:0}.b1 .bite1,.b2 .bite1,.b2 .bite2,.b3 .bite1,.b3 .bite2,.b3 .bite3{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+.beard{transform-origin:160px 200px;animation:sway 5s ease-in-out infinite}.pom{transform-origin:236px 88px;animation:sway 3.4s ease-in-out infinite}
+.eye,.beat,.shake,.spark,.sail{transform-box:fill-box;transform-origin:center}
+.eye{animation:blink 5.5s infinite}.beat{animation:beat 1.8s ease-in-out infinite}.sail{animation:sway 6s ease-in-out infinite}
+.more svg{animation:dip 2.2s ease-in-out infinite}.bob{animation:dip 3s ease-in-out infinite}.float{animation:float 6s ease-in-out infinite}
+.shake{animation:shake 3.2s infinite}.shake:nth-child(2){animation-delay:.5s}.shake:nth-child(3){animation-delay:1s}
+.spark{animation:spark 3s ease-out infinite}.spark:nth-of-type(2){animation-delay:1s}.spark:nth-of-type(3){animation-delay:1.9s}
+.glow{animation:glow 4s ease-in-out infinite}button.art{transition:transform .18s}button.art:active{transform:scale(.95) rotate(-2deg)}
+.js .art,.js .verse span,.js .end p{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .art{transform:translateY(40px) scale(.86) rotate(-5deg)}.js .second{transition-delay:.4s}
+.js .in .art,.js .in span,.js .end.in p{opacity:1;transform:none}.js .end.in .name{transform:rotate(-4deg)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+@keyframes dip{50%{transform:translateY(7px)}}
+@keyframes float{50%{transform:translateY(-9px) rotate(1.2deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.05)}}
+@keyframes shake{0%,12%,100%{transform:none}3%,9%{transform:rotate(-3deg)}6%{transform:rotate(3deg)}}
+@keyframes spark{0%{transform:scale(.1);opacity:0}15%{opacity:1}60%,100%{transform:scale(1.12);opacity:0}}
+@keyframes glow{50%{opacity:.72}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="">
+<canvas id="air" aria-hidden="true" data-fall="snow" data-stars="1"></canvas>
+<main>
+<header class="start"><div class="moon" aria-hidden="true"><svg viewBox="0 0 320 330"><path d="M74 150C78 82 124 34 178 34c42 0 66 24 74 62-26-14-40-8-44 10l34 44z" fill="#d93a2b"/><path d="M208 106c4-18 18-24 44-10-10-30-34-44-60-46 14 14 20 32 16 56z" fill="#a82318"/><g class="pom"><circle cx="254" cy="108" r="21" fill="#fff4dc"/><circle cx="248" cy="102" r="8" fill="#fff"/></g><ellipse cx="160" cy="194" rx="80" ry="62" fill="#f4bd93"/><circle cx="106" cy="206" r="15" fill="#ea8d70" opacity=".6"/><circle cx="214" cy="206" r="15" fill="#ea8d70" opacity=".6"/><g class="beard"><path d="M80 182c-18 16-26 40-16 58-10 20 2 44 24 48 6 20 30 30 48 20 14 14 34 14 48 0 18 10 42 0 48-20 22-4 34-28 24-48 10-18 2-42-16-58-6 26-34 38-80 38s-74-12-80-38z" fill="#fff4dc"/><path d="M104 258c4 16 14 24 26 26M160 262v30M216 258c-4 16-14 24-26 26" fill="none" stroke="#e6d3ad" stroke-width="5" stroke-linecap="round"/></g><path d="M142 236q18 15 36 0" fill="#8f1d14"/><path d="M160 222c-10-16-40-18-58 6 20 14 48 12 58 0 10 12 38 14 58 0-18-24-48-22-58-6z" fill="#fff"/><circle cx="160" cy="208" r="14" fill="#e58264"/><circle cx="155" cy="203" r="4" fill="#fff" opacity=".6"/><circle class="eye" cx="130" cy="188" r="7" fill="#26170f"/><circle class="eye" cx="190" cy="188" r="7" fill="#26170f"/><rect x="62" y="138" width="196" height="38" rx="19" fill="#fff4dc"/></svg></div>
+<h1>De Kerstman met z&#39;n baard</h1>
+<a class="more" href="#poem" aria-label="Lees het gedicht"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></header>
+<section class="verse" id="poem"><div class="art" aria-hidden="true"><svg class="float" viewBox="0 0 320 300"><ellipse cx="160" cy="262" rx="104" ry="12" fill="#04101a" opacity=".4"/><circle cx="160" cy="146" r="100" fill="#fff4dc"/><circle cx="160" cy="146" r="68" fill="#f0dfbb"/><circle cx="160" cy="146" r="61" fill="#fff9ea"/><path d="M128 162l5 3M176 122l4 4M188 168l6-2" stroke="#d9b98a" stroke-width="6" stroke-linecap="round"/><path d="M18 60v44c0 14 8 20 14 22v110a7 7 0 0014 0V126c6-2 14-8 14-22V60M39 60v48" fill="none" stroke="#b9cdd3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M284 240a7 7 0 01-14 0V58c22 14 30 60 24 100h-10z" fill="#b9cdd3"/></svg></div><p><span>De Kerstman met z&#39;n baard</span><span class="second gap">Had honger als een paard</span></p></section>
+<section class="verse flip"><button class="art burger" type="button" aria-label="Neem een hap van de burger" data-again="Op! Nog een burger"><svg viewBox="0 0 320 290"><defs><mask id="mask1"><rect x="-20" y="-20" width="360" height="330" fill="#fff"/><g class="bite bite1" fill="#000"><circle cx="292" cy="96" r="34"/><circle cx="280" cy="146" r="32"/><circle cx="296" cy="192" r="30"/></g><g class="bite bite2" fill="#000"><circle cx="226" cy="82" r="38"/><circle cx="212" cy="140" r="38"/><circle cx="230" cy="204" r="42"/><rect x="236" y="40" width="100" height="220"/></g><g class="bite bite3" fill="#000"><rect x="-20" y="-20" width="360" height="330"/></g></mask></defs><ellipse cx="160" cy="268" rx="126" ry="12" fill="#04101a" opacity=".4"/><g mask="url(#mask1)"><path d="M34 214h252v14c0 20-14 32-34 32H68c-20 0-34-12-34-32z" fill="#e09a45"/><rect x="26" y="180" width="268" height="38" rx="19" fill="#6b3420"/><path d="M36 166h248l-38 16-26 30-34-30z" fill="#f6bd4f"/><path d="M22 158c12-14 26-14 38 0s26 14 40 0 26-14 40 0 26 14 40 0 26-14 40 0 26 14 38 0 24-12 40 0c0 16-10 20-24 20H46c-14 0-24-4-24-20z" fill="#6fae4a"/><rect x="40" y="134" width="240" height="20" rx="10" fill="#d93a2b"/><path d="M30 140C30 72 86 36 160 36s130 36 130 104z" fill="#eaa650"/><path d="M54 104c12-26 40-42 72-46" fill="none" stroke="#f8cf8e" stroke-width="9" stroke-linecap="round"/><g fill="#fff4dc"><ellipse cx="148" cy="70" rx="8" ry="5"/><ellipse cx="192" cy="60" rx="8" ry="5" transform="rotate(20 192 60)"/><ellipse cx="112" cy="98" rx="8" ry="5" transform="rotate(-20 112 98)"/><ellipse cx="172" cy="100" rx="8" ry="5"/><ellipse cx="226" cy="92" rx="8" ry="5" transform="rotate(28 226 92)"/></g></g><g class="bite bite3" fill="#e09a45"><circle cx="120" cy="258" r="6"/><circle cx="152" cy="262" r="4"/><circle cx="186" cy="257" r="7"/><circle cx="214" cy="262" r="4"/></g></svg></button><p><span>Hij ging toen naar de Mac</span><span class="second gap">Zag een burger en kreeg trek</span></p></section>
+<section class="verse"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 300"><ellipse cx="160" cy="280" rx="130" ry="11" fill="#04101a" opacity=".4"/><g transform="rotate(-14 80 170)"><g class="shake"><rect x="34" y="82" width="96" height="180" rx="16" fill="#04101a"/><rect x="42" y="92" width="80" height="160" rx="9" fill="#7fd0c4"/><path d="M82 192l-22-22a14 14 0 0122-18 14 14 0 0122 18z" fill="#d93a2b"/></g></g><g transform="rotate(13 240 170)"><g class="shake"><rect x="190" y="82" width="96" height="180" rx="16" fill="#04101a"/><rect x="198" y="92" width="80" height="160" rx="9" fill="#f08a6a"/><rect x="210" y="124" width="46" height="24" rx="12" fill="#fff4dc"/><rect x="222" y="158" width="46" height="24" rx="12" fill="#081522"/><rect x="210" y="192" width="34" height="24" rx="12" fill="#fff4dc"/></g></g><g class="shake"><rect x="106" y="40" width="108" height="208" rx="18" fill="#04101a"/><rect x="115" y="51" width="90" height="186" rx="10" fill="#f6bd4f"/><circle cx="143" cy="130" r="8" fill="#26170f"/><circle cx="177" cy="130" r="8" fill="#26170f"/><path d="M140 164q20-16 40 0" fill="none" stroke="#26170f" stroke-width="7" stroke-linecap="round"/></g></svg></div><p><span>Hij knabbelt lekker aan zijn snack</span><span class="second gap">Maar vindt al die mensen met mobieltjes maar gek</span></p></section>
+<section class="verse flip"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 310"><g fill="none" stroke-width="6" stroke-linecap="round"><path class="spark" stroke="#f6bd4f" d="M62 34v-22M62 82v22M38 58H16M86 58h22M45 41L30 26M79 75l15 15M79 41l15-15M45 75L30 90"/><path class="spark" stroke="#f08a6a" d="M262 44V26M262 84v18M242 64h-18M282 64h18M248 50l-12-12M276 78l12 12M276 50l12-12M248 78l-12 12"/><path class="spark" stroke="#7fd0c4" d="M196 14V2M196 42v12M182 28h-12M210 28h12M186 18l-8-8M206 38l8 8M206 18l8-8M186 38l-8 8"/></g><ellipse cx="160" cy="292" rx="136" ry="11" fill="#04101a" opacity=".4"/><g fill="#d6e4e4"><rect x="40" y="180" width="46" height="110"/><rect x="234" y="180" width="46" height="110"/><rect x="92" y="138" width="40" height="152"/><rect x="188" y="138" width="40" height="152"/></g><path d="M34 186h252v104H34z" fill="#fff4dc"/><path d="M34 186v-12h18v12h18v-12h18v12h18v-12h18v12h72v-12h18v12h18v-12h18v12h18v-12h18v12z" fill="#fff4dc"/><rect x="136" y="104" width="48" height="110" fill="#fff"/><g fill="#3f7fa6"><path d="M32 182l31-62 31 62zM226 182l31-62 31 62z"/><path d="M84 140l28-66 28 66zM180 140l28-66 28 66z"/></g><path d="M126 106l34-82 34 82z" fill="#d93a2b"/><path d="M160 26V6l20 7-20 7" fill="#f6bd4f" stroke="#f6bd4f" stroke-width="3" stroke-linejoin="round"/><path d="M132 290v-42a28 28 0 0156 0v42z" fill="#0c2738"/><g class="glow" fill="#f6bd4f"><path d="M150 152v-14a10 10 0 0120 0v14zM56 240v-14a9 9 0 0118 0v14zM246 240v-14a9 9 0 0118 0v14zM104 168v-10a8 8 0 0116 0v10zM200 168v-10a8 8 0 0116 0v10z"/></g></svg></div><p><span>Toen zag hij jou terug uit Disney</span><span class="second gap">En in 1 keer wist &#39;ie</span></p></section>
+<section class="verse"><div class="art" aria-hidden="true"><svg class="float" viewBox="0 0 320 300"><ellipse cx="160" cy="284" rx="100" ry="11" fill="#04101a" opacity=".4"/><path d="M72 50c0-10 8-18 18-18h152c6 0 10 4 10 10v220H90c-10 0-18-8-18-18z" fill="#a82318"/><path d="M78 246c0-10 8-16 16-16h152v26H94c-8 0-16-2-16-10z" fill="#fff4dc"/><path d="M96 240h148M96 248h148" stroke="#dcc79c" stroke-width="2.5"/><path d="M72 50c0-10 8-18 18-18h152c6 0 10 4 10 10v188H92c-9 0-16 4-20 12z" fill="#d93a2b"/><path d="M92 32v198" stroke="#a82318" stroke-width="6"/><path d="M172 32v198M92 132h160" stroke="#f6bd4f" stroke-width="18"/><path d="M172 130c-20-46-70-44-62-14 6 20 40 22 62 14zM172 130c20-46 70-44 62-14-6 20-40 22-62 14z" fill="#f6bd4f"/><path d="M160 134l-22 46 20-4 10 14 8-52zM184 134l22 46-20-4-10 14-8-52z" fill="#e0a033"/><circle cx="172" cy="130" r="14" fill="#ffd57f"/></svg></div><p><span>Jij krijgt van de beste man een boek</span><span class="second gap">En die is niet eens kloek</span></p></section>
+<section class="verse flip"><div class="art" aria-hidden="true"><svg viewBox="0 0 320 300"><ellipse cx="160" cy="284" rx="128" ry="11" fill="#04101a" opacity=".4"/><g transform="rotate(9 220 270)"><path d="M168 70c0-8 6-14 14-14h112c5 0 8 3 8 8v212H182c-8 0-14-6-14-14z" fill="#1d6b57"/><path d="M174 262c0-8 6-12 12-12h112v20H186c-7 0-12-2-12-8z" fill="#fff4dc"/><path d="M168 70c0-8 6-14 14-14h112c5 0 8 3 8 8v186H184c-7 0-13 3-16 9z" fill="#2f9478"/><path d="M242 56v194M168 146h134" stroke="#fff4dc" stroke-width="14"/><path d="M242 144c-14-36-50-34-44-12 4 16 28 18 44 12zM242 144c14-36 50-34 44-12-4 16-28 18-44 12z" fill="#fff4dc"/><circle cx="242" cy="144" r="10" fill="#fff"/></g><g transform="rotate(-8 90 270)"><path d="M24 50c0-9 7-16 16-16h118c5 0 9 4 9 9v233H40c-9 0-16-7-16-16z" fill="#a82318"/><path d="M30 260c0-9 7-14 14-14h118v22H44c-8 0-14-2-14-8z" fill="#fff4dc"/><path d="M24 50c0-9 7-16 16-16h118c5 0 9 4 9 9v203H42c-8 0-14 3-18 10z" fill="#d93a2b"/><path d="M100 34v212M24 134h143" stroke="#f6bd4f" stroke-width="16"/><path d="M100 132c-16-40-58-38-52-13 6 18 34 20 52 13zM100 132c16-40 58-38 52-13-6 18-34 20-52 13z" fill="#f6bd4f"/><circle cx="100" cy="132" r="12" fill="#ffd57f"/></g></svg></div><p><span>Nee het zijn er 2 bescheiden</span><span class="second gap">Oops ik heb het al verteld, dat moest ik eigenlijk mijden</span></p></section>
+<footer class="end"><p>Hartelijk bedankt en vriendelijke groet<br>De kerstelijkste kerstman, <span class="name">de Kerstman</span></p><div class="land" aria-hidden="true"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice"><path d="M0 250c180-90 330-70 520-10s420 50 680-60v240H0z" fill="#8fb6b8"/><g transform="translate(370 268) scale(1)" fill="#0e3a38"><path d="M-40 0L0-96 40 0zM-32-36L0-120 32-36z"/></g><g transform="translate(846 262) scale(1.1)" fill="#0e3a38"><path d="M-40 0L0-96 40 0zM-32-36L0-120 32-36z"/></g><g transform="translate(750 276) scale(0.75)" fill="#0e3a38"><path d="M-40 0L0-96 40 0zM-32-36L0-120 32-36z"/></g><path d="M0 330c240-90 470-70 660-30s360 30 540-30v150H0z" fill="#dbe9e4"/><path d="M548 236h110v90H548z" fill="#7b3a24"/><path d="M632 190v-34h18v50z" fill="#7b3a24"/><path d="M530 242l73-64 73 64z" fill="#fff"/><g class="glow" fill="#f6bd4f"><rect x="562" y="256" width="26" height="26" rx="3"/><rect x="618" y="256" width="26" height="26" rx="3"/></g><path d="M592 326v-36a11 11 0 0122 0v36z" fill="#d93a2b"/><path d="M0 380c300-60 620-64 1200-14v54H0z" fill="#ffffff"/></svg></div><div class="credit"><a href="maak/">Maak zelf een gedicht</a></div></footer>
+</main>
+<script>
+(function start(still) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, parts = document.querySelectorAll('.verse,.end');
+  let alive = true;
+  const look = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); look.unobserve(x.target); } }), { threshold: .2 });
+  parts.forEach(x => still ? x.classList.add('in') : look.observe(x));
+
+  document.querySelectorAll('.burger').forEach(b => {
+    const label = b.getAttribute('aria-label'); let bites = 0;
+    b.addEventListener('click', () => {
+      bites = (bites + 1) % 4;
+      b.classList.remove('b1', 'b2', 'b3');
+      if (bites) b.classList.add('b' + bites);
+      b.setAttribute('aria-label', bites === 3 ? b.dataset.again : label);
+    });
+  });
+
+  const sheet = document.getElementById('air'), pen = sheet.getContext('2d'), fall = sheet.dataset.fall, R = Math.random;
+  const colours = { snow: ['#ffffff'], cookies: ['#c98a4b', '#a8682f', '#dba263'], confetti: ['#ffd75e', '#ff7d9c', '#7fd0c4', '#8fb4ff', '#ffffff'], hearts: ['#ff8c9c', '#ffc4b3', '#e8566d'], petals: ['#f4a9bd', '#ffffff', '#f7c4d0'] }[fall] || [];
+  const amount = !colours.length ? 0 : fall === 'snow' ? 110 : 46, small = innerWidth < 700;
+  const stars = Array.from({ length: sheet.dataset.stars ? (amount ? 70 : 170) : 0 }, () => ({ x: R(), y: R(), r: .5 + R() * (amount ? 1.1 : 1.6), f: R() * 6.28 }));
+  const flakes = Array.from({ length: small ? amount / 2 : amount }, () => { const z = R(); return { x: R(), y: R(), r: 1 + z * z * 3.4, f: R() * 6.28, c: colours[Math.floor(R() * colours.length)] }; });
+  let w, h, last = 0;
+  const fit = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight; sheet.width = w * d; sheet.height = h * d; pen.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const dot = (x, y, r) => { pen.beginPath(); pen.arc(x, y, r, 0, 6.28); pen.fill(); };
+  const draw = now => {
+    if (!alive) return;
+    const dt = Math.min(now - last, 50) / 1000; last = now;
+    pen.clearRect(0, 0, w, h);
+    const far = scrollY / Math.max(1, document.documentElement.scrollHeight - h);
+    pen.fillStyle = '#fff4dc';
+    for (const s of stars) { pen.globalAlpha = (.35 + .3 * Math.sin(now / 900 + s.f)) * (1 - far * (amount ? .8 : .4)); dot(s.x * w, s.y * h, s.r); }
+    for (const v of flakes) {
+      if (!calm) v.y += v.r * 17 * dt / h;
+      if (v.y > 1.03) { v.y = -.03; v.x = R(); }
+      const x = v.x * w + Math.sin(now / 1600 + v.f) * 14, y = v.y * h;
+      pen.fillStyle = v.c; pen.globalAlpha = Math.min(.9, .35 + v.r / 8);
+      if (fall === 'snow') { dot(x, y, v.r); continue; }
+      pen.save(); pen.translate(x, y); pen.rotate(v.f + now / 1400 * (v.f > 3 ? 1 : -1));
+      const s = 2.5 + v.r * 1.5;
+      if (fall === 'confetti') pen.fillRect(-s / 2, -s, s, s * 2 * Math.abs(Math.cos(now / 500 + v.f)));
+      else if (fall === 'petals') { pen.beginPath(); pen.ellipse(0, 0, s * .6, s * 1.2, 0, 0, 6.28); pen.fill(); }
+      else if (fall === 'hearts') { pen.rotate(-v.f - now / 1400 * (v.f > 3 ? 1 : -1)); pen.beginPath(); pen.moveTo(0, s); pen.bezierCurveTo(-s * 2, -s * .4, -s * .7, -s * 1.6, 0, -s * .5); pen.bezierCurveTo(s * .7, -s * 1.6, s * 2, -s * .4, 0, s); pen.fill(); }
+      else { pen.beginPath(); pen.ellipse(0, 0, s, s * .82, 0, 0, 6.28); pen.fill(); }
+      pen.restore();
+    }
+    pen.globalAlpha = 1;
+    if (!calm) requestAnimationFrame(draw);
+  };
+  const resized = () => { fit(); if (calm) draw(0); };
+  fit(); addEventListener('resize', resized);
+  if (calm) draw(0); else requestAnimationFrame(draw);
+  return () => { alive = false; look.disconnect(); removeEventListener('resize', resized); };
+})();
+</script>
+</body>
+</html>
