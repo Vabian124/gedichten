@@ -117,7 +117,22 @@ const poem = t => ({ verses: [{ lines: t.split('\n') }] });
   }
   for (const [l, t, n] of [['nl', 'Hij krijgt een kus en een kop thee', 8], ['nl', 'Zie de maan schijnt door de bomen', 8], ['en', 'Twinkle twinkle little star', 7], ['de', 'Stille Nacht, heilige Nacht', 7], ['fr', 'Au clair de la lune', 5], ['es', 'Noche de paz, noche de amor', 8]]) { const got = syllables(t, l); check(`${l} syllables: ${t} ${got}`, Math.abs(got - n) <= (l === 'nl' || l === 'en' ? 0 : 1)); }
   // Music: every theme has a tune that can be played
-  for (const [id, t] of Object.entries(TUNES)) check('tune ' + id, has(THEMES, id) && t.speed > 0 && t.notes.length > 7);
+  const beats = t => t.notes.split(' ').reduce((n, x) => n + +(x.split(':')[1] || 1), 0) - (t.lead || 0), room_ = t => t.chords.split(' ').length * t.bar;
+  for (const id in THEMES) check('tune ' + id, has(TUNES, id) && TUNES[id].speed > 0 && [0, TUNES[id].lead || 0].some(x => Math.abs(beats(TUNES[id]) + x - room_(TUNES[id])) < .01) && TUNES[id].notes.split(' ').every(n => /^[A-G][3-6](:[\d.]+)?$/.test(n)), `${beats(TUNES[id])} of ${room_(TUNES[id])}`);
+  // The words tell what a poem is for
+  for (const [mood, list] of Object.entries({ baby: ['De ooievaar kwam vannacht', 'Welcome, newborn', 'Der Storch war da', 'La cigogne est passée', 'La cigüeña vino', 'Dag lieve baby'], wedding: ['Wat een mooie bruid', 'On your wedding day', 'Zur Hochzeit', 'Vive les mariés', 'Una boda en mayo'], graduation: ['Je bent geslaagd', 'Your graduation day', 'Du hast das Abitur', 'Ton diplôme est là', 'Tu graduación'],
+    getwell: ['Beterschap, lieve oma', 'Get well soon', 'Gute Besserung', 'Remets-toi vite', 'Mejórate pronto'], birthday: ['Hoera, je bent jarig', 'Sie hat Geburtstag'], love: ['Ik hou van jou', 'I love you, baby'], memory: ['We missen je', 'Rest in peace'], '': ['Trouwens, het regent', 'The bridegrooming cat', 'Er hat gebraut', 'De boom staat scheef'] })) for (const x of list) check(`${mood || 'no mood'}: ${x} ${moodOf(x)}`, moodOf(x) === mood);
+  // Every mood: a poem and verses to start from in five languages, that rhyme and pass the filter; and only with a light sky dark letters
+  for (const id in THEMES) check('letters of ' + id, !!THEMES[id].light === (lum(THEMES[id].sky[0]) > .5));
+  for (const l of LANGS) {
+    const d = await (await fetch(`lang/${l}.json`)).json(), book = await openBook(l, `rhymes/${l}.csv`), last = x => x.replace(/[^\p{L}\p{N}'’]+$/u, '').split(/[^\p{L}\p{N}'’-]+/u).pop().toLowerCase(), miss = [];
+    for (const id in THEMES) {
+      check(`${l}: texts for ${id}`, d.lines[id].length === 6 && d.occasions[id].tips.length === 3 && d.ui.titles[id].length === 2 && (id === 'christmas' || d.poems.some(p => p.theme === id)));
+      const all = [...d.lines[id], ...(d.poems.find(p => p.theme === id) || { verses: [] }).verses.map(v => v.lines)]; check(`${l}: ${id} passes the filter`, !inspect(all.flat().join('\n')) && !guard(d.poems.find(p => p.theme === id) || {}));
+      for (const v of all) if (v.length === 2 && last(v[0]) !== last(v[1]) && !rhymed(book, last(v[0]), last(v[1]))) miss.push(last(v[0]) + '/' + last(v[1]));
+    }
+    console.log(l + ' no rhyme found: ' + miss.join(' ')); check(`${l}: the verses rhyme`, miss.length < 12, miss.join(' '));
+  }
   check('fonts', Object.keys(FONTS).length === 5 && Object.values(FONTS).every(f => f.weight && f.size && f.rest)); for (const f of [...Object.keys(FONTS), 'hand', 'ui']) check('font file ' + f, (await fetch(`fonts/${f}.woff2`)).ok);
   // The pages in every language
   // The same parts, the same number of things in each list, and the same {places} to fill in.

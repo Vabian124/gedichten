@@ -7,14 +7,18 @@ const FACE = {
   moon: '<g fill="#c9d2ea" opacity=".55"><circle cx="252" cy="236" r="18"/><circle cx="62" cy="206" r="12"/><circle cx="226" cy="280" r="10"/></g><path d="M52 116C70 40 150 4 226 30c44 16 66 50 72 92-18-22-38-28-56-26l18 26z" fill="#4766b8"/><path d="M240 96c18-4 40 4 58 26-4-28-14-52-34-72 0 20-6 34-24 46z" fill="#33498c"/><g class="pom"><circle cx="292" cy="134" r="19" fill="#fff"/></g><rect x="38" y="102" width="232" height="34" rx="17" fill="#fff"/><path d="M96 184q18 16 36 0M188 184q18 16 36 0" fill="none" stroke="#25315c" stroke-width="8" stroke-linecap="round"/><circle cx="94" cy="214" r="16" fill="#f0a6b4" opacity=".6"/><circle cx="226" cy="214" r="16" fill="#f0a6b4" opacity=".6"/><path d="M144 224q16 14 32 0" fill="none" stroke="#25315c" stroke-width="8" stroke-linecap="round"/>',
   flower: '<g fill="#fff"><ellipse cx="160" cy="76" rx="38" ry="56"/><ellipse cx="160" cy="254" rx="38" ry="56"/><ellipse cx="71" cy="165" rx="56" ry="38"/><ellipse cx="249" cy="165" rx="56" ry="38"/></g><g fill="#fbd3dd"><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(45 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(135 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(225 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(315 160 165)"/></g><circle cx="160" cy="165" r="68" fill="#f3a93c"/><circle class="eye" cx="136" cy="154" r="8" fill="#26170f"/><circle class="eye" cx="184" cy="154" r="8" fill="#26170f"/><circle cx="116" cy="176" r="12" fill="#e2653f" opacity=".55"/><circle cx="204" cy="176" r="12" fill="#e2653f" opacity=".55"/><path d="M138 178q22 24 44 0z" fill="#7d2a16"/>',
   clock: '<path d="M160 2l52 84H108z" fill="#ef5f86"/><path d="M160 2l18 29-44 15 10-18zM125 60l63-13 13 21-90 18z" fill="#ffd75e"/><circle cx="160" cy="8" r="13" fill="#7fd0c4"/><circle cx="160" cy="194" r="116" fill="#4766b8"/><circle cx="160" cy="194" r="94" fill="#fff"/><g stroke="#25315c" stroke-width="8" stroke-linecap="round"><path d="M160 112v12M160 264v12M78 194h12M230 194h12"/></g><path class="tick" d="M160 194V130M160 194l-10-46" stroke="#d93a2b" stroke-width="9" stroke-linecap="round"/><circle class="eye" cx="128" cy="184" r="9" fill="#25315c"/><circle class="eye" cx="192" cy="184" r="9" fill="#25315c"/><circle cx="106" cy="206" r="12" fill="#f0a6b4" opacity=".7"/><circle cx="214" cy="206" r="12" fill="#f0a6b4" opacity=".7"/><path d="M134 212q26 34 52 0z" fill="#8f1d3a"/>',
-  candle: '<path d="M112 160h96v128q-48 18-96 0z" fill="#fff"/><path d="M176 160h32v128q-16 6-32 9z" fill="#ece3cf"/><ellipse cx="160" cy="160" rx="48" ry="14" fill="#fffaf0"/><path d="M112 160c0 26 4 52 14 52s6-24 16-24 6 40 16 40 6-46 18-50" fill="#fffaf0"/><path d="M160 160v-24" stroke="#3a3f4a" stroke-width="6" stroke-linecap="round"/><g class="flame"><path d="M160 34c40 44 40 104 0 108-40-4-40-64 0-108z" fill="#f08a3c"/><path d="M160 76c20 24 20 60 0 64-20-4-20-40 0-64z" fill="#ffe08a"/></g>'
+  candle: '<path d="M112 160h96v128q-48 18-96 0z" fill="#fff"/><path d="M176 160h32v128q-16 6-32 9z" fill="#ece3cf"/><ellipse cx="160" cy="160" rx="48" ry="14" fill="#fffaf0"/><path d="M112 160c0 26 4 52 14 52s6-24 16-24 6 40 16 40 6-46 18-50" fill="#fffaf0"/><path d="M160 160v-24" stroke="#3a3f4a" stroke-width="6" stroke-linecap="round"/><g class="flame"><path d="M160 34c40 44 40 104 0 108-40-4-40-64 0-108z" fill="#f08a3c"/><path d="M160 76c20 24 20 60 0 64-20-4-20-40 0-64z" fill="#ffe08a"/></g>',
+  baby: '<circle cx="56" cy="190" r="25" fill="#f3bd90"/><circle cx="264" cy="190" r="25" fill="#f3bd90"/><circle cx="160" cy="178" r="108" fill="#fbd5b0"/><path d="M58 138C64 74 106 38 160 38s96 36 102 100c-28-22-62-32-102-32s-74 10-102 32z" fill="#7fb4e4"/><path d="M58 138c28-22 62-32 102-32s74 10 102 32l4 24c-30-24-66-34-106-34s-76 10-106 34z" fill="#fff"/><g class="pom"><circle cx="160" cy="32" r="24" fill="#fff"/></g><path d="M112 60c-14 8-24 20-32 36M208 60c14 8 24 20 32 36M160 50v40" fill="none" stroke="#5d96cd" stroke-width="8" stroke-linecap="round"/><circle class="eye" cx="118" cy="184" r="10" fill="#26170f"/><circle class="eye" cx="202" cy="184" r="10" fill="#26170f"/><circle cx="92" cy="212" r="16" fill="#f0899a" opacity=".55"/><circle cx="228" cy="212" r="16" fill="#f0899a" opacity=".55"/><g class="beard"><ellipse cx="160" cy="228" rx="44" ry="27" fill="#ef7f9b"/><circle cx="160" cy="228" r="16" fill="#fff"/><circle cx="160" cy="252" r="21" fill="none" stroke="#d5607f" stroke-width="9"/></g>',
+  rings: '<circle cx="110" cy="206" r="78" fill="none" stroke="#d99a2c" stroke-width="25"/><circle cx="210" cy="206" r="78" fill="none" stroke="#f3b23f" stroke-width="25"/><path d="M122 129a78 78 0 0157 40" fill="none" stroke="#d99a2c" stroke-width="25"/><path d="M46 188a66 66 0 0134-42M162 176a62 62 0 0126-28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/><path class="beat" d="M160 116c-62-40-62-84-29-90 15-2 25 7 29 19 4-12 14-21 29-19 33 6 33 50-29 90z" fill="#d8314a"/><path d="M118 58c0-10 6-16 14-17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/><circle class="eye" cx="90" cy="200" r="8" fill="#3f2a12"/><circle class="eye" cx="126" cy="200" r="8" fill="#3f2a12"/><circle class="eye" cx="198" cy="200" r="8" fill="#3f2a12"/><circle class="eye" cx="234" cy="200" r="8" fill="#3f2a12"/><path d="M92 222q16 16 32 0M200 222q16 16 32 0" fill="none" stroke="#3f2a12" stroke-width="7" stroke-linecap="round"/><g fill="#ef7f9b" opacity=".6"><circle cx="72" cy="218" r="9"/><circle cx="250" cy="218" r="9"/></g>',
+  sunny: '<g stroke="#f08a3c" stroke-width="19" stroke-linecap="round"><path d="M160 22v28M160 290v24M20 170h28M272 170h28M61 71l20 20M239 249l20 20M259 71l-20 20M81 249l-20 20"/></g><circle cx="160" cy="170" r="102" fill="#ffcf45"/><path d="M262 170a102 102 0 01-190 52c70 34 160 4 172-102 12 14 18 32 18 50z" fill="#f6b52e"/><circle class="eye" cx="124" cy="166" r="11" fill="#26170f"/><circle class="eye" cx="196" cy="166" r="11" fill="#26170f"/><circle cx="98" cy="194" r="16" fill="#f0764a" opacity=".55"/><circle cx="222" cy="194" r="16" fill="#f0764a" opacity=".55"/><path d="M122 198q38 48 76 0z" fill="#8f1d14"/><path d="M138 216q22 12 44 0-22 22-44 0z" fill="#ef7f9b"/><g transform="rotate(-18 202 108)"><rect x="152" y="88" width="100" height="40" rx="20" fill="#f3bf92"/><rect x="184" y="88" width="36" height="40" fill="#fff0dc"/><g fill="#c98a58"><circle cx="166" cy="102" r="3.500"/><circle cx="175" cy="114" r="3.500"/><circle cx="230" cy="102" r="3.500"/><circle cx="239" cy="114" r="3.500"/></g></g>',
+  scholar: '<path d="M66 150c-10-20-8-40 0-56 16 6 30 14 40 26h108c10-12 24-20 40-26 8 16 10 36 0 56 10 20 14 42 14 64 0 58-46 98-108 98S52 272 52 214c0-22 4-44 14-64z" fill="#a8683a"/><path d="M160 208c44 0 70 22 70 54-18 32-46 50-70 50s-52-18-70-50c0-32 26-54 70-54z" fill="#f0cf9c"/><path d="M122 258q10 12 20 0M150 258q10 12 20 0M178 258q10 12 20 0M136 280q10 12 20 0M164 280q10 12 20 0" fill="none" stroke="#c9965a" stroke-width="6" stroke-linecap="round"/><path d="M52 210c-14 24-10 60 14 80 14-26 12-60-14-80zM268 210c14 24 10 60-14 80-14-26-12-60 14-80z" fill="#84492a"/><circle cx="116" cy="174" r="44" fill="#f0cf9c"/><circle cx="204" cy="174" r="44" fill="#f0cf9c"/><circle cx="116" cy="174" r="30" fill="#fff"/><circle cx="204" cy="174" r="30" fill="#fff"/><circle class="eye" cx="121" cy="176" r="15" fill="#26170f"/><circle class="eye" cx="199" cy="176" r="15" fill="#26170f"/><circle cx="126" cy="170" r="5" fill="#fff"/><circle cx="204" cy="170" r="5" fill="#fff"/><path d="M144 192h32l-16 26z" fill="#f08a3c"/><path d="M98 92v34c0 24 124 24 124 0V92z" fill="#26313d"/><path d="M160 34L30 82l130 48 130-48z" fill="#3d4f60"/><path d="M160 118L42 77l-12 5 130 48 130-48-12-5z" fill="#26313d"/><path d="M160 82l88 24v48" fill="none" stroke="#f6bd4f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M238 150h20l7 38h-34z" fill="#f6bd4f"/><circle cx="160" cy="82" r="8" fill="#f6bd4f"/>'
 };
 
 const pine = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-40 0L0-96 40 0zM-32-36L0-120 32-36z"/></g>`;
 const round = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0v-70" stroke="#5c3a26" stroke-width="12"/><circle cy="-96" r="44" fill="${c}"/></g>`;
 const cottage = (wall, roof, door) => `<path d="M548 236h110v90H548z" fill="${wall}"/><path d="M632 190v-34h18v50z" fill="${wall}"/><path d="M530 242l73-64 73 64z" fill="${roof}"/><g class="glow" fill="#f6bd4f"><rect x="562" y="256" width="26" height="26" rx="3"/><rect x="618" y="256" width="26" height="26" rx="3"/></g><path d="M592 326v-36a11 11 0 0122 0v36z" fill="${door}"/>`;
 
-// sky: top to bottom. moon: the disc behind the face. fall: what comes down. land: the last screen.
+// sky: top to bottom. moon: the disc behind the face. fall: what comes down. land: the last screen. light: dark letters on a light sky.
 const THEMES = {
   christmas: { name: ['Kerst', 'Christmas', 'Weihnachten', 'Noël', 'Navidad'], icon: '🎅', face: 'santa', ink: '#fff4dc', accent: '#f6bd4f',
     sky: ['#081522', '#0c2738', '#123d49', '#1a544f', '#1b5a50'], moon: ['#ffeec2', '#f7cf7d', '#e9ae52'], fall: 'snow', stars: true,
@@ -28,18 +32,38 @@ const THEMES = {
     sky: ['#1b1147', '#34196b', '#5c2280', '#7c2a7c', '#892c69'], moon: ['#fff1d0', '#ffd9a0', '#ffbe85'], fall: 'confetti', stars: false,
     hills: ['#4fa89d', '#37877f', '#1d5a55'], draw: ['cake', 'balloons', 'present', 'crown', 'music', 'star', 'champagne'],
     land: '<g fill="none" stroke="#fff6e6" stroke-width="3" opacity=".8"><path d="M330 262q-8-50 0-84M880 262q8-60 0-100M910 262q-4-40 6-60"/></g><ellipse cx="330" cy="146" rx="30" ry="37" fill="#ff7d9c"/><ellipse cx="880" cy="128" rx="32" ry="40" fill="#ffd75e"/><ellipse cx="920" cy="172" rx="26" ry="32" fill="#7fd0c4"/>', front: cottage('#fff0d8', '#d5476c', '#4766b8') },
+  baby: { name: ['Geboorte', 'New baby', 'Geburt', 'Naissance', 'Nacimiento'], icon: '🍼', face: 'baby', ink: '#27264f', accent: '#7d1f4a', light: true,
+    sky: ['#dcebfb', '#e6ebfb', '#f0eaf8', '#f9eaf0', '#fdeee4'], moon: ['#fdf8ff', '#e8daf9', '#cdb8ee'], fall: 'feathers', stars: false,
+    hills: ['#8fbce2', '#b3d3ec', '#d8e9f5'], draw: ['stork', 'pram', 'pacifier', 'bear', 'heart', 'duck', 'star', 'moon'],
+    land: `<path d="M760 292v-96M950 292v-96" stroke="#8a6a52" stroke-width="8" stroke-linecap="round"/><path d="M760 200q95 26 190 0" fill="none" stroke="#5f7f9c" stroke-width="3"/><path d="M782 206h12q9 12 18 0h12l14 18-14 10v26q-21 14-42 0V234l-14-10z" fill="#ef9fb2"/><path d="M838 210h12q9 12 18 0h12l14 18-14 10v26q-21 14-42 0V238l-14-10z" fill="#ffffff"/><path d="M894 206h12q9 12 18 0h12l14 18-14 10v26q-21 14-42 0V234l-14-10z" fill="#f6c65f"/>` + round(350, 268, 1, '#a9d6b5') + round(414, 262, .7, '#c3e4c8'),
+    front: cottage('#fffaf0', '#d5607f', '#4f86b8') + '<g transform="translate(566 82) scale(.32)"><path d="M184 208v98M222 208v98" stroke="#e8663c" stroke-width="12"/><path d="M150 196c-30-34-2-66-8-116" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"/><path d="M128 186c-6-46 50-62 96-50 34 8 58 26 92 20-10 44-56 72-108 72-46 0-76-14-80-42z" fill="#fff"/><path d="M186 162c40-16 86-2 130-6-12 38-54 58-90 50-24-6-40-22-40-44z" fill="#33414f"/><circle cx="142" cy="62" r="34" fill="#fff"/><path d="M118 46L18 76l100 18z" fill="#e8663c"/><circle cx="138" cy="54" r="8" fill="#26170f"/></g>' },
+  wedding: { name: ['Bruiloft', 'Wedding', 'Hochzeit', 'Mariage', 'Boda'], icon: '💍', face: 'rings', ink: '#3f1f2c', accent: '#7a2142', light: true,
+    sky: ['#fdf8ef', '#fbf1e6', '#f9e9e0', '#f6e0d9', '#f3d7d2'], moon: ['#f6fbf2', '#dbead2', '#b7d1aa'], fall: 'petals', stars: false,
+    hills: ['#a9c79a', '#c3dab5', '#dfecd5'], draw: ['rings', 'flowers', 'church', 'heart', 'champagne', 'butterfly', 'bell', 'cake'],
+    land: round(340, 268, 1, '#f7c4d0') + round(410, 262, .7, '#ffffff') + round(800, 266, .8, '#ffffff') + round(866, 270, 1.1, '#f7c4d0'),
+    front: '<path d="M534 330V250a68 68 0 01136 0v80" fill="none" stroke="#fff" stroke-width="13"/><path d="M546 330V252a56 56 0 01112 0v78" fill="none" stroke="#dfe8d4" stroke-width="5"/><circle cx="534" cy="246" r="14" fill="#7fae6c"/><circle cx="540" cy="216" r="16" fill="#f3a3b5"/><circle cx="556" cy="196" r="13" fill="#7fae6c"/><circle cx="574" cy="186" r="17" fill="#e8566d"/><circle cx="602" cy="180" r="17" fill="#f7c4d0"/><circle cx="630" cy="186" r="17" fill="#e8566d"/><circle cx="648" cy="198" r="13" fill="#7fae6c"/><circle cx="664" cy="216" r="16" fill="#f3a3b5"/><circle cx="670" cy="246" r="14" fill="#7fae6c"/><circle cx="530" cy="268" r="10" fill="#f7c4d0"/><circle cx="674" cy="268" r="10" fill="#f7c4d0"/><path d="M602 262c-26-17-26-36-12-38 6-1 11 3 12 8 1-5 6-9 12-8 14 2 14 21-12 38z" fill="#d8314a"/>' },
   love: { name: ['Liefde', 'Love', 'Liebe', 'Amour', 'Amor'], icon: '❤️', face: 'heart', ink: '#fff0ea', accent: '#ffc4b3',
     sky: ['#2a0a1c', '#4a1029', '#6d1a36', '#832740', '#8a2b45'], moon: ['#ffe9de', '#ffcdbd', '#f7ab9c'], fall: 'hearts', stars: true,
     hills: ['#b9596a', '#8c3a50', '#5e2138'], draw: ['heart', 'flowers', 'ring', 'butterfly', 'star', 'envelope', 'cup'],
     land: round(350, 268, 1, '#e58a93') + round(410, 262, .7, '#f3a9ab') + round(850, 268, 1.1, '#e58a93'), front: cottage('#ffe2d6', '#5e2138', '#d8314a') },
+  graduation: { name: ['Geslaagd', 'Graduation', 'Abschluss', 'Diplôme', 'Graduación'], icon: '🎓', face: 'scholar', ink: '#f6fbef', accent: '#ffe07a',
+    sky: ['#0b2418', '#113322', '#18432d', '#1f5037', '#235a3c'], moon: ['#fefce8', '#f2ecb0', '#dfd37a'], fall: 'confetti', stars: false,
+    hills: ['#4c8f63', '#357350', '#1c4a32'], draw: ['gradcap', 'diploma', 'backpack', 'trophy', 'star', 'books', 'champagne', 'rocket'],
+    land: '<path d="M300 150q150 74 300 26M650 168q150 62 296-22" fill="none" stroke="#f6fbef" stroke-width="4"/><g><path d="M340 168l34 8-24 30zM470 196l36-2-20 32zM730 186l34 4-20 30zM850 184l34-12-8 34z" fill="#ffe07a"/><path d="M404 184l36 6-22 30zM536 192l34-6-14 32zM790 190l34-4-16 32zM904 166l30-16-2 34z" fill="#ef5f86"/></g>',
+    front: cottage('#fff0d8', '#d93a2b', '#4766b8') },
+  getwell: { name: ['Beterschap', 'Get well', 'Gute Besserung', 'Guéris vite', 'Mejórate'], icon: '🌞', face: 'sunny', ink: '#3a2606', accent: '#7a2a08', light: true,
+    sky: ['#ffe69a', '#ffebae', '#fff0c2', '#fff4d4', '#fff8e6'], moon: ['#eefaff', '#c4e8f8', '#97cfec'], fall: 'bubbles', stars: false,
+    hills: ['#8cc77c', '#a9d894', '#c9e9b5'], draw: ['plaster', 'flowers', 'soup', 'sun', 'bear', 'doctor', 'rainbow', 'cup'],
+    land: '<g fill="none" stroke-width="17"><path d="M690 330a150 150 0 01300 0" stroke="#ea6a5a"/><path d="M707 330a133 133 0 01266 0" stroke="#f6bd4f"/><path d="M724 330a116 116 0 01232 0" stroke="#5fae5a"/><path d="M741 330a99 99 0 01198 0" stroke="#4f8fc4"/></g>' + round(350, 268, 1, '#5fae5a') + round(414, 262, .7, '#8cc77c'),
+    front: cottage('#fffaf0', '#e8663c', '#3aa99b') },
+  spring: { name: ['Lente', 'Spring', 'Frühling', 'Printemps', 'Primavera'], icon: '🌷', face: 'flower', ink: '#17382c', accent: '#7a1832', light: true,
+    sky: ['#bce5f9', '#c8eaf5', '#d5efec', '#e6f5dd', '#eff7cf'], moon: ['#fff3b0', '#ffe07a', '#ffd053'], fall: 'petals', stars: false,
+    hills: ['#7dbb6c', '#9ccf86', '#b9e09f'], draw: ['flowers', 'butterfly', 'sun', 'bee', 'bird', 'rainbow', 'bike'],
+    land: round(350, 270, 1, '#f4a9bd') + round(420, 264, .7, '#f8c3cf') + round(860, 270, 1.1, '#f4a9bd'), front: cottage('#fffaf0', '#d95f43', '#3f7fa6') },
   night: { name: ['Sterrennacht', 'Starry night', 'Sternennacht', 'Nuit étoilée', 'Noche estrellada'], icon: '🌙', face: 'moon', ink: '#f1f4ff', accent: '#a9c8ff',
     sky: ['#05060f', '#0b1230', '#14214b', '#1f3163', '#2a3f74'], moon: ['#ffffff', '#e6ebf8', '#c6d0ea'], fall: 'none', stars: true,
     hills: ['#1d2f5c', '#152449', '#0d1834'], draw: ['moon', 'star', 'owl', 'bear', 'house', 'rocket', 'book'],
     land: pine(340, 264, 1.1, '#101d3f') + pine(420, 262, .7, '#101d3f') + pine(860, 262, 1, '#101d3f'), front: cottage('#33498c', '#0d1834', '#0d1834') },
-  spring: { name: ['Lente', 'Spring', 'Frühling', 'Printemps', 'Primavera'], icon: '🌷', face: 'flower', ink: '#17382c', accent: '#7a1832',
-    sky: ['#bce5f9', '#c8eaf5', '#d5efec', '#e6f5dd', '#eff7cf'], moon: ['#fff3b0', '#ffe07a', '#ffd053'], fall: 'petals', stars: false,
-    hills: ['#7dbb6c', '#9ccf86', '#b9e09f'], draw: ['flowers', 'butterfly', 'sun', 'bee', 'bird', 'rainbow', 'bike'],
-    land: round(350, 270, 1, '#f4a9bd') + round(420, 264, .7, '#f8c3cf') + round(860, 270, 1.1, '#f4a9bd'), front: cottage('#fffaf0', '#d95f43', '#3f7fa6') },
   newyear: { name: ['Nieuwjaar', 'New Year', 'Neujahr', 'Nouvel An', 'Año Nuevo'], icon: '🎆', face: 'clock', ink: '#fff6e6', accent: '#ffd75e',
     sky: ['#07061a', '#140f3a', '#271a5c', '#3a2270', '#462a7c'], moon: ['#fffbe8', '#ffe9b0', '#ffd27a'], fall: 'confetti', stars: true,
     hills: ['#3b3580', '#28245f', '#17153d'], draw: ['fireworks', 'champagne', 'clock', 'star', 'music', 'rocket', 'heart'],
@@ -72,6 +96,14 @@ const TUNES = {
   christmas: { speed: 168, bar: 4, notes: 'E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:.5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 E5 D5 D5 E5 D5:2 G5:2 E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:.5 E5:4 F5 F5 F5:1.5 F5:.5 F5 E5 E5 E5:.5 E5:.5 G5 G5 F5 D5 C5:4', chords: 'C C C C F C G G C C C C F C G C' },
   // Jolly Old Saint Nicholas, around 1865
   sinterklaas: { speed: 138, bar: 4, notes: 'E5 E5 E5 E5 D5 D5 D5:2 C5 C5 C5 C5 E5:4 A4 A4 A4 A4 G4 G4 C5:2 D5 C5 D5 E5 D5:4 E5 E5 E5 E5 D5 D5 D5:2 C5 C5 C5 C5 E5:4 A4 A4 A4 A4 G4 G4 C5:2 D5 D5 E5 D5 C5:4', chords: 'C G a C F C G G C G a C F C G C' },
+  // Ah! vous dirai-je, maman (Twinkle, twinkle), French tune, 1761
+  baby: { speed: 112, bar: 2, notes: 'C5 C5 G5 G5 A5 A5 G5:2 F5 F5 E5 E5 D5 D5 C5:2 G5 G5 F5 F5 E5 E5 D5:2 G5 G5 F5 F5 E5 E5 D5:2 C5 C5 G5 G5 A5 A5 G5:2 F5 F5 E5 E5 D5 D5 C5:2', chords: 'C C F C F C G C C F C G C F C G C C F C F C G C' },
+  // Bridal Chorus, Richard Wagner, 1850
+  wedding: { speed: 84, bar: 2, notes: 'G4 C5:.75 C5:.25 C5:2 G4 D5:.75 B4:.25 C5:2 G4 C5:.75 F5:.25 F5 E5:.75 D5:.25 C5 B4:.75 C5:.25 D5:2 G4 C5:.75 C5:.25 C5:2 G4 D5:.75 B4:.25 C5:2 G4 C5:.75 E5:.25 G5 E5:.75 C5:.25 A4 D5:.75 E5:.25 C5:2', chords: 'C C G C C F C G C C G C C C F C' },
+  // For He's a Jolly Good Fellow (Malbrough), French tune, around 1709
+  graduation: { speed: 204, bar: 3, lead: 1, notes: 'C5 E5:2 E5 E5 D5 E5 F5:3 E5:2 E5 D5:2 D5 D5 C5 D5 E5:3 C5:2 D5 E5:2 E5 E5 D5 E5 F5:3 A5:2 A5 G5 G5 G5 F5:2 D5 C5:3 C5:2', chords: 'C C F C G G C C C C F F C G C C' },
+  // Morning Mood, from Peer Gynt, Edvard Grieg, 1875
+  getwell: { speed: 148, bar: 3, notes: 'G5 E5 D5 C5 D5 E5 G5 E5 D5 C5 D5:.5 E5:.5 D5:.5 E5:.5 G5 E5 G5 A5 E5 A5 G5 E5 D5 C5:3 G5 E5 D5 C5 D5 E5 G5 E5 D5 C5 D5:.5 E5:.5 D5:.5 E5:.5 G5 E5 G5 A5 E5 A5 G5 E5 D5 C5:3', chords: 'C C C C C a C C C a C a C a G C' },
   // Good Morning to All, Patty and Mildred Hill, 1893
   birthday: { speed: 116, bar: 3, lead: 1, notes: 'G4:.75 G4:.25 A4 G4 C5 B4:2 G4:.75 G4:.25 A4 G4 D5 C5:2 G4:.75 G4:.25 G5 E5 C5 B4 A4 F5:.75 F5:.25 E5 C5 D5 C5:3', chords: 'C G G C C F C C' },
   // Canon, Johann Pachelbel, around 1690
@@ -135,7 +167,7 @@ function spot(line, lang) {
   return found;
 }
 // In a poem for somebody who died no cake or fireworks turn up by themselves. Somebody who wants them can still pick them.
-const LOUD = ['cake', 'balloons', 'champagne', 'fireworks', 'present', 'burger', 'fries', 'pizza', 'lollipop', 'candycane', 'trophy', 'coins', 'game', 'skate', 'unicorn'];
+const LOUD = ['plaster', 'beer', 'ghost', 'pumpkin', 'dino', 'cake', 'balloons', 'champagne', 'fireworks', 'present', 'burger', 'fries', 'pizza', 'lollipop', 'candycane', 'trophy', 'coins', 'game', 'skate', 'unicorn'];
 const fitting = (id, theme) => theme !== 'memory' || !LOUD.includes(id);
 // The unused drawing with the longest matching word, as long words say most. Otherwise the next one that suits the theme.
 function suggest(lines, theme, used, lang) {
@@ -218,10 +250,10 @@ ${verses}
 }
 
 function style(p) {
-  const t = THEMES[p.theme], light = p.theme === 'christmas' || p.theme === 'spring', f = FONTS[p.font], big = v => +(v * f.size).toFixed(3);
+  const t = THEMES[p.theme], f = FONTS[p.font], big = v => +(v * f.size).toFixed(3);
   return `:root{--ink:${t.ink};--accent:${t.accent};--ground:${t.hills[2]};--serif:Gedicht${p.font},${f.rest};--hand:Gedichthand,"Snell Roundhand","Segoe Script",cursive}
 *{box-sizing:border-box}
-html{background:${t.sky[0]};color-scheme:${p.theme === 'spring' ? 'light' : 'dark'};scroll-behavior:smooth}
+html{background:${t.sky[0]};color-scheme:${t.light ? 'light' : 'dark'};scroll-behavior:smooth}
 .preview{scrollbar-width:none}
 body{margin:0;overflow-x:hidden;color:var(--ink);font-family:var(--serif);font-weight:${f.text};background:linear-gradient(${t.sky[0]},${t.sky[1]} 30%,${t.sky[2]} 62%,${t.sky[3]} 86%,${t.sky[4]})}
 #air{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -251,7 +283,7 @@ button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:
 .long-name .name{font-size:clamp(1.6rem,7vw,3.6rem)}
 .land{margin:1rem -1.5rem 0}.land svg{height:clamp(13rem,35vw,86vh);overflow:hidden}
 /* Room for the round buttons, so they never lie on top of the last words. */
-.credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(5.25rem + env(safe-area-inset-bottom));text-wrap:balance;background:var(--ground);color:${light ? '#17382c' : t.ink};font-size:1.05rem}
+.credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(5.25rem + env(safe-area-inset-bottom));text-wrap:balance;background:var(--ground);color:${p.theme === 'christmas' ? '#17382c' : t.ink};font-size:1.05rem}
 .credit span{display:block}.credit a{display:inline-block;padding:.6rem .2rem;color:inherit;font-weight:700;text-underline-offset:.2em}
 .to{margin:.9rem 0 0;color:var(--accent);font:700 clamp(1.5rem,6.5vw,2.8rem)/1.3 var(--hand);overflow-wrap:anywhere}
 .top{position:absolute;top:calc(.6rem + env(safe-area-inset-top));right:1rem;padding:.7rem .4rem;color:inherit;font-size:1.05rem;text-underline-offset:.25em}
@@ -409,7 +441,7 @@ function start(still, ring) {
   }
 
   const sheet = document.getElementById('air'), pen = sheet.getContext('2d'), fall = sheet.dataset.fall, R = Math.random;
-  const colours = { snow: ['#ffffff'], cookies: ['#c98a4b', '#a8682f', '#dba263'], confetti: ['#ffd75e', '#ff7d9c', '#7fd0c4', '#8fb4ff', '#ffffff'], hearts: ['#ff8c9c', '#ffc4b3', '#e8566d'], petals: ['#f4a9bd', '#ffffff', '#f7c4d0'], lights: ['#ffe2a6', '#f5d595'] }[fall] || [];
+  const colours = { snow: ['#ffffff'], cookies: ['#c98a4b', '#a8682f', '#dba263'], confetti: ['#ffd75e', '#ff7d9c', '#7fd0c4', '#8fb4ff', '#ffffff'], hearts: ['#ff8c9c', '#ffc4b3', '#e8566d'], petals: ['#f4a9bd', '#ffffff', '#f7c4d0'], lights: ['#ffe2a6', '#f5d595'], feathers: ['#ffffff', '#9cc3ea', '#f3aebf'], bubbles: ['#4f9fcb', '#e0708c', '#3f9d72'] }[fall] || [];
   const mix = colours.length > 1 ? colours : ['#f6bd4f', '#ffffff', '#ff7d6b', '#7fd0c4'];
   const amount = !colours.length ? 0 : fall === 'snow' ? 110 : 46, small = innerWidth < 700;
   const stars = Array.from({ length: sheet.dataset.stars ? (amount ? 70 : 170) : 0 }, () => ({ x: R(), y: R(), r: .5 + R() * (amount ? 1.1 : 1.6), f: R() * 6.28 }));
@@ -434,16 +466,18 @@ function start(still, ring) {
     pen.fillStyle = '#fff4dc';
     for (const s of stars) { pen.globalAlpha = (.35 + .3 * Math.sin(now / 900 + s.f)) * (1 - far * (amount ? .8 : .4)) * clear(s.x * w, s.y * h); dot(s.x * w, s.y * h, s.r); }
     for (const v of flakes) {
-      if (!calm) v.y += v.r * (fall === 'lights' ? -9 : 17) * dt / h;
+      if (!calm) v.y += v.r * (fall === 'lights' || fall === 'bubbles' ? -9 : fall === 'feathers' ? 10 : 17) * dt / h;
       if (!calm && lean) v.x = (v.x + lean * v.r * .35 * dt / w + 1) % 1;
       if (v.y > 1.03) { v.y = -.03; v.x = R(); } else if (v.y < -.03) { v.y = 1.03; v.x = R(); }
       const x = v.x * w + Math.sin(now / 1600 + v.f) * 14, y = v.y * h;
       pen.fillStyle = v.c; pen.globalAlpha = Math.min(.9, .35 + v.r / 8) * clear(x, y);
       if (fall === 'snow') { dot(x, y, v.r); continue; }
       if (fall === 'lights') { pen.globalAlpha *= .22; dot(x, y, v.r * 4); pen.globalAlpha *= 4; dot(x, y, v.r); continue; }
-      pen.save(); pen.translate(x, y); pen.rotate(v.f + now / 1400 * (v.f > 3 ? 1 : -1));
+      if (fall === 'bubbles') { const b = 3 + v.r * 2.6; pen.strokeStyle = v.c; pen.lineWidth = 1.6; pen.beginPath(); pen.arc(x, y, b, 0, 6.28); pen.stroke(); pen.beginPath(); pen.arc(x, y, b * .6, 3.5, 4.4); pen.stroke(); continue; }
+      pen.save(); pen.translate(x, y); pen.rotate(fall === 'feathers' ? v.f + Math.sin(now / 1300 + v.f) * .7 : v.f + now / 1400 * (v.f > 3 ? 1 : -1));
       const s = 2.5 + v.r * 1.5;
       if (fall === 'confetti') pen.fillRect(-s / 2, -s, s, s * 2 * Math.abs(Math.cos(now / 500 + v.f)));
+      else if (fall === 'feathers') { pen.beginPath(); pen.moveTo(0, -s * 1.9); pen.quadraticCurveTo(s * 1.2, -s * .3, 0, s * 1.9); pen.quadraticCurveTo(-s * .9, 0, 0, -s * 1.9); pen.fill(); }
       else if (fall === 'petals') { pen.beginPath(); pen.ellipse(0, 0, s * .6, s * 1.2, 0, 0, 6.28); pen.fill(); }
       else if (fall === 'hearts') { pen.rotate(-v.f - now / 1400 * (v.f > 3 ? 1 : -1)); pen.beginPath(); pen.moveTo(0, s); pen.bezierCurveTo(-s * 2, -s * .4, -s * .7, -s * 1.6, 0, -s * .5); pen.bezierCurveTo(s * .7, -s * 1.6, s * 2, -s * .4, 0, s); pen.fill(); }
       else { pen.beginPath(); pen.ellipse(0, 0, s, s * .82, 0, 0, 6.28); pen.fill(); }

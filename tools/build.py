@@ -8,7 +8,7 @@ SITE = (sys.argv[1] if len(sys.argv) > 1 else 'https://aalsmeer.lol/').rstrip('/
 REPO = 'https://github.com/Vabian124/gedichten'
 CODES = ['nl', 'en', 'de', 'fr', 'es']
 LANGS = {c: json.loads((ROOT / 'lang' / f'{c}.json').read_text('utf-8')) for c in CODES}
-MOODS = ['christmas', 'sinterklaas', 'birthday', 'love', 'night', 'spring', 'newyear', 'memory']
+MOODS = ['christmas', 'sinterklaas', 'birthday', 'baby', 'wedding', 'love', 'graduation', 'getwell', 'spring', 'night', 'newyear', 'memory']
 e = html.escape
 data = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 stamp = lambda f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:8]
@@ -26,12 +26,12 @@ many = lambda s, k: re.findall(r"'([^']*)'", re.search(rf"\b{k}: \[([^\]]*)\]", 
 THEME = {}
 for m in MOODS:
     s = re.search(rf"\n  {m}: {{(.*?)\n(?:  \w+: {{|}};)", engine, re.S)[1]
-    THEME[m] = {k: many(s, k) for k in ('name', 'sky', 'moon', 'hills')} | {k: one(s, k) for k in ('ink', 'accent', 'face')}
+    THEME[m] = {k: many(s, k) for k in ('name', 'sky', 'moon', 'hills')} | {k: one(s, k) for k in ('ink', 'accent', 'face')} | {'light': 'light: true' in s}
 DRAW = {k: (b or '0 0 320 300', s) for k, b, s in re.findall(r"^  '?([\w-]+)'?: {(?:(?!^  '?[\w-]+'?: {).)*?(?:box: '([^']*)'(?:(?!^  '?[\w-]+'?: {).)*?)?svg: '(.*?)' }", drawn, re.M | re.S)}
 def drawing(name, n=0): return f'<svg viewBox="{DRAW[name][0]}" aria-hidden="true">{re.sub(r"\bID\b", f"d{n}{name}", DRAW[name][1])}</svg>'
 face = lambda m: f'<i class="moon" data-moon="{m}" aria-hidden="true"><svg viewBox="0 0 320 330"><use href="#face-{THEME[m]["face"]}"/></svg></i>'
 SPRITES = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + ''.join(f'<symbol id="face-{k}" viewBox="0 0 320 330" overflow="visible">{v}</symbol>' for k, v in FACE.items()) + '</defs></svg>'
-MOOD_CSS = ''.join(f'[data-mood={m}],[data-moon={m}]{{' + (f'color-scheme:{"light" if m == "spring" else "dark"};') + ''.join(f'--s{i}:{c};' for i, c in enumerate(t['sky'])) + ''.join(f'--m{i}:{c};' for i, c in enumerate(t['moon'])) + ''.join(f'--h{i}:{c};' for i, c in enumerate(t['hills'])) + f'--ink:{t["ink"]};--accent:{t["accent"]}}}' for m, t in THEME.items())
+MOOD_CSS = ''.join(f'[data-mood={m}],[data-moon={m}]{{' + (f'color-scheme:{"light" if t["light"] else "dark"};--on:{"#fff" if t["light"] else t["sky"][0]};') + ''.join(f'--s{i}:{c};' for i, c in enumerate(t['sky'])) + ''.join(f'--m{i}:{c};' for i, c in enumerate(t['moon'])) + ''.join(f'--h{i}:{c};' for i, c in enumerate(t['hills'])) + f'--ink:{t["ink"]};--accent:{t["accent"]}}}' for m, t in THEME.items())
 
 # Runs before the page is painted: which part is open, and which mood goes with the season or with the poem somebody is working on.
 BOOT = '''(r=>{r.classList.add('js');const h=location.hash.slice(1),v=h.split('-')[0];r.dataset.view=/=/.test(h)?'make':['make','ideas','rhymes','poems','help'].includes(v)?v:'start';r.dataset.step=v==='make'&&h.slice(5)||'occasion';
@@ -321,7 +321,7 @@ def occasion_page(lang, t, m):
 {top}
 <main id="main">
 <section class="hero short"><div class="sky" aria-hidden="true">{face(m)}</div>
-  <div class="pitch"><p class="crumb"><a href="{app}">{e(u['brand'])}</a></p><h1>{e(o['h1'])}</h1><p class="lead">{e(o['intro'])}</p><a class="button big" href="{app}#mood={m}">{e(u['go'])}</a></div>{HILLS}</section>
+  <div class="pitch"><p class="crumb"><a href="{app}">{e(u['brand'])}</a></p><h1>{e(o['h1'])}</h1><p class="lead">{e(o['intro'])}</p><a class="button big" href="{app}#mood={m}">{e(u['go'])}</a></div>{HILLS.replace('xMidYMax slice', 'none')}</section>
 <div class="wide split"><section><h2>{e(u['verses'])}</h2><ul class="couplets">{''.join(couplet(c, u, f'{app}#add={m}-{i}', f'{m}-{i}') for i, c in enumerate(t['lines'][m]))}</ul>
 <h2>{e(u['tips'])}</h2><ul class="tips">{''.join(f'<li>{e(x)}</li>' for x in o['tips'])}</ul></section>
 <aside><h2>{e(u['exampleHead'])}</h2><div class="phone"><iframe loading="lazy" src="{up}g/#{pack({**p, 'music': True}, lang)}" title="{e(p['title'])}"></iframe></div><a class="button" href="{app}#use={m}">{e(u['startWith'])}</a></aside></div>

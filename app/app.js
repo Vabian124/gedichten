@@ -173,7 +173,7 @@ reading(() => {
   const model = document.modelContext || navigator.modelContext; if (!model || !model.registerTool) return;
   const tool = t => Promise.resolve(model.registerTool(t)).catch(() => {});
   tool({ name: 'write_poem', description: 'Put a poem in the maker, so the person can look at it, change it and give it away. Two or four rhyming lines per verse, with an empty line between verses.',
-    inputSchema: { type: 'object', properties: { text: { type: 'string', description: 'The verses, separated by empty lines' }, title: { type: 'string' }, to: { type: 'string', description: 'Who it is for' }, from: { type: 'string' }, closing: { type: 'string' }, theme: { type: 'string', enum: ['christmas', 'sinterklaas', 'birthday', 'love', 'night', 'spring', 'newyear', 'memory'] } }, required: ['text'] },
+    inputSchema: { type: 'object', properties: { text: { type: 'string', description: 'The verses, separated by empty lines' }, title: { type: 'string' }, to: { type: 'string', description: 'Who it is for' }, from: { type: 'string' }, closing: { type: 'string' }, theme: { type: 'string', enum: ['christmas', 'sinterklaas', 'birthday', 'baby', 'wedding', 'love', 'graduation', 'getwell', 'spring', 'night', 'newyear', 'memory'] } }, required: ['text'] },
     execute: async a => { await command(new URLSearchParams(Object.entries(a).filter(x => typeof x[1] === 'string'))); return 'The poem is open in the maker.'; } });
   tool({ name: 'find_rhymes', description: 'Words that rhyme with a word, the most used first. Languages: nl, en, de, fr, es.', annotations: { readOnlyHint: true },
     inputSchema: { type: 'object', properties: { word: { type: 'string' }, language: { type: 'string', enum: ['nl', 'en', 'de', 'fr', 'es'] } }, required: ['word'] },

@@ -231,9 +231,25 @@
     "Alles Gute, {to}",
     "Alles Gute zum Geburtstag"
    ],
+   "baby": [
+    "Willkommen, {to}",
+    "Willkommen auf der Welt"
+   ],
+   "wedding": [
+    "Für {to}, zu eurem Tag",
+    "Ja, ich will"
+   ],
    "love": [
     "Für {to}, mit Liebe",
     "Für dich"
+   ],
+   "graduation": [
+    "Geschafft, {to}",
+    "Geschafft"
+   ],
+   "getwell": [
+    "Gute Besserung, {to}",
+    "Werd bald gesund"
    ],
    "night": [
     "Schlaf gut, {to}",
@@ -490,6 +506,64 @@
    "name": "uns allen"
   },
   {
+   "title": "Willkommen auf der Welt",
+   "theme": "baby",
+   "verses": [
+    {
+     "lines": [
+      "Der Storch kam geflogen in stiller Nacht",
+      "Und hat uns das schönste Geschenk gebracht"
+     ],
+     "drawing": "stork"
+    },
+    {
+     "lines": [
+      "Zehn Finger, zehn Zehen, das Haar wie ein Flaum",
+      "Wir schauen dich an und wir glauben es kaum"
+     ],
+     "drawing": "pram"
+    },
+    {
+     "lines": [
+      "Willkommen, du Kleines, die Welt ist noch groß",
+      "Doch heute reicht dir ein warmer Schoß"
+     ],
+     "drawing": "bear"
+    }
+   ],
+   "closing": "In Liebe,",
+   "name": "Oma und Opa"
+  },
+  {
+   "title": "Ja, ich will",
+   "theme": "wedding",
+   "verses": [
+    {
+     "lines": [
+      "Zwei Ringe im Kästchen, zwei Herzen im Takt",
+      "Heut habt ihr das Glück bei den Händen gepackt"
+     ],
+     "drawing": "rings"
+    },
+    {
+     "lines": [
+      "Der eine liebt Sonne, der andre den Schnee",
+      "Zu zweit passt das gut, wie Zitrone und Tee"
+     ],
+     "drawing": "heart"
+    },
+    {
+     "lines": [
+      "Nun hebt eure Gläser und tanzt bis um vier",
+      "Das Glück eures Lebens, das feiern wir hier"
+     ],
+     "drawing": "champagne"
+    }
+   ],
+   "closing": "Herzlichen Glückwunsch von",
+   "name": "uns allen"
+  },
+  {
    "title": "Für dich",
    "theme": "love",
    "verses": [
@@ -514,6 +588,64 @@
    ],
    "closing": "In Liebe,",
    "name": "dein Schatz"
+  },
+  {
+   "title": "Geschafft",
+   "theme": "graduation",
+   "verses": [
+    {
+     "lines": [
+      "Die Nachricht kam, erst warst du still",
+      "Dann hast du gejubelt, laut und schrill"
+     ],
+     "drawing": "gradcap"
+    },
+    {
+     "lines": [
+      "Die Bücher im Karton, der Sekt ist kalt",
+      "Nun tanzen wir, bis die Straße hallt"
+     ],
+     "drawing": "music"
+    },
+    {
+     "lines": [
+      "Du bist jetzt sehr klug, das steht schwarz auf weiß",
+      "Und hast dir die Pause verdient mit Fleiß"
+     ],
+     "drawing": "diploma"
+    }
+   ],
+   "closing": "Wir sind so stolz auf dich,",
+   "name": "deine Familie"
+  },
+  {
+   "title": "Werd bald gesund",
+   "theme": "getwell",
+   "verses": [
+    {
+     "lines": [
+      "Dein Bett ist ein Boot, deine Decke das Meer",
+      "Da schwimmt eine Tasse mit Tee hinterher"
+     ],
+     "drawing": "boat"
+    },
+    {
+     "lines": [
+      "Der Doktor sagt Ruhe, der Doktor weiß viel",
+      "Gesundwerden ist ja kein Wettlauf zum Ziel"
+     ],
+     "drawing": "doctor"
+    },
+    {
+     "lines": [
+      "Wir winken von hier und wir halten dir Platz",
+      "Komm wieder, wenn’s geht, du fehlst uns, Schatz"
+     ],
+     "drawing": "sun"
+    }
+   ],
+   "closing": "Gute Besserung von",
+   "name": "uns allen"
   },
   {
    "title": "Danke, Mama",
@@ -725,6 +857,58 @@
     "Und essen Kuchen um Mitternacht"
    ]
   ],
+  "baby": [
+   [
+    "Zehn kleine Zehen, ein Näschen dazu",
+    "Nun macht das ganze Haus kein Auge mehr zu"
+   ],
+   [
+    "Die Wiege steht bereit, das Licht ist sacht",
+    "Wir haben so lang schon an dich gedacht"
+   ],
+   [
+    "Der Storch flog leise übers Haus",
+    "Und packte dich ganz vorsichtig aus"
+   ],
+   [
+    "Der Papa strahlt, die Mama lacht",
+    "Du hast das Glück ins Haus gebracht"
+   ],
+   [
+    "So klein die Hand, so fest der Griff",
+    "Du bist der Kapitän auf unserm Schiff"
+   ],
+   [
+    "Schlaf, kleiner Mensch, und werde groß",
+    "Heut Abend noch auf Mamas Schoß"
+   ]
+  ],
+  "wedding": [
+   [
+    "Zwei Ringe, ein Kuss und ein leises Ja",
+    "Und alle, die euch lieb haben, sind da"
+   ],
+   [
+    "Die Blumen blühn, die Geige spielt sacht",
+    "An diesen Tag habt ihr lange gedacht"
+   ],
+   [
+    "Wer hätte das beim ersten Kaffee gedacht",
+    "Was so ein Nachmittag alles macht"
+   ],
+   [
+    "Die Torte ist hoch, das Kleid ist weiß",
+    "Und auf der Tanzfläche wird es heiß"
+   ],
+   [
+    "Bleibt lustig, bleibt zärtlich, bleibt Hand in Hand",
+    "Und baut eure Burgen nicht nur aus Sand"
+   ],
+   [
+    "Ein Haus, ein Hund, ein Garten, viel Zeit",
+    "Und höchstens fünf Minuten Streit"
+   ]
+  ],
   "love": [
    [
     "Mein Herz macht einen Purzelbaum",
@@ -749,6 +933,58 @@
    [
     "Und werd ich alt, und wirst du grau",
     "Ich lieb dich immer noch, genau"
+   ]
+  ],
+  "graduation": [
+   [
+    "Die Bücher sind zu, der Hut fliegt empor",
+    "So glücklich warst du noch nie zuvor"
+   ],
+   [
+    "Du hast gebüffelt, geschwitzt und gelacht",
+    "Und manche Stunde durchgemacht"
+   ],
+   [
+    "Ein Händedruck, ein Blatt Papier",
+    "Und eine Menge Stolz von mir"
+   ],
+   [
+    "Kein Wecker um sechs, keine Prüfung, kein Muss",
+    "Heut gibt es nur Torte und einen Kuss"
+   ],
+   [
+    "Wir haben es immer schon gewusst",
+    "Du kannst das, mit Köpfchen und mit Lust"
+   ],
+   [
+    "Die Welt ist groß, die Tür steht auf",
+    "Nun nimmt dein Leben seinen Lauf"
+   ]
+  ],
+  "getwell": [
+   [
+    "Die Suppe dampft, der Tee ist heiß",
+    "Ich drücke dich, nur etwas leis"
+   ],
+   [
+    "Bleib liegen, mach die Augen zu",
+    "Das Beste ist jetzt etwas Ruh"
+   ],
+   [
+    "Ein Pflaster, ein Kuss und ein Honigbrot",
+    "Dann ist die Nase bald nicht mehr rot"
+   ],
+   [
+    "Dein Stuhl steht leer, es ist zu still",
+    "Weil ohne dich keiner lachen will"
+   ],
+   [
+    "Kein Wecker, kein Müssen, kein Termin",
+    "Nur dieses Gedicht als Medizin"
+   ],
+   [
+    "Die Sonne schaut durchs Fenster rein",
+    "Bald wirst du wieder draußen sein"
    ]
   ],
   "night": [
@@ -881,6 +1117,30 @@
     "Pack es ein: Das Gedicht geht erst auf, wenn man auf die Schleife tippt."
    ]
   },
+  "baby": {
+   "slug": "gedicht-zur-geburt",
+   "title": "Gedicht zur Geburt schreiben, für Karte oder Besuch",
+   "desc": "Begrüße ein Baby mit einem eigenen Gedicht. Mit Storch, Reimhilfe und Versen für den Anfang. Für die Karte, das Geschenk oder den ersten Besuch.",
+   "h1": "Gedicht zur Geburt schreiben",
+   "intro": "Ein Neugeborenes kann noch nicht lesen, aber später schon. Schreib auf, wie der erste Tag war: das Wetter, der Name, wer geweint hat. Sonst weiß das bald niemand mehr.",
+   "tips": [
+    "Nimm den Namen hinein und such einen Reim darauf.",
+    "Mit der Form „Namensgedicht“ bekommt jeder Buchstabe eine eigene Zeile.",
+    "Druck es als Karte und leg es zum Geschenk."
+   ]
+  },
+  "wedding": {
+   "slug": "hochzeitsgedicht",
+   "title": "Hochzeitsgedicht schreiben, auch mit allen Gästen",
+   "desc": "Schreib ein Gedicht zur Hochzeit oder zum Hochzeitstag. Lass jeden Gast einen Vers schreiben und schenk es als Karte, Film oder QR-Code.",
+   "h1": "Hochzeitsgedicht schreiben",
+   "intro": "Eine Rede ist nach zehn Minuten vorbei, ein Gedicht hängt später an der Wand. Fang damit an, wie sich die beiden kennengelernt haben, und hör mit einem Wunsch auf.",
+   "tips": [
+    "Bitte ein paar Gäste um je einen Vers: „Zusammen schreiben“ macht daraus ein Gedicht.",
+    "Ein Scherz über einen von beiden ist erlaubt, wenn der andere mitlacht.",
+    "Setz den QR-Code auf die Menükarte."
+   ]
+  },
   "love": {
    "slug": "liebesgedicht",
    "title": "Liebesgedicht schreiben für den liebsten Menschen",
@@ -891,6 +1151,30 @@
     "Wähl eine Erinnerung und bleib dabei. Das berührt mehr als alles auf einmal.",
     "Lies es laut. Wenn du stolperst, ist die Zeile zu lang.",
     "Zur Hochzeit: Bitte ein paar Gäste um je eine Strophe."
+   ]
+  },
+  "graduation": {
+   "slug": "gedicht-zum-abschluss",
+   "title": "Gedicht zum Abschluss oder Abitur schreiben, gratis",
+   "desc": "Gratuliere zum Abitur, zur Prüfung, zum Führerschein oder Seepferdchen mit einem eigenen Gedicht. Mit Konfetti, Reimhilfe und fertigen Versen.",
+   "h1": "Gedicht zum Abschluss schreiben",
+   "intro": "Ein Zeugnis sagt, dass jemand etwas kann. Ein Gedicht erzählt, wie es war: die langen Nächte, das Fach, das nie klappte, das Gesicht bei der Nachricht.",
+   "tips": [
+    "Nenn das schwerste Fach, und dass es am Ende doch geklappt hat.",
+    "Passt auch zum Führerschein, zum Seepferdchen oder zur neuen Stelle.",
+    "Roll die Karte zusammen und binde ein Band darum: fast ein zweites Zeugnis."
+   ]
+  },
+  "getwell": {
+   "slug": "gute-besserung-gedicht",
+   "title": "Gute-Besserung-Gedicht schreiben und verschicken",
+   "desc": "Schick jemandem, der krank ist, ein eigenes Gedicht. Lustig oder ruhig, mit Reimhilfe und Versen für den Anfang. Vorlesen lassen geht auch.",
+   "h1": "Gedicht zur guten Besserung",
+   "intro": "Wer krank ist, muss nicht antworten. Schreib kurz, mach einen Scherz, und sag, was ihr zusammen macht, wenn es wieder geht.",
+   "tips": [
+    "Stell keine Fragen. Ein Gedicht braucht keine Antwort.",
+    "Dauert es länger, schick jede Woche einen neuen Vers.",
+    "Weise auf „Vorlesen“ hin: Zuhören geht oft leichter als Lesen."
    ]
   },
   "spring": {

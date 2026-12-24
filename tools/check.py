@@ -18,7 +18,7 @@ class Files(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
 if len(sys.argv) == 1:
     sys.exit(max(subprocess.call([sys.executable, __file__, x, 'chromium', *more]) for x, *more in [['unit'], ['use'], ['safe'], ['together'], ['forms'], ['voice'], ['offline'], ['plain'], ['contrast'], ['pages'], ['size', 'maak,de', '320x640,390x844,1440x900']]))
-part, eng = sys.argv[1], sys.argv[2]
+part, eng, *more = sys.argv[1:]
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Files, directory=ROOT)); srv.handle_error = lambda *a: None; threading.Thread(target=srv.serve_forever, daemon=True).start()
 B = f'http://localhost:{srv.server_address[1]}/'; bad = []; count = 0
 def ok(name, good, extra=''):
@@ -99,10 +99,10 @@ with sync_playwright() as p:
         for w, h in [(320, 640), (1440, 900)]:
             g.set_viewport_size({'width': w, 'height': h})
             for u in dict.fromkeys(links):
-                g.goto(u); g.wait_for_timeout(60); x = g.evaluate(LAY); ok(f'{u[len(B) - 1:]} {w}', not x, x); n, x = g.evaluate(CON); ok(f'{u[len(B) - 1:]} contrast', n > 10 and not x, x)
+                g.goto(u); g.wait_for_timeout(60); x = g.evaluate(LAY); ok(f'{u[len(B) - 1:]} {w}', not x, x); n, x = g.evaluate(CON); ok(f'{u[len(B) - 1:]} contrast', n > 10 and not x, x); x = g.evaluate("(document.querySelector('.hero .lead')?.getBoundingClientRect().bottom||0)-(document.querySelector('.hero .hills path')?.getBoundingClientRect().top||9999)"); ok(f'{u[len(B) - 1:]} {w} text above the hills', x <= 0, x)
         ok('errors', not g.errs, g.errs); print(len(set(links)), 'pages')
     if part == 'contrast':
-        for m in ['christmas', 'sinterklaas', 'birthday', 'love', 'night', 'spring', 'newyear', 'memory']:
+        for m in more[0].split(',') if more else ['christmas', 'sinterklaas', 'birthday', 'baby', 'wedding', 'love', 'graduation', 'getwell', 'spring', 'night', 'newyear', 'memory']:
             g = page(1440, 900); g.goto(B + 'maak/#' + POEM + '&theme=' + m); until(g, "document.documentElement.dataset.step==='write'")
             for v in VIEWS: goto(g, v); n, x = g.evaluate(CON); ok(f'{m} {v} contrast', n > 5 and not x, x)
             goto(g, 'make-write'); g.evaluate(MORE)

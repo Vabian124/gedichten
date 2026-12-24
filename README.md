@@ -16,7 +16,7 @@ Turn a poem into a page that moves: every verse gets its own screen, its own dra
 - **Rhymes while you write**, from rhyming dictionaries in five languages that look at sound and not at spelling. It counts syllables too, and offers a first line when you're stuck.
 - **Together.** Send a writing link around. Everybody adds a verse and sends their own link back, and the maker puts the verses in the right poem, with the names underneath. No server is needed for it: everything is in the links.
 - **Other forms:** a poem from the letters of a name, a haiku, a limerick or an *elfje* (eleven words). It counts words or syllables with you and knows which lines should rhyme.
-- **Drawings and mood come from your words.** Write "dog" and there sits a dog, write "birthday" and it turns into a party. There are 80 drawings and 8 moods, and you can use any emoji.
+- **Drawings and mood come from your words.** Write "dog" and there sits a dog, write "birthday" and it turns into a party. There are 104 drawings and 12 moods, and you can use any emoji.
 - **Tidies up:** capitals, quotes, dashes and smileys. Each can be switched off, and your own text stays as you typed it.
 - **Keeps all your poems** in your own browser, without a save button.
 
@@ -69,7 +69,7 @@ Put a file in `poems/` and it has its own short address: `poems/birthday.json` i
 | Field | What to fill in |
 | --- | --- |
 | `title` | Shown on the first screen. Without it, that says “a poem”. |
-| `theme` | `christmas`, `sinterklaas`, `birthday`, `love`, `night`, `spring`, `newyear` or `memory` |
+| `theme` | `christmas`, `sinterklaas`, `birthday`, `baby`, `wedding`, `love`, `graduation`, `getwell`, `spring`, `night`, `newyear` or `memory` |
 | `lang` | `nl`, `en`, `de`, `fr` or `es`, for the buttons, the voice and the drawings |
 | `verses` | Each verse is one screen, with its `lines` |
 | `by` | Who wrote this verse. Shown when a poem has more than one writer. |

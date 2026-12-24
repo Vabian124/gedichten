@@ -78,8 +78,13 @@ const OCCASION = [
   ['newyear', /nieuwjaar|nieuw jaar|oud en nieuw|jaarwisseling|new year|neujahr|neues jahr|silvester|bonne année|nouvel an|nouvelle année|año nuevo|nochevieja/],
   ['sinterklaas', /sint(?!\p{L})|sinterklaas|pepernoot|pepernoten|stoomboot|mijter|schimmel|saint nicholas|nikolaus|saint[ -]nicolas|san nicolás/u],
   ['christmas', /kerst|rendier|santa|christmas|xmas|reindeer|weihnacht|christkind|rentier|noël|navidad|reyes magos/],
+  ['wedding', /bruiloft|(?:^|\P{L})bruid|trouwdag|trouwjurk|trouwen(?!s)|getrouwd|huwelijk|jawoord|wedding|newlywed|(?:^|\P{L})(?:bride|groom)(?!\p{L})|hochzeit|(?:^|\P{L})(?:braut|bräut)|eheleute|mariage|mariés|épousailles|(?:^|\P{L})bodas?(?!\p{L})|recién casad/u],
+  ['graduation', /geslaagd|diploma|afgestudeerd|eindexamen|graduat|passed (?:your|the|his|her|my) |abitur|prüfung bestanden|geschafft|diplôme|ton bac(?!\p{L})|graduaci|graduad/u],
+  ['getwell', /beterschap|word (?:maar |weer )?(?:gauw|snel|vlug) (?:weer )?beter|ziekenhuis|pleister|get well|feel better|hospital(?!i)|gute besserung|(?:bald|schnell) (?:wieder )?gesund|krankenhaus|rétabliss|remets-toi|guéris|hôpital|mejórate|recupérate|te mejores/],
+  ['baby', /ooievaar|geboorte|pasgeboren|beschuit met muisjes|wiegje|newborn|new baby|baby (?:boy|girl)|stork|neugeboren|(?:zur|der|deiner) geburt(?!s)|storch|(?:^|\P{L})wiege(?!\p{L})|nouveau-né|naissance|cigogne|berceau|recién nacid|cigüeña|nacimiento/u],
   ['birthday', /jarig|verjaardag|gefeliciteerd|hoera|birthday|geburtstag|alles gute|glückwunsch|anniversaire|cumpleaños|felicidades/],
-  ['love', /liefste|verliefd|valentijn|hou van|houd van|bruiloft|bruid|valentine|love you|in love|wedding|liebe dich|verliebt|valentinstag|hochzeit|je t'aime|je t’aime|amoureu|mariage|saint-valentin|te quiero|te amo|enamorad|boda/],
+  ['love', /liefste|verliefd|valentijn|hou van|houd van|valentine|love you|in love|liebe dich|verliebt|valentinstag|je t'aime|je t’aime|amoureu|saint-valentin|te quiero|te amo|enamorad/],
   ['night', /droom|dromen|slaap|slapen|welterusten|sterren|dream|sleep|good ?night|lullaby|stars|schlaf|gute nacht|träum|sterne|bonne nuit|dors |rêve|étoiles|buenas noches|duerm|sueñ|estrellas/],
-  ['spring', /lente|bloem|tuin|moeder|mama|bedankt|zomer|vakantie|spring|flower|garden|mother|summer|thank|frühling|blume|garten|mutter|danke|sommer|printemps|fleur|jardin|maman|merci|été|primavera|flor|mamá|gracias|verano/]];
+  ['spring', /lente|bloem|tuin|moeder|mama|bedankt|zomer|vakantie|spring|flower|garden|mother|summer|thank|frühling|blume|garten|mutter|danke|sommer|printemps|fleur|jardin|maman|merci|été|primavera|flor|mamá|gracias|verano/],
+  ['baby', /(?:^|\P{L})(?:baby|bébé|bebé)(?!\p{L})/u]];
 const moodOf = text => { const t = text.toLowerCase(), o = OCCASION.find(o => o[1].test(t)); return o ? o[0] : ''; };

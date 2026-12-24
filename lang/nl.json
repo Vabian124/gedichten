@@ -231,9 +231,25 @@
     "Hoera, {to} is jarig",
     "Hoera, je bent jarig"
    ],
+   "baby": [
+    "Welkom, {to}",
+    "Welkom op de wereld"
+   ],
+   "wedding": [
+    "Voor {to}, op jullie dag",
+    "Ja, ik wil"
+   ],
    "love": [
     "Lieve {to}",
     "Voor jou"
+   ],
+   "graduation": [
+    "Geslaagd, {to}",
+    "Geslaagd"
+   ],
+   "getwell": [
+    "Beterschap, {to}",
+    "Word maar gauw beter"
    ],
    "night": [
     "Slaap lekker, {to}",
@@ -516,6 +532,64 @@
    "name": "ons allemaal"
   },
   {
+   "title": "Welkom op de wereld",
+   "theme": "baby",
+   "verses": [
+    {
+     "lines": [
+      "De ooievaar klopte vannacht op de ruit",
+      "En pakte heel zachtjes zijn pakketje uit"
+     ],
+     "drawing": "stork"
+    },
+    {
+     "lines": [
+      "Tien vingers, tien teentjes, een plukje haar",
+      "Je bent nog zo nieuw, maar je bent er, en klaar"
+     ],
+     "drawing": "pram"
+    },
+    {
+     "lines": [
+      "Dus welkom, klein mensje, de wereld is groot",
+      "Maar je past nog precies op je moeders schoot"
+     ],
+     "drawing": "bear"
+    }
+   ],
+   "closing": "Veel liefs van",
+   "name": "opa en oma"
+  },
+  {
+   "title": "Ja, ik wil",
+   "theme": "wedding",
+   "verses": [
+    {
+     "lines": [
+      "Twee ringen in een doosje, een zenuwachtig hart",
+      "Zo maken jullie samen vandaag een nieuwe start"
+     ],
+     "drawing": "rings"
+    },
+    {
+     "lines": [
+      "De een houdt van warmte, de ander van wind",
+      "Zo mooi dat je elkaar toch altijd weer vindt"
+     ],
+     "drawing": "heart"
+    },
+    {
+     "lines": [
+      "Dus hef nu het glas en dans tot het licht",
+      "Wij geven jullie dit gedicht"
+     ],
+     "drawing": "champagne"
+    }
+   ],
+   "closing": "Gefeliciteerd van",
+   "name": "ons allemaal"
+  },
+  {
    "title": "Voor jou",
    "theme": "love",
    "verses": [
@@ -540,6 +614,64 @@
    ],
    "closing": "Ik hou van je,",
    "name": "ik"
+  },
+  {
+   "title": "Geslaagd",
+   "theme": "graduation",
+   "verses": [
+    {
+     "lines": [
+      "De telefoon ging en je werd eerst heel bleek",
+      "Toen gilde je zo dat de hele straat keek"
+     ],
+     "drawing": "gradcap"
+    },
+    {
+     "lines": [
+      "De boeken in een doos, de vlag in de top",
+      "Drink iets, dans iets, en eet alles op"
+     ],
+     "drawing": "music"
+    },
+    {
+     "lines": [
+      "Je bent nu heel wijs, met papier als bewijs",
+      "En mag eerst een poosje gewoon op reis"
+     ],
+     "drawing": "diploma"
+    }
+   ],
+   "closing": "Wat zijn we trots,",
+   "name": "je familie"
+  },
+  {
+   "title": "Word maar gauw beter",
+   "theme": "getwell",
+   "verses": [
+    {
+     "lines": [
+      "Je bed is je boot en je deken de zee",
+      "Er drijft een kop thee met een koekje mee"
+     ],
+     "drawing": "boat"
+    },
+    {
+     "lines": [
+      "De dokter zegt rust, en de dokter weet veel",
+      "Dus slaap maar, met honing in je keel"
+     ],
+     "drawing": "doctor"
+    },
+    {
+     "lines": [
+      "Wij zwaaien van ver en bewaren je plek",
+      "Word rustig weer beter, en dan weer gek"
+     ],
+     "drawing": "sun"
+    }
+   ],
+   "closing": "Sterkte en een dikke kus van",
+   "name": "ons"
   },
   {
    "title": "Bedankt, lieve mama",
@@ -725,6 +857,58 @@
     "Vandaag maakt iedereen geluid"
    ]
   ],
+  "baby": [
+   [
+    "Tien kleine teentjes, een neusje, een zucht",
+    "De ooievaar kwam voor jou door de lucht"
+   ],
+   [
+    "De wieg staat klaar, het licht is zacht",
+    "We hebben heel lang op je gewacht"
+   ],
+   [
+    "Beschuit met muisjes op een bord",
+    "Omdat ons huis nu voller wordt"
+   ],
+   [
+    "Je vader kijkt trots, je moeder kijkt moe",
+    "En jij doet tevreden je oogjes weer toe"
+   ],
+   [
+    "Een speen, een luier, een slaapliedje erbij",
+    "En iedereen in huis is blij"
+   ],
+   [
+    "Slaap maar, kleintje, en groei maar groot",
+    "Vanavond nog op mama’s schoot"
+   ]
+  ],
+  "wedding": [
+   [
+    "Twee ringen, een ja en een zoen op de trap",
+    "De liefde begint met een heel kleine stap"
+   ],
+   [
+    "De bloemen staan klaar, de muziek speelt zacht",
+    "Hier hebben jullie op gewacht"
+   ],
+   [
+    "Wie had dat gedacht, op die allereerste dag",
+    "Dat het zou leiden tot een ja en een lach"
+   ],
+   [
+    "De taart is hoog, de jurk is wit",
+    "Geen mens die straks nog rustig zit"
+   ],
+   [
+    "Blijf praten, blijf lachen, blijf hand in hand",
+    "Al is er soms een taart verbrand"
+   ],
+   [
+    "Een huis, een hond, een zee van tijd",
+    "En nooit meer dan vijf minuten spijt"
+   ]
+  ],
   "love": [
    [
     "Mijn hart slaat op hol, keer op keer",
@@ -749,6 +933,58 @@
    [
     "Een roos is rood, een brief van papier",
     "Maar het mooiste dat ik heb, zit hier"
+   ]
+  ],
+  "graduation": [
+   [
+    "De vlag hangt uit, de tas hangt erbij",
+    "Geen boek meer open, je bent vrij"
+   ],
+   [
+    "Je hebt gezwoegd, gezucht, geleerd",
+    "Nu ben je klaar, gefeliciteerd"
+   ],
+   [
+    "Een hand, een handtekening, een papier",
+    "En daarna taart en veel plezier"
+   ],
+   [
+    "Geen sommen, geen toetsen, geen wekker om zeven",
+    "Nu begint het gewone leven"
+   ],
+   [
+    "We wisten het wel, je kon het best",
+    "Al deed je soms pas ’s nachts de rest"
+   ],
+   [
+    "De wereld ligt open, de deur op een kier",
+    "Ga maar, en kom ook nog af en toe hier"
+   ]
+  ],
+  "getwell": [
+   [
+    "De soep staat klaar, de thee is warm",
+    "En ik geef je van ver een arm"
+   ],
+   [
+    "Blijf lekker liggen, doe het zacht",
+    "De wereld is er nog, die wacht"
+   ],
+   [
+    "Een pleister, een kus en een zak vol drop",
+    "Dan knap je vast heel snel weer op"
+   ],
+   [
+    "Je stoel aan de tafel staat eenzaam en leeg",
+    "We missen de grapjes die iedereen kreeg"
+   ],
+   [
+    "Geen haast, geen moeten, geen wekker, geen plicht",
+    "Alleen een deken en dit gedicht"
+   ],
+   [
+    "De zon schijnt alvast een beetje voor jou",
+    "Kom maar naar buiten, maar niet te gauw"
    ]
   ],
   "night": [
@@ -893,6 +1129,30 @@
     "Pak het in: het gedicht gaat pas open als de jarige op de strik tikt."
    ]
   },
+  "baby": {
+   "slug": "geboortegedicht",
+   "title": "Geboortegedicht maken voor een baby, gratis",
+   "desc": "Maak een gedicht voor een geboorte of kraambezoek. Met ooievaar, rijmhulp en verzen om mee te beginnen. Leuk op een kaartje of bij een cadeau.",
+   "h1": "Geboortegedicht maken",
+   "intro": "Een pasgeboren baby leest nog niet, maar later wel. Schrijf op hoe de eerste dag was: het weer, de naam, wie er huilde. Dat weet straks niemand meer, behalve jouw gedicht.",
+   "tips": [
+    "Zet de naam erin, en laat iets op die naam rijmen.",
+    "Kies de vorm “Naamgedicht”, dan krijgt elke letter van de naam een eigen regel.",
+    "Print het als kaartje en stop het bij het kraamcadeau."
+   ]
+  },
+  "wedding": {
+   "slug": "bruiloftsgedicht",
+   "title": "Bruiloftsgedicht of huwelijksgedicht maken, gratis",
+   "desc": "Maak een gedicht voor een bruiloft of jubileum. Laat alle gasten een vers meeschrijven, en geef het als kaart, filmpje of QR-code op tafel.",
+   "h1": "Bruiloftsgedicht maken",
+   "intro": "Een speech is na tien minuten voorbij, een gedicht hangt later aan de muur. Begin met hoe ze elkaar leerden kennen, en eindig met wat je ze gunt.",
+   "tips": [
+    "Vraag een paar gasten om elk een vers: met “Samen schrijven” komt alles in één gedicht.",
+    "Een grapje over een van de twee mag, als de ander er ook om lacht.",
+    "Zet de QR-code op de menukaart."
+   ]
+  },
   "love": {
    "slug": "liefdesgedicht",
    "title": "Liefdesgedicht maken voor je liefste, gratis",
@@ -903,6 +1163,30 @@
     "Kies één herinnering en blijf daarbij, dat raakt meer dan alles tegelijk.",
     "Lees het hardop. Struikel je, dan is de regel te lang.",
     "Voor een bruiloft: vraag een paar gasten om elk één vers te maken."
+   ]
+  },
+  "graduation": {
+   "slug": "gedicht-geslaagd",
+   "title": "Gedicht voor een geslaagde: examen of diploma",
+   "desc": "Feliciteer iemand met een diploma, zwemdiploma of rijbewijs met een eigen gedicht. Met confetti, rijmhulp en verzen om mee te beginnen.",
+   "h1": "Gedicht voor een geslaagde",
+   "intro": "Een diploma zegt dat iemand iets kan. Een gedicht zegt hoe het ging: de avonden met koffie, het vak dat nooit lukte, het gezicht aan de telefoon.",
+   "tips": [
+    "Noem het vak dat het moeilijkst was, en dat het toch gelukt is.",
+    "Ook leuk voor een zwemdiploma, een rijbewijs of een nieuwe baan.",
+    "Rol de kaart op met een lintje eromheen: net een tweede diploma."
+   ]
+  },
+  "getwell": {
+   "slug": "beterschapsgedicht",
+   "title": "Beterschapsgedicht maken en versturen, gratis",
+   "desc": "Stuur iemand die ziek is een eigen gedicht. Vrolijk of rustig, met rijmhulp en verzen om mee te beginnen. Laten voorlezen kan ook.",
+   "h1": "Beterschapsgedicht maken",
+   "intro": "Wie ziek is, hoeft niets terug te sturen. Schrijf kort, maak één grapje, en zeg wat jullie samen gaan doen als het weer kan.",
+   "tips": [
+    "Stel geen vragen. Een gedicht hoeft geen antwoord.",
+    "Duurt het lang, stuur dan elke week één nieuw vers.",
+    "Wijs op de knop “Lees voor”: luisteren lukt vaak beter dan lezen."
    ]
   },
   "spring": {

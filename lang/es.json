@@ -231,9 +231,25 @@
     "Feliz cumpleaños, {to}",
     "Feliz cumpleaños"
    ],
+   "baby": [
+    "Hola, {to}",
+    "Hola, mundo"
+   ],
+   "wedding": [
+    "Para {to}, en su gran día",
+    "Sí, quiero"
+   ],
    "love": [
     "Para {to}, con amor",
     "Para ti"
+   ],
+   "graduation": [
+    "Enhorabuena, {to}",
+    "Lo lograste"
+   ],
+   "getwell": [
+    "Mejórate pronto, {to}",
+    "Mejórate pronto"
    ],
    "night": [
     "Dulces sueños, {to}",
@@ -490,6 +506,64 @@
    "name": "todos nosotros"
   },
   {
+   "title": "Hola, mundo",
+   "theme": "baby",
+   "verses": [
+    {
+     "lines": [
+      "La cigüeña llamó al cristal",
+      "Con un regalo muy especial"
+     ],
+     "drawing": "stork"
+    },
+    {
+     "lines": [
+      "Diez deditos, un gran bostezo",
+      "Y todos quieren darte un beso"
+     ],
+     "drawing": "pram"
+    },
+    {
+     "lines": [
+      "El mundo es grande, ya lo verás",
+      "Pero en estos brazos cabes, y más"
+     ],
+     "drawing": "bear"
+    }
+   ],
+   "closing": "Con todo nuestro amor,",
+   "name": "los abuelos"
+  },
+  {
+   "title": "Sí, quiero",
+   "theme": "wedding",
+   "verses": [
+    {
+     "lines": [
+      "Dos anillos en una cajita",
+      "Y una fecha ya por fin escrita"
+     ],
+     "drawing": "rings"
+    },
+    {
+     "lines": [
+      "A uno le gusta el sol, al otro la nieve",
+      "Y juntos no importa si truena o llueve"
+     ],
+     "drawing": "heart"
+    },
+    {
+     "lines": [
+      "Levantemos las copas, que empiece el baile",
+      "Que no se quede sentado nadie"
+     ],
+     "drawing": "champagne"
+    }
+   ],
+   "closing": "Muchas felicidades de",
+   "name": "todos nosotros"
+  },
+  {
    "title": "Para ti",
    "theme": "love",
    "verses": [
@@ -514,6 +588,64 @@
    ],
    "closing": "Te quiero,",
    "name": "yo"
+  },
+  {
+   "title": "Lo lograste",
+   "theme": "graduation",
+   "verses": [
+    {
+     "lines": [
+      "Llegó la noticia y te quedaste sin voz",
+      "Luego gritaste como por dos"
+     ],
+     "drawing": "gradcap"
+    },
+    {
+     "lines": [
+      "Los libros en cajas, la música alta",
+      "Un buen baile es lo único que falta"
+     ],
+     "drawing": "music"
+    },
+    {
+     "lines": [
+      "Ya tienes el título, está bien escrito",
+      "Ahora descansa, aunque sea un ratito"
+     ],
+     "drawing": "diploma"
+    }
+   ],
+   "closing": "Con mucho orgullo,",
+   "name": "tu familia"
+  },
+  {
+   "title": "Mejórate pronto",
+   "theme": "getwell",
+   "verses": [
+    {
+     "lines": [
+      "Tu cama es un barco, tu manta es el mar",
+      "Y una taza de té te viene a buscar"
+     ],
+     "drawing": "boat"
+    },
+    {
+     "lines": [
+      "La doctora receta silencio y calor",
+      "Y un poco de sopa, que sienta mejor"
+     ],
+     "drawing": "doctor"
+    },
+    {
+     "lines": [
+      "Te mandamos abrazos desde aquí",
+      "Tu sitio se guarda, te espera a ti"
+     ],
+     "drawing": "sun"
+    }
+   ],
+   "closing": "Cuídate mucho,",
+   "name": "todos nosotros"
   },
   {
    "title": "Gracias, mamá",
@@ -725,6 +857,58 @@
     "Con mucho cariño fue envuelto y atado"
    ]
   ],
+  "baby": [
+   [
+    "Diez deditos, una nariz pequeña",
+    "Toda la casa contigo sueña"
+   ],
+   [
+    "La cigüeña vino volando",
+    "Y en casa te estábamos esperando"
+   ],
+   [
+    "Papá presume, mamá sonríe",
+    "Y hasta la abuela llora y se ríe"
+   ],
+   [
+    "Qué mano tan pequeñita",
+    "Qué carita tan bonita"
+   ],
+   [
+    "Duerme, mi vida, que ya es de noche",
+    "Mañana iremos de paseo en coche"
+   ],
+   [
+    "Acabas de llegar y ya eres el centro",
+    "De todos los abrazos que llevamos dentro"
+   ]
+  ],
+  "wedding": [
+   [
+    "Dos anillos, un beso, un sí",
+    "Y todos juntos celebrando aquí"
+   ],
+   [
+    "Las flores abiertas, la música suena",
+    "La vida en pareja será muy buena"
+   ],
+   [
+    "Quién lo diría aquel primer día",
+    "Que un café con leche tanto traería"
+   ],
+   [
+    "La tarta es alta, el vestido es blanco",
+    "Y el abuelo baila encima del banco"
+   ],
+   [
+    "De la mano siempre, en calma y tormenta",
+    "Que cuando hay amor, la lluvia no cuenta"
+   ],
+   [
+    "Una casa, un perro, mucho por delante",
+    "Y ganas de quererse a cada instante"
+   ]
+  ],
   "love": [
    [
     "Mi corazón echa a volar",
@@ -749,6 +933,58 @@
    [
     "No hay anillo ni hay flor",
     "Que diga todo mi amor"
+   ]
+  ],
+  "graduation": [
+   [
+    "Libros cerrados, birrete al viento",
+    "Qué gran día y qué gran momento"
+   ],
+   [
+    "Tanto estudiar, tanto café",
+    "Y al final llegaste de pie"
+   ],
+   [
+    "Un apretón de manos, un papel",
+    "Y un buen trozo de pastel"
+   ],
+   [
+    "Sin despertador y sin examen",
+    "Que los amigos ahora te llamen"
+   ],
+   [
+    "Nosotros siempre lo supimos",
+    "Por eso tanto te aplaudimos"
+   ],
+   [
+    "El mundo es grande, la puerta está abierta",
+    "Sal a buscarlo, la vida despierta"
+   ]
+  ],
+  "getwell": [
+   [
+    "La sopa humea, el té está listo",
+    "Más mimos que hoy nunca se han visto"
+   ],
+   [
+    "Quédate en cama, sin prisa ninguna",
+    "Que te cuiden el sol y la luna"
+   ],
+   [
+    "Una tirita, un beso, un poco de miel",
+    "Y un dibujo para ti en papel"
+   ],
+   [
+    "Tu silla vacía nos mira callada",
+    "Sin ti las bromas no valen nada"
+   ],
+   [
+    "Sin despertador, sin obligación",
+    "Solo una manta y esta canción"
+   ],
+   [
+    "El sol se asoma por tu ventana",
+    "A ver si sales, quizás mañana"
    ]
   ],
   "night": [
@@ -881,6 +1117,30 @@
     "Envuélvelo: el poema solo se abre al tocar el lazo."
    ]
   },
+  "baby": {
+   "slug": "poema-para-bebe",
+   "title": "Crear un poema de nacimiento para un bebé, gratis",
+   "desc": "Da la bienvenida a un recién nacido con tu propio poema. Con cigüeña, rimas y versos para empezar. Para una tarjeta o la primera visita.",
+   "h1": "Crear un poema de nacimiento",
+   "intro": "Un recién nacido aún no sabe leer, pero algún día sí. Cuenta cómo fue el primer día: el tiempo que hacía, el nombre, quién lloró. Nadie más lo recordará.",
+   "tips": [
+    "Pon el nombre en el poema y busca una rima.",
+    "Con la forma «Acróstico», cada letra del nombre tiene su propia línea.",
+    "Imprímelo como tarjeta y mételo en el regalo."
+   ]
+  },
+  "wedding": {
+   "slug": "poema-de-boda",
+   "title": "Crear un poema de boda con todos los invitados",
+   "desc": "Crea un poema para una boda o un aniversario. Cada invitado puede escribir una estrofa. Regálalo como tarjeta, vídeo o código QR en la mesa.",
+   "h1": "Crear un poema de boda",
+   "intro": "Un discurso dura diez minutos, un poema acaba en la pared. Empieza por cómo se conocieron y termina con lo que les deseas.",
+   "tips": [
+    "Pide una estrofa a varios invitados: «Escribir entre varios» las une en un solo poema.",
+    "Una broma sobre uno de los dos vale, si el otro también se ríe.",
+    "Pon el código QR en el menú."
+   ]
+  },
   "love": {
    "slug": "poema-de-amor",
    "title": "Poema de amor para tu persona favorita, gratis",
@@ -891,6 +1151,30 @@
     "Elige un recuerdo y quédate con él. Llega más que contarlo todo.",
     "Léelo en voz alta. Si tropiezas, la línea es demasiado larga.",
     "Para una boda: pide una estrofa a algunos invitados."
+   ]
+  },
+  "graduation": {
+   "slug": "poema-de-graduacion",
+   "title": "Crear un poema de graduación, divertido o tierno",
+   "desc": "Felicita a alguien por su título, su examen o su carné de conducir con tu propio poema. Con confeti, rimas y versos para empezar.",
+   "h1": "Crear un poema de graduación",
+   "intro": "Un título dice que alguien puede. Un poema cuenta cómo fue: las noches con café, la asignatura imposible, la cara al ver la nota.",
+   "tips": [
+    "Nombra la asignatura más difícil, y di que al final salió.",
+    "También sirve para el carné de conducir, un curso de natación o un trabajo nuevo.",
+    "Enrolla la tarjeta y ponle una cinta: parece otro diploma."
+   ]
+  },
+  "getwell": {
+   "slug": "poema-mejorate-pronto",
+   "title": "Crear un poema de «mejórate pronto», gratis",
+   "desc": "Envía tu propio poema a alguien que está enfermo. Alegre o tranquilo, con rimas y versos para empezar. También se puede escuchar en voz alta.",
+   "h1": "Crear un poema de recuperación",
+   "intro": "Quien está enfermo no tiene que contestar. Escribe poco, haz una broma y cuenta un plan para cuando todo pase.",
+   "tips": [
+    "No hagas preguntas. Un poema no necesita respuesta.",
+    "Si va para largo, manda una estrofa nueva cada semana.",
+    "Háblale del botón «Leer en voz alta»: escuchar cansa menos que leer."
    ]
   },
   "spring": {

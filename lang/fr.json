@@ -231,9 +231,25 @@
     "Joyeux anniversaire, {to}",
     "Joyeux anniversaire"
    ],
+   "baby": [
+    "Bienvenue, {to}",
+    "Bienvenue au monde"
+   ],
+   "wedding": [
+    "Pour {to}, en ce grand jour",
+    "Oui, je le veux"
+   ],
    "love": [
     "Pour {to}, avec amour",
     "Pour toi"
+   ],
+   "graduation": [
+    "Bravo, {to}",
+    "Tu as réussi"
+   ],
+   "getwell": [
+    "Remets-toi vite, {to}",
+    "Remets-toi vite"
    ],
    "night": [
     "Dors bien, {to}",
@@ -490,6 +506,64 @@
    "name": "nous tous"
   },
   {
+   "title": "Bienvenue au monde",
+   "theme": "baby",
+   "verses": [
+    {
+     "lines": [
+      "La cigogne a volé toute la nuit",
+      "Pour te poser au creux du lit"
+     ],
+     "drawing": "stork"
+    },
+    {
+     "lines": [
+      "Dix petits orteils, un bâillement",
+      "Et nous fondons tous en te regardant"
+     ],
+     "drawing": "pram"
+    },
+    {
+     "lines": [
+      "Bienvenue à toi, le monde est grand",
+      "Mais il tient ce soir dans les bras de maman"
+     ],
+     "drawing": "bear"
+    }
+   ],
+   "closing": "Avec tout notre amour,",
+   "name": "Papi et Mamie"
+  },
+  {
+   "title": "Oui, je le veux",
+   "theme": "wedding",
+   "verses": [
+    {
+     "lines": [
+      "Deux anneaux dans une boîte, deux cœurs qui battent fort",
+      "Le plus beau des voyages commence à bon port"
+     ],
+     "drawing": "rings"
+    },
+    {
+     "lines": [
+      "L’un est en avance, l’autre en retard",
+      "Mais vous vous êtes trouvés, et ce n’est pas un hasard"
+     ],
+     "drawing": "heart"
+    },
+    {
+     "lines": [
+      "Levez donc vos verres, dansez jusqu’au jour",
+      "Nous vous souhaitons une vie pleine d’amour"
+     ],
+     "drawing": "champagne"
+    }
+   ],
+   "closing": "Toutes nos félicitations,",
+   "name": "vos amis"
+  },
+  {
    "title": "Pour toi",
    "theme": "love",
    "verses": [
@@ -514,6 +588,64 @@
    ],
    "closing": "Je t’aime,",
    "name": "moi"
+  },
+  {
+   "title": "Tu as réussi",
+   "theme": "graduation",
+   "verses": [
+    {
+     "lines": [
+      "Le message est arrivé, d’abord pas un mot",
+      "Puis un cri si fort qu’il a réveillé les oiseaux"
+     ],
+     "drawing": "gradcap"
+    },
+    {
+     "lines": [
+      "Les livres au placard, la musique à fond",
+      "Ce soir c’est la fête dans toute la maison"
+     ],
+     "drawing": "music"
+    },
+    {
+     "lines": [
+      "Tu as ton diplôme, c’est écrit noir sur blanc",
+      "Repose-toi bien, tu as tout ton temps"
+     ],
+     "drawing": "diploma"
+    }
+   ],
+   "closing": "Nous sommes si fiers de toi,",
+   "name": "ta famille"
+  },
+  {
+   "title": "Remets-toi vite",
+   "theme": "getwell",
+   "verses": [
+    {
+     "lines": [
+      "Ton lit est un bateau, ta couette est la mer",
+      "Une tasse de thé navigue derrière"
+     ],
+     "drawing": "boat"
+    },
+    {
+     "lines": [
+      "Le docteur dit repos, le docteur a raison",
+      "Alors ferme les yeux, écoute une chanson"
+     ],
+     "drawing": "doctor"
+    },
+    {
+     "lines": [
+      "Nous pensons à toi et gardons ta place",
+      "Reviens quand tu veux, on t’attend, on t’embrasse"
+     ],
+     "drawing": "sun"
+    }
+   ],
+   "closing": "Prends bien soin de toi,",
+   "name": "nous tous"
   },
   {
    "title": "Merci maman",
@@ -725,6 +857,58 @@
     "On a bien gardé le secret"
    ]
   ],
+  "baby": [
+   [
+    "Dix petits doigts, un nez tout rond",
+    "Toute la maison connaît ton nom"
+   ],
+   [
+    "Le berceau t’attend, la lune aussi",
+    "On t’attendait, et te voici"
+   ],
+   [
+    "La cigogne a frappé au carreau",
+    "Avec dans son bec un beau cadeau"
+   ],
+   [
+    "Papa est fier, maman sourit",
+    "Tu viens de changer toute leur vie"
+   ],
+   [
+    "Une main minuscule, un doigt serré",
+    "Et nous voilà tous à pleurer"
+   ],
+   [
+    "Dors, petit cœur, et grandis bien",
+    "On sera là demain matin"
+   ]
+  ],
+  "wedding": [
+   [
+    "Deux anneaux, un baiser, un oui",
+    "Et l’amour pour toute la vie"
+   ],
+   [
+    "Les fleurs sont là, la musique aussi",
+    "C’est le grand jour, vous avez dit oui"
+   ],
+   [
+    "Qui l’aurait cru, au premier regard",
+    "Que ce serait un si beau départ"
+   ],
+   [
+    "Le gâteau est haut, la robe est blanche",
+    "Et même tonton bouge les hanches"
+   ],
+   [
+    "Restez main dans la main, jour après jour",
+    "Avec un peu de sel et beaucoup d’amour"
+   ],
+   [
+    "Une maison, un chien, du temps devant vous",
+    "Et que le café soit toujours doux"
+   ]
+  ],
   "love": [
    [
     "Mon cœur fait un petit saut",
@@ -749,6 +933,58 @@
    [
     "Je t’écris ces mots tout doux",
     "Parce que je suis fou de nous"
+   ]
+  ],
+  "graduation": [
+   [
+    "Les livres fermés, le chapeau en l’air",
+    "Toute la famille est vraiment fière"
+   ],
+   [
+    "Tu as douté, tu as bûché",
+    "Et te voilà : tu as gagné"
+   ],
+   [
+    "Une poignée de main, un beau papier",
+    "Et un gâteau à partager"
+   ],
+   [
+    "Plus de réveil, plus d’examens",
+    "On dort jusqu’à midi demain"
+   ],
+   [
+    "Nous, on le savait depuis longtemps",
+    "Que tu avais tout ce talent"
+   ],
+   [
+    "Le monde est grand, la porte est ouverte",
+    "Pars tranquille à sa découverte"
+   ]
+  ],
+  "getwell": [
+   [
+    "La soupe est chaude, le thé aussi",
+    "Repose-toi bien dans ton lit"
+   ],
+   [
+    "Reste au chaud, prends tout ton temps",
+    "Le monde t’attend gentiment"
+   ],
+   [
+    "Un pansement, un bisou, du miel",
+    "Et bientôt un grand bout de ciel"
+   ],
+   [
+    "Ta chaise est vide et le silence est long",
+    "Reviens vite avec tes chansons"
+   ],
+   [
+    "Pas de réveil et pas de devoirs",
+    "Juste un poème et un câlin ce soir"
+   ],
+   [
+    "Le soleil passe te dire bonjour",
+    "Il t’attendra dans la cour"
    ]
   ],
   "night": [
@@ -881,6 +1117,30 @@
     "Emballe-le : le poème ne s’ouvre que si l’on touche le nœud."
    ]
   },
+  "baby": {
+   "slug": "poeme-naissance",
+   "title": "Créer un poème de naissance pour un bébé, gratuit",
+   "desc": "Accueille un nouveau-né avec ton propre poème. Avec une cigogne, des rimes et des vers pour commencer. Pour une carte ou la première visite.",
+   "h1": "Créer un poème de naissance",
+   "intro": "Un nouveau-né ne sait pas encore lire, mais un jour, si. Raconte le premier jour : le temps qu’il faisait, le prénom, qui a pleuré. Personne d’autre ne s’en souviendra.",
+   "tips": [
+    "Mets le prénom dans le poème et cherche une rime avec lui.",
+    "Avec la forme « Acrostiche », chaque lettre du prénom a sa propre ligne.",
+    "Imprime-le en carte et glisse-le dans le cadeau."
+   ]
+  },
+  "wedding": {
+   "slug": "poeme-mariage",
+   "title": "Créer un poème de mariage avec tous les invités",
+   "desc": "Écris un poème pour un mariage ou un anniversaire de mariage. Chaque invité peut ajouter un couplet. À offrir en carte, en film ou en QR code.",
+   "h1": "Créer un poème de mariage",
+   "intro": "Un discours dure dix minutes, un poème reste au mur. Commence par leur rencontre et termine par ce que tu leur souhaites.",
+   "tips": [
+    "Demande un couplet à quelques invités : « Écrire à plusieurs » en fait un seul poème.",
+    "Une blague sur l’un des deux, oui, si l’autre en rit aussi.",
+    "Mets le QR code sur le menu."
+   ]
+  },
   "love": {
    "slug": "poeme-d-amour",
    "title": "Poème d’amour à créer pour ton amour, gratuit",
@@ -891,6 +1151,30 @@
     "Choisis un seul souvenir et reste avec lui. Cela touche plus que tout à la fois.",
     "Lis-le à voix haute. Si tu trébuches, la ligne est trop longue.",
     "Pour un mariage : demande une strophe à quelques invités."
+   ]
+  },
+  "graduation": {
+   "slug": "poeme-diplome",
+   "title": "Créer un poème pour un diplôme ou un examen",
+   "desc": "Félicite quelqu’un pour son bac, son diplôme, son permis ou son nouveau travail avec ton propre poème. Avec confettis, rimes et vers tout prêts.",
+   "h1": "Créer un poème pour un diplôme",
+   "intro": "Un diplôme dit que quelqu’un a réussi. Un poème raconte comment : les nuits courtes, la matière impossible, la tête en lisant les résultats.",
+   "tips": [
+    "Cite la matière la plus difficile, et dis que c’est passé quand même.",
+    "Ça marche aussi pour le permis, un brevet de natation ou un nouveau travail.",
+    "Roule la carte et noue un ruban : on dirait un deuxième diplôme."
+   ]
+  },
+  "getwell": {
+   "slug": "poeme-bon-retablissement",
+   "title": "Créer un poème de bon rétablissement, gratuit",
+   "desc": "Envoie ton propre poème à quelqu’un de malade. Drôle ou doux, avec des rimes et des vers pour commencer. Il s’écoute aussi à voix haute.",
+   "h1": "Créer un poème de rétablissement",
+   "intro": "Quand on est malade, on n’a pas besoin de répondre. Écris court, fais une blague, et dis ce que vous ferez ensemble quand ça ira mieux.",
+   "tips": [
+    "Ne pose pas de questions. Un poème n’attend pas de réponse.",
+    "Si c’est long, envoie un nouveau couplet chaque semaine.",
+    "Parle du bouton « Lire à voix haute » : écouter est souvent plus facile que lire."
    ]
   },
   "spring": {

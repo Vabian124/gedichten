@@ -231,9 +231,25 @@
     "Happy birthday, {to}",
     "Happy birthday"
    ],
+   "baby": [
+    "Welcome, {to}",
+    "Welcome to the world"
+   ],
+   "wedding": [
+    "For {to}, on your day",
+    "I do"
+   ],
    "love": [
     "Dear {to}",
     "For you"
+   ],
+   "graduation": [
+    "You did it, {to}",
+    "You did it"
+   ],
+   "getwell": [
+    "Get well soon, {to}",
+    "Get well soon"
    ],
    "night": [
     "Sleep tight, {to}",
@@ -490,6 +506,64 @@
    "name": "all of us"
   },
   {
+   "title": "Welcome to the world",
+   "theme": "baby",
+   "verses": [
+    {
+     "lines": [
+      "The stork came tapping at the door",
+      "And left us one where there was none before"
+     ],
+     "drawing": "stork"
+    },
+    {
+     "lines": [
+      "Ten little fingers, a whisper of hair",
+      "You look like your grandad, asleep in his chair"
+     ],
+     "drawing": "pram"
+    },
+    {
+     "lines": [
+      "So welcome, small person, the world is wide",
+      "But there’s plenty of room here, tucked in at our side"
+     ],
+     "drawing": "bear"
+    }
+   ],
+   "closing": "With all our love,",
+   "name": "Grandma and Grandpa"
+  },
+  {
+   "title": "I do",
+   "theme": "wedding",
+   "verses": [
+    {
+     "lines": [
+      "Two rings in a box and two hearts beating fast",
+      "The day you’ve been waiting for, here at last"
+     ],
+     "drawing": "rings"
+    },
+    {
+     "lines": [
+      "One of you’s early, the other one’s late",
+      "You still found each other, and that’s called fate"
+     ],
+     "drawing": "heart"
+    },
+    {
+     "lines": [
+      "So raise up your glasses and dance until two",
+      "We wish you forever, the both of you"
+     ],
+     "drawing": "champagne"
+    }
+   ],
+   "closing": "Congratulations from",
+   "name": "all of us"
+  },
+  {
    "title": "For you",
    "theme": "love",
    "verses": [
@@ -514,6 +588,64 @@
    ],
    "closing": "Always yours,",
    "name": "me"
+  },
+  {
+   "title": "You did it",
+   "theme": "graduation",
+   "verses": [
+    {
+     "lines": [
+      "The letter came, you turned quite pale",
+      "Then shouted loud enough to wake a whale"
+     ],
+     "drawing": "gradcap"
+    },
+    {
+     "lines": [
+      "The books in a box, the cap in the air",
+      "Let’s dance in the kitchen as if we don’t care"
+     ],
+     "drawing": "music"
+    },
+    {
+     "lines": [
+      "You’ve proved you are clever, it’s there in ink",
+      "And now you may sleep for a week, we think"
+     ],
+     "drawing": "diploma"
+    }
+   ],
+   "closing": "So proud of you,",
+   "name": "your family"
+  },
+  {
+   "title": "Get well soon",
+   "theme": "getwell",
+   "verses": [
+    {
+     "lines": [
+      "Your bed is a boat and your blanket the sea",
+      "With biscuits aboard and a big mug of tea"
+     ],
+     "drawing": "boat"
+    },
+    {
+     "lines": [
+      "The doctor says rest, and the doctor knows best",
+      "So close both your eyes and forget all the rest"
+     ],
+     "drawing": "doctor"
+    },
+    {
+     "lines": [
+      "We’re waving from here and we’re keeping your place",
+      "Come back when you’re ready, with that smile on your face"
+     ],
+     "drawing": "sun"
+    }
+   ],
+   "closing": "Take good care of yourself,",
+   "name": "all of us"
   },
   {
    "title": "Thank you, Mum",
@@ -725,6 +857,58 @@
     "Then sing until the lights go out"
    ]
   ],
+  "baby": [
+   [
+    "Ten tiny toes and a button nose",
+    "The stork has brought you, and home he goes"
+   ],
+   [
+    "The cot is ready, the light is low",
+    "We’ve waited so long to say hello"
+   ],
+   [
+    "Your dad is proud, your mum is worn",
+    "The world got bigger when you were born"
+   ],
+   [
+    "So small a hand, so big a hold",
+    "You’re all of seven hours old"
+   ],
+   [
+    "Sleep now, little one, milk and moon",
+    "You’ll be running around so soon"
+   ],
+   [
+    "A yawn, a stretch, a sleepy sigh",
+    "And every grown-up starts to cry"
+   ]
+  ],
+  "wedding": [
+   [
+    "Two golden rings, a kiss, a yes",
+    "A little rice on a long white dress"
+   ],
+   [
+    "The flowers are out, the band plays slow",
+    "You’ve found the one, and now you know"
+   ],
+   [
+    "Who would have guessed, on that very first day",
+    "That you’d be standing here, saying you’ll stay"
+   ],
+   [
+    "The cake is tall, the glasses clink",
+    "And Grandad dances more than you’d think"
+   ],
+   [
+    "Keep talking, keep laughing, keep hand in hand",
+    "When nothing goes the way you planned"
+   ],
+   [
+    "A house, a dog, a sea of time",
+    "And no quarrel longer than this rhyme"
+   ]
+  ],
   "love": [
    [
     "My heart still does that silly dance",
@@ -749,6 +933,58 @@
    [
     "No ring or rose could ever say",
     "How much you brighten up my day"
+   ]
+  ],
+  "graduation": [
+   [
+    "The books are shut, the pens are dry",
+    "You throw your cap up to the sky"
+   ],
+   [
+    "You sighed, you studied, you stayed up late",
+    "And now you’re done, and it feels great"
+   ],
+   [
+    "A shake of the hand, a paper scroll",
+    "You took the long road and reached your goal"
+   ],
+   [
+    "No more tests, no alarm at seven",
+    "A summer morning feels like heaven"
+   ],
+   [
+    "We always knew that you’d get through",
+    "We never doubted it. Did you?"
+   ],
+   [
+    "The world is big, the door’s ajar",
+    "Go on, we know how good you are"
+   ]
+  ],
+  "getwell": [
+   [
+    "The soup is hot, the tea is too",
+    "I’m sending a hug to look after you"
+   ],
+   [
+    "Stay in bed and take it slow",
+    "The world will wait, it told me so"
+   ],
+   [
+    "A plaster, a kiss, and a blanket or three",
+    "And biscuits to dip in your cup of tea"
+   ],
+   [
+    "Your chair at the table looks terribly bare",
+    "The jokes aren’t as good when you are not there"
+   ],
+   [
+    "No hurry, no worry, no list of things to do",
+    "Just pillows and this little poem for you"
+   ],
+   [
+    "The sun looked in to see how you are",
+    "It says you’ll be up soon, and running far"
    ]
   ],
   "night": [
@@ -881,6 +1117,30 @@
     "Wrap it: the poem only opens when they tap the bow."
    ]
   },
+  "baby": {
+   "slug": "new-baby-poem",
+   "title": "Make a new baby poem to welcome them, free",
+   "desc": "Welcome a newborn with a poem of your own. With a stork, rhyming help and verses to start from. For a card, a baby shower or the first visit.",
+   "h1": "Make a new baby poem",
+   "intro": "A newborn can’t read yet, but one day they will. Write down what the first day was like: the weather, the name, who cried. Nobody else will remember.",
+   "tips": [
+    "Put the name in, and find something that rhymes with it.",
+    "Choose the form “Name poem” and every letter of the name gets a line.",
+    "Print it as a card and tuck it in with the present."
+   ]
+  },
+  "wedding": {
+   "slug": "wedding-poem",
+   "title": "Make a wedding poem, with verses from all guests",
+   "desc": "Make a poem for a wedding or anniversary. Let the guests write a verse each, and give it as a card, a film or a QR code on the table. Free.",
+   "h1": "Make a wedding poem",
+   "intro": "A speech is over in ten minutes, a poem ends up on the wall. Start with how they met, and finish with what you wish them.",
+   "tips": [
+    "Ask a few guests for one verse each: “Write it together” puts them all in one poem.",
+    "A joke about one of them is fine, if the other one laughs too.",
+    "Put the QR code on the menu."
+   ]
+  },
   "love": {
    "slug": "love-poem",
    "title": "Make a love poem for your sweetheart, free",
@@ -891,6 +1151,30 @@
     "Choose one memory and stay with it. That says more than everything at once.",
     "Read it out loud. If you stumble, the line is too long.",
     "For a wedding: ask a few guests to write one verse each."
+   ]
+  },
+  "graduation": {
+   "slug": "graduation-poem",
+   "title": "Make a graduation poem, funny or proud, free",
+   "desc": "Say well done with a poem of your own: for a degree, an exam, a driving test or a swimming badge. With confetti, rhymes and verses to start from.",
+   "h1": "Make a graduation poem",
+   "intro": "A diploma says that somebody can do it. A poem tells how it went: the late nights, the subject that never worked, the face when the letter came.",
+   "tips": [
+    "Name the hardest subject, and say that it worked out after all.",
+    "It suits a driving test, a swimming badge or a new job too.",
+    "Roll up the card and tie a ribbon round it: a second diploma."
+   ]
+  },
+  "getwell": {
+   "slug": "get-well-poem",
+   "title": "Make a get well soon poem and send it, free",
+   "desc": "Send somebody who is ill a poem of your own. Cheerful or calm, with rhyming help and verses to start from. It can be read aloud too.",
+   "h1": "Make a get well poem",
+   "intro": "Somebody who is ill doesn’t need to write back. Keep it short, make one joke, and say what you’ll do together when they’re up again.",
+   "tips": [
+    "Don’t ask questions. A poem needs no answer.",
+    "If it takes long, send one new verse every week.",
+    "Point them to “Read aloud”: listening is often easier than reading."
    ]
   },
   "spring": {

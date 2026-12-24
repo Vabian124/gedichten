@@ -21,8 +21,7 @@ h3 { margin: 0; font: 700 1.35rem/1.25 var(--serif); text-wrap: balance; }
 .strong { font-weight: 600; }
 
 /* Controls */
-.button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .6rem 1.5rem; border: 2px solid var(--accent); border-radius: 2rem; background: var(--accent); color: var(--s0); font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: transform .12s; }
-[data-mood=spring] .button:not(.line) { color: #fff; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .6rem 1.5rem; border: 2px solid var(--accent); border-radius: 2rem; background: var(--accent); color: var(--on); font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: transform .12s; }
 .button.line { background: none; color: var(--ink); }
 .button.big { min-height: 3.6rem; padding-inline: 2.1rem; font-size: 1.2rem; }
 .button:active, .chip:active { transform: scale(.97); }
@@ -90,7 +89,7 @@ textarea { display: block; resize: vertical; scrollbar-width: thin; }
 .pitch { grid-area: pitch; position: relative; z-index: 2; }
 .hero .sky { grid-area: sky; justify-self: center; width: min(100%, 25rem); }
 .hero .moon { display: none; box-shadow: 0 0 60px 14px color-mix(in srgb, var(--m1) 34%, transparent), 0 0 120px 40px color-mix(in srgb, var(--m1) 16%, transparent); }
-[data-mood=christmas] .hero [data-moon=christmas], [data-mood=sinterklaas] .hero [data-moon=sinterklaas], [data-mood=birthday] .hero [data-moon=birthday], [data-mood=love] .hero [data-moon=love], [data-mood=night] .hero [data-moon=night], [data-mood=spring] .hero [data-moon=spring], [data-mood=newyear] .hero [data-moon=newyear], [data-mood=memory] .hero [data-moon=memory] { display: grid; }
+[data-mood=christmas] .hero [data-moon=christmas], [data-mood=sinterklaas] .hero [data-moon=sinterklaas], [data-mood=birthday] .hero [data-moon=birthday], [data-mood=baby] .hero [data-moon=baby], [data-mood=wedding] .hero [data-moon=wedding], [data-mood=love] .hero [data-moon=love], [data-mood=graduation] .hero [data-moon=graduation], [data-mood=getwell] .hero [data-moon=getwell], [data-mood=spring] .hero [data-moon=spring], [data-mood=night] .hero [data-moon=night], [data-mood=newyear] .hero [data-moon=newyear], [data-mood=memory] .hero [data-moon=memory] { display: grid; }
 .again { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1rem; font-weight: 600; }
 #try { margin-top: 1.6rem; max-width: 41rem; }
 #try label { margin-bottom: .5rem; }
@@ -102,7 +101,7 @@ textarea { display: block; resize: vertical; scrollbar-width: thin; }
 .hills { position: relative; z-index: 1; height: clamp(8rem, 18vw, 15rem); }
 .hero .hills { grid-column: 1 / -1; width: 100vw; margin-inline: calc(var(--edge) * -1); }
 .hero.short { grid-template: "pitch sky" auto / minmax(0, 1.5fr) minmax(0, 1fr); } .hero.short .sky { width: min(100%, 19rem); } .hero.short .hills { margin-top: -1rem; height: clamp(6rem, 12vw, 10rem); } .hero.short .button { margin-top: 1.5rem; }
-.moons { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1.5rem clamp(.6rem, 1.8vw, 1.8rem); margin: 2rem 0 0; padding: 0; list-style: none; }
+.moons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.8rem clamp(.6rem, 2.4vw, 2.6rem); margin: 2rem 0 0; padding: 0; list-style: none; }
 .moons a { display: block; color: var(--ink); text-align: center; text-decoration: none; line-height: 1.25; }
 .moons .moon { margin-bottom: .8rem; }
 .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 4rem); margin: 2.4rem 0 0; padding: 0; list-style: none; counter-reset: n; }
@@ -145,7 +144,7 @@ h2[tabindex="-1"]:focus, h1[tabindex="-1"]:focus { outline: 0; }
 #themes input, .fonts input, .segments input { position: absolute; opacity: 0; pointer-events: none; }
 #themes .moon { width: min(100%, 8.6rem); margin: .2rem auto .7rem; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
 #themes input:checked + .moon { outline: 4px solid var(--accent); outline-offset: 5px; }
-[data-step=all] #themes { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .8rem; font-size: .95rem; }
+[data-step=all] #themes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem .8rem; font-size: .95rem; }
 #themes input:checked ~ span { font-weight: 700; }
 #themes input:focus-visible + .moon { outline: 4px dashed var(--accent); outline-offset: 5px; }
 @media (hover: hover) { #themes label:hover .moon, .moons a:hover .moon { transform: translateY(-4px) rotate(-3deg); } .moons .moon { transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); } }

@@ -83,7 +83,7 @@ async function artist(p) {
   await Promise.all([document.fonts.load(`${f.weight} 40px Gedicht${p.font}`), document.fonts.load(`${f.text} 40px Gedicht${p.font}`), document.fonts.load('700 40px Gedichthand')].map(x => x.catch(() => {})));
   await Promise.all(names.map(async n => { art[n] = has(DRAWINGS, n) ? await image(DRAWINGS[n].svg.replace(/\bID\b/g, 'x'), DRAWINGS[n].box || '0 0 320 300', 640) : n; }));
   const land = await image(`<path d="M0 250c180-90 330-70 520-10s420 50 680-60v240H0z" fill="${t.hills[0]}"/>${t.land}<path d="M0 330c240-90 470-70 660-30s360 30 540-30v150H0z" fill="${t.hills[1]}"/>${t.front}<path d="M0 380c300-60 620-64 1200-14v54H0z" fill="${t.hills[2]}"/>`, '0 0 1200 420', 1600);
-  const colours = { snow: ['#ffffff'], cookies: ['#c98a4b', '#a8682f', '#dba263'], confetti: ['#ffd75e', '#ff7d9c', '#7fd0c4', '#8fb4ff', '#ffffff'], hearts: ['#ff8c9c', '#ffc4b3', '#e8566d'], petals: ['#f4a9bd', '#ffffff', '#f7c4d0'], lights: ['#ffe2a6', '#f5d595'] }[t.fall] || [];
+  const colours = { snow: ['#ffffff'], cookies: ['#c98a4b', '#a8682f', '#dba263'], confetti: ['#ffd75e', '#ff7d9c', '#7fd0c4', '#8fb4ff', '#ffffff'], hearts: ['#ff8c9c', '#ffc4b3', '#e8566d'], petals: ['#f4a9bd', '#ffffff', '#f7c4d0'], lights: ['#ffe2a6', '#f5d595'], feathers: ['#ffffff', '#9cc3ea', '#f3aebf'], bubbles: ['#4f9fcb', '#e0708c', '#3f9d72'] }[t.fall] || [];
   let n = 7; const R = () => (n = n * 16807 % 2147483647) / 2147483647;
   const bits = Array.from({ length: !colours.length ? 0 : t.fall === 'snow' ? 90 : 36 }, () => ({ x: R(), y: R(), z: R(), a: R() * 6.28, c: colours[Math.floor(R() * colours.length)] }));
   const stars = Array.from({ length: t.stars ? 90 : 0 }, () => ({ x: R(), y: R(), z: R(), a: R() * 6.28 }));
@@ -119,7 +119,7 @@ function drawScreen(pen, a, W, H, i, time) {
   const { p, t, f } = a, mid = W / 2, base = Math.min(W, H * .62), show = k => ease((time - k) / .8);
   // The glow in the colour of the sky keeps snow away from the letters.
   const row = (r, y, left, other) => { if (left === null) return pen.fillText(r, mid, y); pen.textAlign = 'left'; if (!other) return pen.fillText(r, left, y); const [, a_, b] = r.match(/^([^\p{L}\p{N}]*[\p{L}\p{N}])(.*)$/u) || [0, '', r], own = pen.fillStyle; pen.fillStyle = other; pen.fillText(a_, left, y); const w = pen.measureText(a_).width; pen.fillStyle = own; pen.fillText(b, left + w, y); };
-  const write = (block, y, colour, k, left = null, first = '') => { pen.save(); pen.textAlign = 'center'; pen.textBaseline = 'alphabetic'; pen.shadowColor = a.back || t.sky[2]; for (const [n, r] of block.rows.flat().entries()) { y += block.size * 1.2; pen.globalAlpha = show(k); pen.fillStyle = colour; for (const blur of [.5, .16]) { pen.shadowBlur = block.size * blur; row(r, y - block.size * .28 + (1 - show(k)) * H * .025, left, n ? '' : first); } } pen.restore(); return y; };
+  const write = (block, y, colour, k, left = null, first = '') => { pen.save(); pen.textAlign = 'center'; pen.textBaseline = 'alphabetic'; pen.shadowColor = a.back || t.sky[2]; for (const [n, r] of block.rows.flat().entries()) { y += block.size * 1.2; const at = pen.getTransform(), wide = pen.measureText(r).width, x = at.e + (left === null ? mid - wide / 2 : left); a.seen && a.seen.push([x, at.f + y - block.size * 1.1, x + wide, at.f + y]); pen.globalAlpha = show(k); pen.fillStyle = colour; for (const blur of [.5, .16]) { pen.shadowBlur = block.size * blur; row(r, y - block.size * .28 + (1 - show(k)) * H * .025, left, n ? '' : first); } } pen.restore(); return y; };
   if (i === 0) {
     const title = fitText(pen, [cover(p)], s => `${f.weight} ${s}px ${a.family}`, base * .16 * f.size, W * .84, H * .26), r = base * .33;
     let y = (H - r * 2 - base * .14 - title.tall - (p.to ? base * .14 : 0)) / 2; moon(pen, a, mid, y + r, r * (.9 + .1 * spring(time / .9)), time); y += r * 2 + base * .12;
@@ -145,13 +145,17 @@ function drawScreen(pen, a, W, H, i, time) {
 }
 function air(pen, a, W, H, time, far) {
   const u = W / 400, kind = a.t.fall;
+  // What falls gets faint behind the words. Where those are is known from the picture before this one.
+  const clear = (x, y) => (a.near || []).reduce((least, [l, t, r, b]) => Math.min(least, .1 + Math.max(l - x, x - r, t - y, y - b, 0) / (30 * u)), 1);
   pen.fillStyle = '#fff4dc'; for (const s of a.stars) { pen.globalAlpha = (.35 + .3 * Math.sin(time * 1.1 + s.a)) * (1 - far * .7); pen.beginPath(); pen.arc(s.x * W, s.y * H * .9, (.5 + s.z * 1.2) * u, 0, 6.29); pen.fill(); }
   for (const b of a.bits) {
-    const r = (1 + b.z * b.z * 3.4) * u, x = b.x * W + Math.sin(time * .6 + b.a) * 14 * u, y = (((b.y + (kind === 'lights' ? -1 : 1) * time * (.018 + b.z * .06)) % 1) + 1) % 1 * (H * 1.06) - H * .03, size = 2.5 * u + r * 1.4;
-    pen.fillStyle = b.c; pen.globalAlpha = Math.min(.9, .4 + b.z * .5); pen.save(); pen.translate(x, y); pen.beginPath();
+    const r = (1 + b.z * b.z * 3.4) * u, x = b.x * W + Math.sin(time * .6 + b.a) * 14 * u, y = (((b.y + (kind === 'lights' || kind === 'bubbles' ? -1 : 1) * time * (.018 + b.z * .06)) % 1) + 1) % 1 * (H * 1.06) - H * .03, size = 2.5 * u + r * 1.4;
+    pen.fillStyle = b.c; pen.globalAlpha = Math.min(.9, .4 + b.z * .5) * clear(x, y); pen.save(); pen.translate(x, y); pen.beginPath();
     if (kind === 'snow') pen.arc(0, 0, r, 0, 6.29);
     else if (kind === 'lights') { pen.globalAlpha *= .8; pen.arc(0, 0, r, 0, 6.29); }
     else if (kind === 'confetti') { pen.rotate(b.a + time * (b.a > 3 ? 1 : -1)); pen.rect(-size / 2, -size, size, size * 2 * Math.abs(Math.cos(time * 2 + b.a))); }
+    else if (kind === 'bubbles') { pen.strokeStyle = b.c; pen.lineWidth = 1.6 * u; pen.arc(0, 0, size * 1.5, 0, 6.29); pen.stroke(); pen.beginPath(); pen.arc(0, 0, size * .9, 3.5, 4.4); pen.stroke(); pen.restore(); continue; }
+    else if (kind === 'feathers') { pen.rotate(b.a + Math.sin(time * .8 + b.a) * .7); pen.moveTo(0, -size * 1.9); pen.quadraticCurveTo(size * 1.2, -size * .3, 0, size * 1.9); pen.quadraticCurveTo(-size * .9, 0, 0, -size * 1.9); }
     else if (kind === 'petals') { pen.rotate(b.a + time * .7); pen.ellipse(0, 0, size * .6, size * 1.2, 0, 0, 6.29); }
     else if (kind === 'hearts') { pen.moveTo(0, size); pen.bezierCurveTo(-size * 2, -size * .4, -size * .7, -size * 1.6, 0, -size * .5); pen.bezierCurveTo(size * .7, -size * 1.6, size * 2, -size * .4, 0, size); }
     else pen.ellipse(0, 0, size, size * .82, 0, 0, 6.29);
@@ -284,7 +288,7 @@ function frame(pen, a, W, H, parts, time) {
   let i = 0, from = 0; while (i < parts.length - 1 && time >= from + parts[i]) from += parts[i++];
   const move = .7, here = time - from, late = i < parts.length - 1 ? ease((here - parts[i] + move) / move) ** 1.6 : 0, n = parts.length - 1, far = (i + late) / n;
   const g = pen.createLinearGradient(0, 0, 0, H); g.addColorStop(0, along(a.t.sky, far * .8)); g.addColorStop(1, along(a.t.sky, far * .8 + .2)); pen.fillStyle = g; pen.fillRect(0, 0, W, H);
-  air(pen, a, W, H, time, far); a.back = along(a.t.sky, far * .8 + .14);
+  a.near = a.seen || []; a.seen = []; air(pen, a, W, H, time, far); a.back = along(a.t.sky, far * .8 + .14);
   pen.save(); pen.translate(0, -late * H); drawScreen(pen, a, W, H, i, here + (i ? .55 : 0)); pen.restore();
   if (late) { pen.save(); pen.translate(0, (1 - late) * H); drawScreen(pen, a, W, H, i + 1, here - parts[i] + .55); pen.restore(); }
 }
