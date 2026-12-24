@@ -4,9 +4,10 @@ const fresh = new Set(FILES.map(f => HERE + f));
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  // Old versions of files go, everything that stayed the same is kept.
-  const box = await caches.open(NAME);
-  for (const r of await box.keys()) if (new URL(r.url).searchParams.has('v') && !fresh.has(r.url)) await box.delete(r);
+  // Everything that stayed the same is kept. The files of the version before this one stay too, for pages that are still open. Older ones go.
+  const box = await caches.open(NAME), list = new Request(HERE + 'files-of-this-version'), old = await box.match(list), before = new Set(old ? await old.json() : []);
+  for (const r of await box.keys()) if (new URL(r.url).searchParams.has('v') && !fresh.has(r.url) && !(before.size ? before.has(r.url) : true)) await box.delete(r);
+  await box.put(list, new Response(JSON.stringify([...fresh])));
   await self.clients.claim();
 })()));
 
@@ -19,8 +20,8 @@ async function newest(request) {
   try { return await Promise.race([net, new Promise((_, no) => setTimeout(no, 3000))]); }
   catch { return await old || net; }
 }
-// Files with a version never change.
-const once = async request => await stored(request) || keep(request, await fetch(request));
+// Files with a version never change. A page that is still open after an update asks for old versions: those get answered, but not stored.
+const once = async request => await stored(request) || (new URL(request.url).searchParams.has('v') && !fresh.has(request.url) ? fetch(request) : keep(request, await fetch(request)));
 // The rest: the stored one now, a newer one for next time.
 async function soon(request) {
   const old = await stored(request), net = fetch(request).then(a => keep(request, a));
@@ -39,7 +40,7 @@ self.addEventListener('fetch', e => {
   if (!r.url.startsWith(HERE)) return;
   if (r.method === 'POST' && u.pathname.endsWith('/shared')) return e.respondWith(shared(r));
   if (r.method !== 'GET' || r.headers.has('range')) return;
-  e.respondWith(r.mode === 'navigate' ? newest(r) : u.searchParams.has('v') || /\/(fonts|voices)\//.test(u.pathname) ? once(r) : soon(r));
+  e.respondWith(r.mode === 'navigate' ? newest(r) : u.searchParams.has('v') || /\/voices\//.test(u.pathname) ? once(r) : soon(r));
 });
 
 // The page asks for the rest when it has nothing better to do: one file at a time, so nobody notices.

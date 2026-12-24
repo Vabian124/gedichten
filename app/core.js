@@ -5,16 +5,21 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, props = {}, ...inside) => { const x = document.createElement(tag); for (const k in props) k in x ? x[k] = props[k] : x.setAttribute(k, props[k]); x.append(...inside); return x; };
 
 const loaded = {};
-const load = name => loaded[name] ??= [...document.scripts].some(x => x.getAttribute('src') === PAGE.files[name]) ? Promise.resolve() : new Promise((yes, no) => document.head.append(el('script', { src: PAGE.files[name], onload: yes, onerror: () => { delete loaded[name]; no(new Error('no ' + name)); } })));
+const load = name => loaded[name] ??= [...document.scripts].some(x => x.getAttribute('src') === PAGE.files[name]) ? Promise.resolve() : new Promise((yes, no) => { const x = el('script', { src: PAGE.files[name], onload: yes, onerror: () => { delete loaded[name]; x.remove(); no(new Error('no ' + name)); } }); document.head.append(x); });
 const need = (...names) => names.reduce((before, n) => before.then(() => load(n)), Promise.resolve());
+// The same, for a button: tells it when a part of the app can't be fetched.
+const want = (...names) => need(...names).then(() => true, () => { note(w.noNet); return false; });
 const book = async l => { await need('rhyme'); return openBook(l, PAGE.files['book-' + l]); };
 const whenIdle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 400);
 
-let noteTimer;
+// A message at the bottom. With a button it stays longer, and as long as somebody is pointing at it.
+let noteTimer, noteAt = 0;
 function note(text, action, run) {
-  const n = $('note'); n.textContent = text; clearTimeout(noteTimer);
+  noteAt = performance.now();
+  const n = $('note'), leave = () => { clearTimeout(noteTimer); noteTimer = setTimeout(() => n.matches(':hover, :focus-within') ? leave() : n.textContent = '', action ? 12000 : 3600); };
+  n.textContent = text;
   if (action) n.append(el('button', { type: 'button', textContent: action, onclick: () => { n.textContent = ''; run(); } }));
-  noteTimer = setTimeout(() => n.textContent = '', action ? 9000 : 3600);
+  leave();
 }
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); } catch { const t = el('textarea', { value: text }); (document.querySelector('dialog[open]') || document.body).append(t); t.select(); document.execCommand('copy'); t.remove(); }
@@ -50,7 +55,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       const worker = (await navigator.serviceWorker.ready).active, away = f => f.replace(PAGE.up, '');
       const books = Object.keys(PAGE.files).filter(k => k.startsWith('book-')), mine = 'book-' + lang, page = PAGE.app.replace(PAGE.up, '');
       const first = [PAGE.files[mine], ...Object.keys(PAGE.files).filter(k => !k.startsWith('book-')).map(k => PAGE.files[k])].map(away).concat(page, 'fonts/hand.woff2', 'fonts/book.woff2', 'fonts/ui.woff2', 'img/icon.svg');
-      const rest = [...books.filter(k => k !== mine).map(k => away(PAGE.files[k])), 'fonts/play.woff2', 'fonts/fairy.woff2', 'fonts/type.woff2', 'g/', '', 'maak/', 'en/', 'de/', 'fr/', 'es/'];
+      const rest = [...books.filter(k => k !== mine).map(k => away(PAGE.files[k])), 'fonts/play.woff2', 'fonts/fairy.woff2', 'fonts/type.woff2', 'g/', 'g/en/', 'g/de/', 'g/fr/', 'g/es/', '', 'maak/', 'en/', 'de/', 'fr/', 'es/'];
       worker.postMessage({ fetch: link.saveData || /2g/.test(link.effectiveType || '') ? first : [...first, ...rest] });
     } catch {}
   }));

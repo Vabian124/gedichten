@@ -3,7 +3,7 @@
  "locale": "de_DE",
  "path": "de/",
  "example": "weihnachtsmann",
- "title": "Gedicht schreiben mit Reimhilfe | Gedichte-Macher",
+ "title": "Gedicht schreiben mit Reimhilfe | Gedichtemacher",
  "desc": "Schreib ein Gedicht zu Weihnachten, zum Geburtstag oder für die Liebe. Mit Reimwörterbuch, bewegten Zeichnungen und QR-Code fürs Geschenk. Ohne Konto.",
  "ui": {
   "brand": "Gedichtemacher",
@@ -12,7 +12,7 @@
   "menu": "Menü",
   "language": "Sprache",
   "head": "Mach ein Gedicht zum Verschenken",
-  "lead": "Schreib Zeile für Zeile und bekomm passende Reime dazu. Jeder Vers erhält eine Zeichnung, die sich bewegt. Verschenk es als Link, Karte, Film oder QR-Code auf dem Geschenk.",
+  "lead": "Schreib Zeile für Zeile und bekomm passende Reime dazu. Jede Strophe erhält eine Zeichnung, die sich bewegt. Verschenk es als Link, Karte, Film oder QR-Code auf dem Geschenk.",
   "poem": "Dein Gedicht",
   "hint": "Lass eine Zeile leer für einen neuen Bildschirm. Lange Texte werden für dich aufgeteilt.",
   "example": "Mit diesem Beispiel beginnen",
@@ -29,7 +29,7 @@
   "symbols": "Bilder im Text",
   "theme": "Stimmung",
   "art": "Bilder",
-  "private": "Dein Gedicht bleibt in diesem Browser und in dem Link, den du teilst. Es wird nirgends gespeichert.",
+  "private": "Dein Gedicht liegt nur auf diesem Gerät. Niemand sieht es, bis du den Link teilst.",
   "give": "Gedicht verschenken",
   "look": "Ansehen",
   "edit": "Weiterschreiben",
@@ -39,7 +39,6 @@
   "none": "Keins",
   "emoji": "Oder ein Emoji",
   "use": "Nehmen",
-  "gift": "Bereit zum Verschenken",
   "saveCode": "QR-Code speichern",
   "link": "Link",
   "copy": "Link kopieren",
@@ -47,13 +46,11 @@
   "open": "Ansehen",
   "inside": "Das ganze Gedicht steckt im Link. Änderst du etwas, teile den neuen Link.",
   "tooLong": "Dieses Gedicht ist zu lang für einen Link. Speichere es unten als Webseite und verschicke die Datei.",
-  "files": "Als Datei",
   "savePage": "Webseite",
   "saveFile": "Gedicht zum Weiterbearbeiten",
   "copied": "Link kopiert",
   "first": "Schreib zuerst eine Zeile oder beginne mit dem Beispiel",
   "cleared": "Geleert.",
-  "replaced": "Dein voriges Gedicht wurde ersetzt.",
   "back": "Zurückholen",
   "wrong": "Das ist keine Gedichtdatei",
   "long": "Zu lang für einen QR-Code. Der Link funktioniert.",
@@ -109,7 +106,7 @@
    ],
    [
     "Schreib mit Hilfe",
-    "Eine oder zwei Zeilen pro Bild. Du siehst sofort, was sich reimt und wie viele Silben deine Zeile hat. Fällt dir nichts ein? Lass dir eine erste Zeile geben."
+    "Eine oder zwei Zeilen pro Bildschirm. Du siehst sofort, was sich reimt und wie viele Silben deine Zeile hat. Fällt dir nichts ein? Lass dir eine erste Zeile geben."
    ],
    [
     "Verschenk es",
@@ -166,35 +163,35 @@
    "Stimmung",
    "Für wen",
    "Schreiben",
-   "Fertig machen",
+   "Feinschliff",
    "Schenken"
   ],
   "s1": "Wofür ist es?",
   "s2": "Für wen ist es?",
   "s2hint": "Der Name kommt auf die erste Seite. Du kannst das auch auslassen.",
   "s3": "Schreib dein Gedicht",
-  "s4": "Mach es fertig",
+  "s4": "Gib ihm den Feinschliff",
   "s5": "Verschenk es",
   "next": "Weiter",
   "prev": "Zurück",
-  "per": "Zeilen pro Bild",
+  "per": "Zeilen pro Bildschirm",
   "counts": [
    "1 Zeile",
    "2 Zeilen",
    "4 Zeilen"
   ],
   "line": "Zeile {n}",
-  "verse": "Vers {n}",
-  "nextVerse": "Nächster Vers",
+  "verse": "Strophe {n}",
+  "nextVerse": "Nächste Strophe",
   "done": "Fertig",
   "earlier": "Nach vorn",
   "later": "Nach hinten",
-  "remove": "Diesen Vers löschen",
-  "removed": "Vers gelöscht.",
+  "remove": "Diese Strophe löschen",
+  "removed": "Strophe gelöscht.",
   "first1": "Schreib hier deine erste Zeile",
   "rhymesWith": "Reimt sich auf „{w}“",
   "rhymeOk": "„{a}“ reimt sich auf „{b}“. Schön.",
-  "rhymeFew": "Auf „{w}“ reimt sich fast nichts. Ende lieber mit einem anderen Wort.",
+  "rhymeFew": "Auf „{w}“ reimt sich wenig. Mit einem anderen Wort am Ende wird es leichter.",
   "rhymeMany": "Auf „{w}“ reimen sich {n} Wörter. Gute Wahl.",
   "rhymeTip": "Beende die Zeile mit einem Wort, auf das sich viel reimt.",
   "near": "Fast ein Reim",
@@ -204,13 +201,13 @@
   "syll": "Silben",
   "stuck": "Fällt dir nichts ein?",
   "opener": "Gib mir eine erste Zeile",
-  "couplet": "Gib mir einen ganzen Vers",
+  "couplet": "Gib mir eine ganze Strophe",
   "ai": "Frag deine KI",
   "aiCopied": "Die Frage ist kopiert. Füg sie in deine KI ein und die Antwort hier in eine Zeile.",
-  "aiPrompt": "Schreib ein Gedicht auf Deutsch. Anlass: {occasion}. Für: {to}. Frag mich zuerst nach drei Dingen über diese Person und warte auf meine Antwort. Schreib dann 5 Verse mit je 2 Zeilen, die sich reimen, mit ungefähr gleich vielen Silben pro Zeile und einer leeren Zeile zwischen den Versen. Gib mir nur das Gedicht, ohne Titel und ohne Erklärung.",
+  "aiPrompt": "Schreib ein Gedicht auf Deutsch. Anlass: {occasion}. Für: {to}. Frag mich zuerst nach drei Dingen über diese Person und warte auf meine Antwort. Schreib dann 5 Strophen mit je 2 Zeilen, die sich reimen, mit ungefähr gleich vielen Silben pro Zeile und einer leeren Zeile zwischen den Strophen. Gib mir nur das Gedicht, ohne Titel und ohne Erklärung.",
   "drawing": "Zeichnung",
   "allDrawings": "Alle Zeichnungen",
-  "addVerse": "Noch ein Vers",
+  "addVerse": "Noch eine Strophe",
   "font": "Schrift",
   "fonts": {
    "book": "Buch",
@@ -270,9 +267,9 @@
   "giveTag": "NFC-Sticker",
   "giveFile": "Datei",
   "printCode": "QR-Code drucken",
-  "cardHow": "Druck ein A4-Blatt mit 100 % und ohne Rand. Falte die obere Hälfte nach hinten, danach die linke Hälfte nach hinten. Vorn ist das Deckblatt, innen das Gedicht und hinten der QR-Code.",
+  "cardHow": "Druck ein A4-Blatt mit 100 % und ohne Rand.",
   "saveCard": "Karte drucken",
-  "cardLong": "Auf eine Karte passen {n} Verse. Der Rest steckt hinter dem QR-Code.",
+  "cardLong": "Auf eine Karte passen {n} Strophen. Der Rest steckt hinter dem QR-Code.",
   "pictureHow": "Das ganze Gedicht auf einem langen Bild.",
   "savePicture": "Bild speichern",
   "sendPicture": "Bild teilen",
@@ -343,7 +340,6 @@
   "syllables": "{n} Silben",
   "guess": "„{w}“ kennen wir nicht, aber es klingt wie „{like}“.",
   "wordCopied": "„{w}“ kopiert",
-  "wordAdded": "„{w}“ steht in deinem Gedicht",
   "ideasHead": "Ideen für den Anfang",
   "ideasLead": "Nimm ein ganzes Gedicht und mach es zu deinem, oder such dir einzelne Verse aus.",
   "loose": "Einzelne Verse",
@@ -353,12 +349,6 @@
   "whole": "Ganze Gedichte",
   "float": "Eigenes Fenster",
   "drop": "Loslassen zum Öffnen",
-  "legend": "Dein Gedicht auf einem Handy",
-  "sections": [
-   "Text",
-   "Aussehen",
-   "Zeichnungen"
-  ],
   "tips": "Tipps",
   "verses": "Verse zum Verwenden",
   "exampleHead": "Ein Beispiel",
@@ -369,17 +359,79 @@
   "rhymeCta": "Mach ein Gedicht damit",
   "cardScan": "Scan mich, dann wird das Gedicht lebendig",
   "filmFast": "Dein Film wird {n} Sekunden lang. Das Erstellen geht meist schneller.",
-  "filmVoice": "Mit Vorlesestimme. Die Stimme wird einmal geladen, {n} MB.",
-  "voiceLoad": "Die Stimme übt dein Gedicht"
+  "filmVoice": "Die Vorlesestimme wird einmal geladen, {n} MB.",
+  "voiceLoad": "Die Stimme übt dein Gedicht",
+  "noNet": "Das klappt gerade nicht. Hast du Internet? Versuch es gleich noch einmal.",
+  "full": "Dein Browser kann nichts speichern. Teile dein Gedicht oder sichere es als Datei, bevor du diese Seite schließt.",
+  "kept": "Auf diesem Gerät gespeichert",
+  "pasteIt": "Kopiert. Füg den Link jetzt in deine Nachricht ein.",
+  "viewTitle": "Ein Gedicht für dich 💌",
+  "viewDesc": "Tippe, um es zu lesen.",
+  "viewNo": "Schalte JavaScript ein, um dieses Gedicht zu lesen.",
+  "cardSteps": [
+   "Falte die obere Hälfte nach hinten",
+   "Falte die linke Hälfte nach hinten",
+   "Fertig: Das Deckblatt ist vorn"
+  ],
+  "greetsQuiet": [
+   "In liebevoller Erinnerung,",
+   "Für immer in unseren Herzen,",
+   "Ruhe in Frieden,",
+   "In stiller Anteilnahme,"
+  ],
+  "form": "Form",
+  "forms": {
+   "free": "Frei",
+   "name": "Namensgedicht",
+   "elf": "Elfchen",
+   "haiku": "Haiku",
+   "limerick": "Limerick"
+  },
+  "formHow": {
+   "name": "Jede Zeile beginnt mit einem Buchstaben des Namens.",
+   "elf": "Elf Wörter in fünf Zeilen: 1, 2, 3, 4 und wieder 1. Reimen muss es sich nicht.",
+   "haiku": "Drei Zeilen mit 5, 7 und 5 Silben. Reimen muss es sich nicht.",
+   "limerick": "Fünf Zeilen. Zeile 1, 2 und 5 reimen sich, Zeile 3 und 4 auch."
+  },
+  "formWord": "Name oder Wort",
+  "ofWords": "{n} von {max} Wörtern",
+  "ofSyll": "{n} von {max} Silben",
+  "startsWith": "Zeile {n}, beginnt mit {x}",
+  "withHead": "Zusammen schreiben",
+  "withHow": "Schick diesen Schreiblink an die anderen. Alle schreiben eine Strophe dazu und schicken ihren eigenen Schreiblink zurück. Öffnest du einen, landen die neuen Strophen von selbst in deinem Gedicht.",
+  "withMe": "Dein Name",
+  "withMeHint": "Dein Name steht klein unter deinen Strophen. Du kannst ihn weglassen.",
+  "withCopy": "Schreiblink kopieren",
+  "withSend": "Schreiblink senden",
+  "withJoin": "Schreib mit. Deine Strophe kommt hierher.",
+  "withBack": "Meine Strophe zurückschicken",
+  "withNew": "Neue Strophen: {n}.",
+  "withSame": "In diesem Link steht nichts Neues.",
+  "withWrong": "Dieser Schreiblink lässt sich nicht öffnen. Bitte darum, ihn noch einmal zu schicken.",
+  "withText": "Schreib mit an unserem Gedicht",
+  "filmWho": "Stimme",
+  "voices": {
+   "none": "Keine",
+   "read": "Vorlesestimme",
+   "own": "Meine eigene Stimme"
+  },
+  "ownHow": "Lies jeden Bildschirm laut vor. Deine Aufnahme bleibt auf diesem Gerät und kommt nur in den Film.",
+  "ownRec": "Aufnehmen",
+  "ownNow": "Jetzt vorlesen: {n} von {max}",
+  "ownNext": "Nächster Bildschirm",
+  "ownAgain": "Noch mal",
+  "ownHear": "Anhören",
+  "ownNo": "Dein Mikrofon geht nicht, oder diese Seite darf es nicht benutzen. Erlauben kannst du es neben der Adresszeile.",
+  "ownMissing": "Bildschirme ohne Stimme: {n}. Sie bleiben still."
  },
  "faq": [
   [
    "Wie mache ich ein digitales Gedicht?",
-   "Such den Anlass aus, schreib pro Bild eine oder zwei Zeilen und wähl eine Zeichnung. Beim Tippen bekommst du Reime. Hast du schon einen Text? Füg ihn auf einmal ein, dann wird er von selbst aufgeteilt."
+   "Such den Anlass aus, schreib pro Bildschirm eine oder zwei Zeilen und wähl eine Zeichnung. Beim Tippen bekommst du Reime. Hast du schon einen Text? Füg ihn auf einmal ein, dann wird er von selbst aufgeteilt."
   ],
   [
    "Wie kommt ein Gedicht auf ein Geschenk?",
-   "Wähl „Gedicht verschenken“ und dann QR-Code. Druck ihn und kleb ihn auf das Geschenk. Wer ihn mit dem Handy scannt, sieht das Gedicht."
+   "Wähl „Schenken“ und dann QR-Code. Druck ihn und kleb ihn auf das Geschenk. Wer ihn mit dem Handy scannt, sieht das Gedicht."
   ],
   [
    "Wie funktioniert das Reimwörterbuch?",
@@ -400,6 +452,14 @@
   [
    "Kann das Gedicht vorgelesen werden?",
    "Ja. Tippe im Gedicht auf Abspielen. Dein Handy liest es vor und blättert mit, auf Wunsch mit der Spieluhr im Hintergrund."
+  ],
+  [
+   "Können wir zusammen ein Gedicht schreiben?",
+   "Ja. Öffne bei Schenken unter dem Link „Zusammen schreiben“. Alle schreiben eine Strophe dazu und schicken den Link zurück. Niemand braucht ein Konto."
+  ],
+  [
+   "Kann meine eigene Stimme in den Film?",
+   "Ja. Wähl bei Film „Meine eigene Stimme“ und lies jeden Bildschirm laut vor. Die Aufnahme bleibt auf deinem Handy und kommt nur in den Film."
   ]
  ],
  "poems": [
@@ -830,7 +890,7 @@
    "tips": [
     "Wähl eine Erinnerung und bleib dabei. Das berührt mehr als alles auf einmal.",
     "Lies es laut. Wenn du stolperst, ist die Zeile zu lang.",
-    "Zur Hochzeit: Bitte ein paar Gäste um je einen Vers."
+    "Zur Hochzeit: Bitte ein paar Gäste um je eine Strophe."
    ]
   },
   "spring": {
@@ -852,7 +912,7 @@
    "h1": "Neujahrsgedicht schreiben",
    "intro": "Um Mitternacht schicken alle dieselbe Nachricht. Ein Gedicht wird gelesen. Schreib es jetzt schon, heb den Link auf und teil ihn um zwölf.",
    "tips": [
-    "Schau einen Vers zurück und zwei Verse nach vorn.",
+    "Schau eine Strophe zurück und zwei Strophen nach vorn.",
     "Wünsch etwas, das man sich vorstellen kann: ein langes Frühstück, ein Meer ohne Wind.",
     "Mach einen Film daraus für deine Story."
    ]

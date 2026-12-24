@@ -29,7 +29,7 @@
   "symbols": "Dibujos en el texto",
   "theme": "Ambiente",
   "art": "Dibujos",
-  "private": "Tu poema se queda en este navegador y en el enlace que compartes. No se guarda en ningún sitio.",
+  "private": "Tu poema está solo en este dispositivo. Nadie lo ve hasta que compartes el enlace.",
   "give": "Regalar el poema",
   "look": "Ver",
   "edit": "Seguir escribiendo",
@@ -39,7 +39,6 @@
   "none": "Ninguno",
   "emoji": "O un emoji",
   "use": "Usar",
-  "gift": "Listo para regalar",
   "saveCode": "Guardar código QR",
   "link": "Enlace",
   "copy": "Copiar enlace",
@@ -47,13 +46,11 @@
   "open": "Verlo",
   "inside": "Todo el poema está en el enlace. Si cambias algo, comparte el enlace nuevo.",
   "tooLong": "Este poema es demasiado largo para un enlace. Guárdalo abajo como página web y envía ese archivo.",
-  "files": "Como archivo",
   "savePage": "Página web",
   "saveFile": "Poema para editar después",
   "copied": "Enlace copiado",
   "first": "Escribe primero una línea o empieza con el ejemplo",
   "cleared": "Vaciado.",
-  "replaced": "Tu poema anterior se ha sustituido.",
   "back": "Recuperar",
   "wrong": "Esto no es un archivo de poema",
   "long": "Demasiado largo para un código QR. El enlace sí funciona.",
@@ -194,7 +191,7 @@
   "first1": "Escribe aquí tu primera línea",
   "rhymesWith": "Rima con «{w}»",
   "rhymeOk": "«{a}» rima con «{b}». Muy bien.",
-  "rhymeFew": "Casi nada rima con «{w}». Mejor termina con otra palabra.",
+  "rhymeFew": "Pocas palabras riman con «{w}». Con otra palabra al final será más fácil.",
   "rhymeMany": "{n} palabras riman con «{w}». Buena elección.",
   "rhymeTip": "Termina la línea con una palabra que tenga muchas rimas.",
   "near": "Casi rima",
@@ -270,7 +267,7 @@
   "giveTag": "Pegatina NFC",
   "giveFile": "Archivo",
   "printCode": "Imprimir código QR",
-  "cardHow": "Imprime una hoja A4 al 100 %, sin márgenes. Dobla la mitad de arriba hacia atrás, y luego la mitad izquierda hacia atrás. La portada queda delante, el poema dentro y el código QR detrás.",
+  "cardHow": "Imprime una hoja A4 al 100 %, sin márgenes.",
   "saveCard": "Imprimir la tarjeta",
   "cardLong": "En una tarjeta caben {n} estrofas. El resto está tras el código QR.",
   "pictureHow": "Todo el poema en una imagen larga.",
@@ -343,7 +340,6 @@
   "syllables": "{n} sílabas",
   "guess": "No conocemos «{w}», pero suena como «{like}».",
   "wordCopied": "«{w}» copiada",
-  "wordAdded": "«{w}» está en tu poema",
   "ideasHead": "Ideas para empezar",
   "ideasLead": "Toma un poema entero y hazlo tuyo, o elige estrofas sueltas.",
   "loose": "Estrofas sueltas",
@@ -353,12 +349,6 @@
   "whole": "Poemas enteros",
   "float": "Ventana aparte",
   "drop": "Suelta para abrir",
-  "legend": "Tu poema en un móvil",
-  "sections": [
-   "Texto",
-   "Aspecto",
-   "Dibujos"
-  ],
   "tips": "Consejos",
   "verses": "Versos para usar",
   "exampleHead": "Un ejemplo",
@@ -369,8 +359,70 @@
   "rhymeCta": "Haz un poema con ella",
   "cardScan": "Escanéame y el poema cobra vida",
   "filmFast": "Tu vídeo durará {n} segundos. Crearlo suele ir más rápido.",
-  "filmVoice": "Con una voz que lo lee. La voz se descarga una vez, {n} MB.",
-  "voiceLoad": "La voz está ensayando tu poema"
+  "filmVoice": "La voz lectora se descarga una vez, {n} MB.",
+  "voiceLoad": "La voz está ensayando tu poema",
+  "noNet": "Ahora no funciona. ¿Tienes internet? Inténtalo otra vez en un momento.",
+  "full": "Tu navegador no puede guardar nada. Comparte tu poema o guárdalo como archivo antes de cerrar esta página.",
+  "kept": "Guardado en este dispositivo",
+  "pasteIt": "Copiado. Pega ahora el enlace en tu mensaje.",
+  "viewTitle": "Un poema para ti 💌",
+  "viewDesc": "Toca para leerlo.",
+  "viewNo": "Activa JavaScript para leer este poema.",
+  "cardSteps": [
+   "Dobla la parte de arriba hacia atrás",
+   "Dobla la parte izquierda hacia atrás",
+   "Listo: la portada queda delante"
+  ],
+  "greetsQuiet": [
+   "Con todo nuestro cariño,",
+   "Siempre en nuestro corazón,",
+   "Descansa en paz,",
+   "Te acompañamos en el sentimiento,"
+  ],
+  "form": "Forma",
+  "forms": {
+   "free": "Libre",
+   "name": "Acróstico",
+   "elf": "Once palabras",
+   "haiku": "Haiku",
+   "limerick": "Limerick"
+  },
+  "formHow": {
+   "name": "Cada línea empieza con una letra del nombre.",
+   "elf": "Once palabras en cinco líneas: 1, 2, 3, 4 y otra vez 1. No hace falta que rime.",
+   "haiku": "Tres líneas de 5, 7 y 5 sílabas. No hace falta que rime.",
+   "limerick": "Cinco líneas. Riman la 1, la 2 y la 5, y también la 3 y la 4."
+  },
+  "formWord": "Nombre o palabra",
+  "ofWords": "{n} de {max} palabras",
+  "ofSyll": "{n} de {max} sílabas",
+  "startsWith": "Línea {n}, empieza con {x}",
+  "withHead": "Escribir entre varios",
+  "withHow": "Envía este enlace de escritura a los demás. Cada uno añade una estrofa y devuelve su propio enlace. Al abrir uno, las estrofas nuevas entran en tu poema.",
+  "withMe": "Tu nombre",
+  "withMeHint": "Tu nombre aparece en pequeño bajo tus estrofas. Puedes dejarlo vacío.",
+  "withCopy": "Copiar enlace de escritura",
+  "withSend": "Enviar enlace de escritura",
+  "withJoin": "Escribe con nosotros. Tu estrofa va aquí.",
+  "withBack": "Devolver mi estrofa",
+  "withNew": "Estrofas nuevas: {n}.",
+  "withSame": "En este enlace no hay nada nuevo.",
+  "withWrong": "Este enlace de escritura no se abre. Pide que te lo envíen otra vez.",
+  "withText": "Escribe nuestro poema con nosotros",
+  "filmWho": "Voz",
+  "voices": {
+   "none": "Ninguna",
+   "read": "Voz lectora",
+   "own": "Mi propia voz"
+  },
+  "ownHow": "Lee cada pantalla en voz alta. Tu grabación se queda en este dispositivo y solo va al vídeo.",
+  "ownRec": "Grabar",
+  "ownNow": "Lee ahora: {n} de {max}",
+  "ownNext": "Siguiente pantalla",
+  "ownAgain": "Repetir",
+  "ownHear": "Escuchar",
+  "ownNo": "Tu micrófono no funciona o esta página no puede usarlo. Puedes permitirlo junto a la barra de direcciones.",
+  "ownMissing": "Pantallas sin voz: {n}. Se quedan en silencio."
  },
  "faq": [
   [
@@ -379,7 +431,7 @@
   ],
   [
    "¿Cómo pongo un poema en un regalo?",
-   "Elige «Regala tu poema» y después código QR. Imprímelo y pégalo en el regalo. Quien lo escanee con el móvil verá el poema."
+   "Elige «Regalar» y después código QR. Imprímelo y pégalo en el regalo. Quien lo escanee con el móvil verá el poema."
   ],
   [
    "¿Cómo funciona el diccionario de rimas?",
@@ -400,6 +452,14 @@
   [
    "¿Se puede leer el poema en voz alta?",
    "Sí. Toca el botón de reproducir en el poema. Tu móvil lo lee y pasa las páginas, con la caja de música de fondo si quieres."
+  ],
+  [
+   "¿Podemos escribir un poema entre varios?",
+   "Sí. En Regalar, bajo el enlace, abre «Escribir entre varios». Cada uno añade una estrofa y devuelve el enlace. Nadie necesita una cuenta."
+  ],
+  [
+   "¿Puede salir mi propia voz en el vídeo?",
+   "Sí. En Vídeo elige «Mi propia voz» y lee cada pantalla en voz alta. La grabación se queda en tu móvil y solo va al vídeo."
   ]
  ],
  "poems": [

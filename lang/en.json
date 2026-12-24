@@ -29,7 +29,7 @@
   "symbols": "Drawings in the text",
   "theme": "Mood",
   "art": "Drawings",
-  "private": "Your poem stays in this browser and in the link you share. It is not stored anywhere.",
+  "private": "Your poem is on this device only. Nobody sees it until you share the link.",
   "give": "Give your poem",
   "look": "Look",
   "edit": "Keep writing",
@@ -39,7 +39,6 @@
   "none": "None",
   "emoji": "Or an emoji",
   "use": "Use",
-  "gift": "Ready to give",
   "saveCode": "Save QR code",
   "link": "Link",
   "copy": "Copy link",
@@ -47,13 +46,11 @@
   "open": "Look at it",
   "inside": "The whole poem is inside the link. If you change something, share the new link.",
   "tooLong": "This poem is too long for a link. Save it as a web page below and send that file.",
-  "files": "As a file",
   "savePage": "Web page",
   "saveFile": "Poem to edit later",
   "copied": "Link copied",
   "first": "Write a line first, or start with the example",
   "cleared": "Cleared.",
-  "replaced": "Your last poem was replaced.",
   "back": "Bring back",
   "wrong": "This is not a poem file",
   "long": "Too long for a QR code. The link does work.",
@@ -194,7 +191,7 @@
   "first1": "Write your first line here",
   "rhymesWith": "Rhymes with “{w}”",
   "rhymeOk": "“{a}” rhymes with “{b}”. Lovely.",
-  "rhymeFew": "Hardly anything rhymes with “{w}”. Better end on another word.",
+  "rhymeFew": "Not much rhymes with “{w}”. Another word at the end makes it easier.",
   "rhymeMany": "{n} words rhyme with “{w}”. Good choice.",
   "rhymeTip": "End your line on a word that has many rhymes.",
   "near": "Nearly rhymes",
@@ -270,7 +267,7 @@
   "giveTag": "NFC sticker",
   "giveFile": "File",
   "printCode": "Print QR code",
-  "cardHow": "Print one A4 sheet at 100%, without margins. Fold the top half to the back, then fold the left half to the back. The cover is in front, the poem inside and the QR code on the back.",
+  "cardHow": "Print one A4 sheet at 100%, without margins.",
   "saveCard": "Print the card",
   "cardLong": "{n} verses fit on a card. The rest is behind the QR code.",
   "pictureHow": "The whole poem in one tall image.",
@@ -343,7 +340,6 @@
   "syllables": "{n} syllables",
   "guess": "We don’t know “{w}”, but it sounds like “{like}”.",
   "wordCopied": "“{w}” copied",
-  "wordAdded": "“{w}” is in your poem",
   "ideasHead": "Ideas to start from",
   "ideasLead": "Take a whole poem and make it your own, or pick single verses.",
   "loose": "Single verses",
@@ -353,12 +349,6 @@
   "whole": "Whole poems",
   "float": "Floating window",
   "drop": "Drop it to open",
-  "legend": "Your poem on a phone",
-  "sections": [
-   "Text",
-   "Looks",
-   "Drawings"
-  ],
   "tips": "Tips",
   "verses": "Verses you can use",
   "exampleHead": "An example",
@@ -369,8 +359,70 @@
   "rhymeCta": "Make a poem with it",
   "cardScan": "Scan me and the poem comes to life",
   "filmFast": "Your film will be {n} seconds long. Making it is usually faster.",
-  "filmVoice": "With a voice reading it. The voice is fetched once, {n} MB.",
-  "voiceLoad": "The voice is practising your poem"
+  "filmVoice": "The reading voice is fetched once, {n} MB.",
+  "voiceLoad": "The voice is practising your poem",
+  "noNet": "That didn’t work. Are you online? Try again in a moment.",
+  "full": "Your browser can’t save anything. Share your poem or save it as a file before you close this page.",
+  "kept": "Saved on this device",
+  "pasteIt": "Copied. Now paste the link in your message.",
+  "viewTitle": "A poem for you 💌",
+  "viewDesc": "Tap to read it.",
+  "viewNo": "Turn on JavaScript to read this poem.",
+  "cardSteps": [
+   "Fold the top to the back",
+   "Fold the left side to the back",
+   "Done: the cover is in front"
+  ],
+  "greetsQuiet": [
+   "In loving memory,",
+   "Always in our hearts,",
+   "Rest in peace,",
+   "With deepest sympathy,"
+  ],
+  "form": "Form",
+  "forms": {
+   "free": "Free",
+   "name": "Name poem",
+   "elf": "Elevenie",
+   "haiku": "Haiku",
+   "limerick": "Limerick"
+  },
+  "formHow": {
+   "name": "Each line starts with a letter of the name.",
+   "elf": "Eleven words on five lines: 1, 2, 3, 4 and 1 again. No need to rhyme.",
+   "haiku": "Three lines of 5, 7 and 5 syllables. No need to rhyme.",
+   "limerick": "Five lines. Lines 1, 2 and 5 rhyme, and so do lines 3 and 4."
+  },
+  "formWord": "Name or word",
+  "ofWords": "{n} of {max} words",
+  "ofSyll": "{n} of {max} syllables",
+  "startsWith": "Line {n}, starts with {x}",
+  "withHead": "Write it together",
+  "withHow": "Send this writing link to the others. Everybody adds a verse and sends their own writing link back. When you open one, the new verses drop into your poem.",
+  "withMe": "Your name",
+  "withMeHint": "Your name appears in small letters under your verses. You can leave it empty.",
+  "withCopy": "Copy writing link",
+  "withSend": "Send writing link",
+  "withJoin": "Join in. Your verse goes here.",
+  "withBack": "Send my verse back",
+  "withNew": "New verses added: {n}.",
+  "withSame": "There is nothing new in this link.",
+  "withWrong": "This writing link won’t open. Ask the sender to send it again.",
+  "withText": "Write our poem with us",
+  "filmWho": "Voice",
+  "voices": {
+   "none": "None",
+   "read": "Reading voice",
+   "own": "My own voice"
+  },
+  "ownHow": "Read each screen aloud. Your recording stays on this device and only goes into the film.",
+  "ownRec": "Record",
+  "ownNow": "Now read aloud: {n} of {max}",
+  "ownNext": "Next screen",
+  "ownAgain": "Again",
+  "ownHear": "Listen",
+  "ownNo": "Your microphone isn’t working, or this page may not use it. You can allow it next to the address bar.",
+  "ownMissing": "Screens without a voice: {n}. They stay silent."
  },
  "faq": [
   [
@@ -379,7 +431,7 @@
   ],
   [
    "How do I put a poem on a present?",
-   "Choose “Give your poem” and then QR code. Print it and stick it on the present. Whoever scans it with a phone sees the poem."
+   "Choose “Give” and then QR code. Print it and stick it on the present. Whoever scans it with a phone sees the poem."
   ],
   [
    "How does the rhyming dictionary work?",
@@ -400,6 +452,14 @@
   [
    "Can the poem be read aloud?",
    "Yes. Tap the play button in the poem. Your phone reads it and turns the pages, with the music box in the background if you like."
+  ],
+  [
+   "Can we write a poem together?",
+   "Yes. Under Give, below the link, open “Write it together”. Everybody adds a verse and sends the link back. Nobody needs an account."
+  ],
+  [
+   "Can my own voice be in the film?",
+   "Yes. Under Film pick “My own voice” and read each screen aloud. The recording stays on your own phone and only goes into the film."
   ]
  ],
  "poems": [

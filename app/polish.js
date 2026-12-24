@@ -6,7 +6,7 @@ const NAMES = {
   de: ['Weihnachten', 'Weihnachtsmann', 'Nikolaus', 'Deutschland', 'Mama', 'Papa', 'Oma', 'Opa'], fr: ['Noël', 'France', 'Paris'], es: ['Navidad', 'España', 'Papá Noel'],
   all: ['Disney', 'Disneyland', 'McDonald', 'YouTube', 'TikTok', 'Instagram', 'WhatsApp', 'Netflix', 'Lego', 'PlayStation', 'Nintendo', 'Minecraft', 'Pokémon']
 };
-const SMILEYS = [[/<3+/g, '❤️'], [/[:=]-?\)+/g, '🙂'], [/[:=]-?D+(?![\p{L}])/gu, '😄'], [/;-?\)+/g, '😉'], [/[:=]-?\(+/g, '🙁'], [/[:=]-?[pP](?![\p{L}])/gu, '😛'], [/(?<!\p{L})[xX]D+(?!\p{L})/gu, '😆'], [/:-?\*/g, '😘'], [/\\o\/|\\0\//g, '🙌']];
+const SMILEYS = [[/<3+/g, '❤️'], [/[:=]-?\)+/g, '🙂'], [/[:=]-?D+(?![\p{L}])/gu, '😄'], [/;-?\)+/g, '😉'], [/[:=]-?\(+/g, '🙁'], [/[:=]-?[pP](?![\p{L}])/gu, '😛'], [/(^|[^\p{L}])[xX]D+(?!\p{L})/gu, '$1😆'], [/:-?\*/g, '😘'], [/\\o\/|\\0\//g, '🙌']];
 const QUOTES = { nl: '“”', en: '“”', de: '„“', fr: '«\u202f»', es: '«»' };
 const upper = (s, lang) => lang === 'nl' && /^ij/i.test(s) ? 'IJ' + s.slice(2) : s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -20,16 +20,18 @@ function signs(line, lang) {
   const [open, ...close] = QUOTES[lang];
   let inside = false;
   s = s.replace(/["“”„]/g, () => (inside = !inside) ? open + (lang === 'fr' ? '\u202f' : '') : (lang === 'fr' ? '\u202f' : '') + close[close.length - 1]);
+  // Dutch people leave out the apostrophe: heb m gezien, in t water, met z n baard.
+  if (lang === 'nl') s = s.replace(/(^|\s)([zm]) n (?=\p{Ll})/gu, '$1$2’n ').replace(/(^|\p{L}{2} )([mt]|[kn](?= \p{Ll}{2}))(?= \p{Ll}|$|[.,!?])/gu, '$1’$2');
   s = s.replace(/(^|[\s(])'(?![tskn]\s)(\p{L}[^']*\p{L}[.,!?]?)'(?!\p{L})/giu, '$1‘$2’').replace(/['`´]/g, '’');
   return s;
 }
 
 function capitals(line, lang) {
   // 'k, 's and 't stay small in Dutch: 't Is, 's Avonds.
-  let s = line.replace(lang === 'nl' ? /^([^\p{L}\p{N}’']*[’'][tskn]\s+|[^\p{L}\p{N}]*)(\p{L}+)/u : /^([^\p{L}\p{N}]*)(\p{L}+)/u, (m, a, b) => a + upper(b, lang));
+  let s = line.replace(lang === 'nl' ? /^([^\p{L}\p{N}’']*[’'][tsknm]\s+|[^\p{L}\p{N}]*)(\p{L}+)/u : /^([^\p{L}\p{N}]*)(\p{L}+)/u, (m, a, b) => a + upper(b, lang));
   s = s.replace(/(\p{L}+)?([.!?]["”’»]?\s+[¿¡"“„«‘]?)(\p{Ll}+)/gu, (m, before, gap, word) => /^(?:bijv|etc|enz|mr|mw|dr|ca|nr|st|bv|z|vs|mrs|usw|bzw|sr|sra)$/i.test(before || '') ? m : (before || '') + gap + upper(word, lang));
-  if (lang === 'en') s = s.replace(/(?<![\p{L}\p{N}.’'-])i(?=$|[\s’',!?])/gu, 'I');
-  for (const name of [...NAMES[lang], ...NAMES.all]) s = s.replace(new RegExp(`(?<![\\p{L}])${name}(?![\\p{L}])`, 'giu'), m => m === m.toUpperCase() && m.length > 1 ? m : name);
+  if (lang === 'en') s = s.replace(/(^|[^\p{L}\p{N}.’'-])i(?=$|[\s’',!?])/gu, '$1I');
+  for (const name of [...NAMES[lang], ...NAMES.all]) s = s.replace(new RegExp(`(^|[^\\p{L}])(${name})(?![\\p{L}])`, 'giu'), (all, before, m) => before + (m === m.toUpperCase() && m.length > 1 ? m : name));
   return s;
 }
 const neat = (line, lang, how) => { let s = how.signs ? signs(line, lang) : line; if (how.caps) s = capitals(s, lang); return s; };

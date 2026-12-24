@@ -38,6 +38,8 @@ h1{margin:3.4rem 0 0;max-width:15em;font-weight:800;font-size:clamp(2.5rem,10.5v
 .verse p{margin:0;max-width:17em;text-align:center;font-size:clamp(1.75rem,7.6vw,3.4rem);line-height:1.2;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:anywhere}
 /* Smaller letters need more contrast. */.small .second{color:inherit}.medium p{font-size:clamp(1.5rem,6vw,2.5rem);max-width:20em}.small p{font-size:clamp(1.2rem,4.8vw,1.75rem);max-width:26em;line-height:1.35}
 .verse span{display:block}.second{color:var(--accent)}.gap{margin-top:.5em}
+.by{margin-top:.55em;font:700 max(1.35rem,.72em)/1.2 var(--hand)}
+.letters p{text-align:left}.letters .gap{margin-top:0}.letters .second{color:inherit}.first{color:var(--accent);font-size:1.35em;font-weight:800;line-height:1}
 .art{width:min(76vw,42vh,24rem);width:min(76vw,42svh,24rem)}
 button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:2rem;-webkit-tap-highlight-color:transparent}
 @media(min-width:820px){.verse{grid-template-columns:1fr 1.25fr;align-items:center;gap:5rem}.verse p{text-align:left}.flip{grid-template-columns:1.25fr 1fr}.flip .art{order:2}.bare{grid-template-columns:1fr}.bare p{text-align:center}}
@@ -45,9 +47,10 @@ button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:
 .end p{margin:0 auto;max-width:22em;font-size:clamp(1.35rem,5.2vw,2rem);line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
 .name{display:block;margin-top:.3em;color:var(--accent);font:700 clamp(2rem,11.5vw,6rem)/1.3 var(--hand);transform:rotate(-4deg)}
 .long-name .name{font-size:clamp(1.6rem,7vw,3.6rem)}
-.land{margin:1rem -1.5rem 0}.land svg{height:clamp(13rem,36vw,27rem);overflow:hidden}
-.credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(1.5rem + env(safe-area-inset-bottom));background:var(--ground);color:#17382c;font-size:1.05rem}
-.credit a{display:inline-block;padding:.6rem .2rem;color:inherit;font-weight:700;text-underline-offset:.2em}
+.land{margin:1rem -1.5rem 0}.land svg{height:clamp(13rem,35vw,86vh);overflow:hidden}
+/* Room for the round buttons, so they never lie on top of the last words. */
+.credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(5.25rem + env(safe-area-inset-bottom));text-wrap:balance;background:var(--ground);color:#17382c;font-size:1.05rem}
+.credit span{display:block}.credit a{display:inline-block;padding:.6rem .2rem;color:inherit;font-weight:700;text-underline-offset:.2em}
 .to{margin:.9rem 0 0;color:var(--accent);font:700 clamp(1.5rem,6.5vw,2.8rem)/1.3 var(--hand);overflow-wrap:anywhere}
 .top{position:absolute;top:calc(.6rem + env(safe-area-inset-top));right:1rem;padding:.7rem .4rem;color:inherit;font-size:1.05rem;text-underline-offset:.25em}
 .near{font-weight:inherit;white-space:nowrap}.sym{display:inline-block;width:1.15em;margin:0 .08em 0 .22em;vertical-align:-.18em}.sym *{animation:none!important}
@@ -64,7 +67,7 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #wrap span{padding:.2rem 1.6rem 1rem;background:#fffaf0;color:#1c2430;border-radius:0 0 .8rem .8rem;font-size:1.1rem;width:min(84vw,20rem);box-sizing:border-box;margin-top:-1px}
 #wrap.open::before{transform:translateX(-102%)}#wrap.open::after{transform:translateX(102%)}#wrap.open button{opacity:0;transform:scale(1.5)}
 .wrapped{overflow:hidden}.wrapped #play,.wrapped #tune{visibility:hidden}
-#tune{position:fixed;z-index:3;right:calc(1rem + env(safe-area-inset-right));bottom:calc(5rem + env(safe-area-inset-bottom));width:3.25rem;height:3.25rem;padding:.8rem;border:2px solid var(--accent);border-radius:50%;background:#0c2738;color:var(--accent);cursor:pointer;display:none}
+#tune{position:fixed;z-index:3;right:calc(5rem + env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));width:3.25rem;height:3.25rem;padding:.8rem;border:2px solid var(--accent);border-radius:50%;background:#0c2738;color:var(--accent);cursor:pointer;display:none}
 .js #tune,.preview #tune{display:block}#tune .cut{display:none}#tune[aria-pressed=true] .cut{display:inline}
 .bite{opacity:0}.b1 .bite1,.b2 .bite1,.b2 .bite2,.b3 .bite1,.b3 .bite2,.b3 .bite3{opacity:1}
 @media(prefers-reduced-motion:no-preference){
@@ -75,7 +78,7 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .more svg{animation:dip 2.2s ease-in-out infinite}.bob{animation:dip 3s ease-in-out infinite}.float{animation:float 6s ease-in-out infinite}
 .shake{animation:shake 3.2s infinite}.shake:nth-child(2){animation-delay:.5s}.shake:nth-child(3){animation-delay:1s}
 .spark{animation:spark 3s ease-out infinite}.spark:nth-of-type(2){animation-delay:1s}.spark:nth-of-type(3){animation-delay:1.9s}
-.glow{animation:glow 4s ease-in-out infinite}button.art{transition:transform .18s}button.art:active{transform:scale(.95) rotate(-2deg)}
+.glow{animation:glow 4s ease-in-out infinite}.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame 2.4s ease-in-out infinite}button.art{transition:transform .18s}button.art:active{transform:scale(.95) rotate(-2deg)}
 .js .art,.js .verse span,.js .end p{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .art{transform:translateY(40px) scale(.86) rotate(-5deg)}.js .second{transition-delay:.4s}
 .js .in .art,.js .in span,.js .end.in p{opacity:1;transform:none}.js .end.in .name{transform:rotate(-4deg)}}
@@ -91,6 +94,7 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes shake{0%,12%,100%{transform:none}3%,9%{transform:rotate(-3deg)}6%{transform:rotate(3deg)}}
 @keyframes spark{0%{transform:scale(.1);opacity:0}15%{opacity:1}60%,100%{transform:scale(1.12);opacity:0}}
 @keyframes glow{50%{opacity:.72}}
+@keyframes flame{25%{transform:scale(.96,1.04) skewX(1.5deg)}60%{transform:scale(1.03,.95) skewX(-1.5deg)}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -200,7 +204,10 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
   const amount = !colours.length ? 0 : fall === 'snow' ? 110 : 46, small = innerWidth < 700;
   const stars = Array.from({ length: sheet.dataset.stars ? (amount ? 70 : 170) : 0 }, () => ({ x: R(), y: R(), r: .5 + R() * (amount ? 1.1 : 1.6), f: R() * 6.28 }));
   const flakes = Array.from({ length: small ? amount / 2 : amount }, () => { const z = R(); return { x: R(), y: R(), r: 1 + z * z * 3.4, f: R() * 6.28, c: colours[Math.floor(R() * colours.length)] }; });
-  let w, h, last = 0, lean = 0;
+  let w, h, last = 0, lean = 0, turns = 0, words = [];
+  // What falls gets faint behind words, so it never looks like a dot on a letter.
+  const written = [...document.querySelectorAll('h1,.to,.verse p,.end p')], look2 = () => { words = written.map(x => x.getBoundingClientRect()).filter(b => b.bottom > 0 && b.top < h); };
+  const clear = (x, y) => { let near = 1; for (const b of words) { const d = Math.max(b.left - x, x - b.right, b.top - y, y - b.bottom, 0); near = Math.min(near, .12 + d / 36); } return near; };
   // On phones that tell how they are held, the snow drifts along.
   const tilt = e => { if (e.gamma !== null) lean += (Math.max(-40, Math.min(40, e.gamma)) - lean) * .08; };
   if (!calm && !still) addEventListener('deviceorientation', tilt);
@@ -212,16 +219,16 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
   const draw = now => {
     if (!alive) return;
     const dt = Math.min(now - last, 50) / 1000; last = now;
-    pen.clearRect(0, 0, w, h);
+    pen.clearRect(0, 0, w, h); if (turns++ % 4 === 0) look2();
     const far = scrollY / Math.max(1, document.documentElement.scrollHeight - h);
     pen.fillStyle = '#fff4dc';
-    for (const s of stars) { pen.globalAlpha = (.35 + .3 * Math.sin(now / 900 + s.f)) * (1 - far * (amount ? .8 : .4)); dot(s.x * w, s.y * h, s.r); }
+    for (const s of stars) { pen.globalAlpha = (.35 + .3 * Math.sin(now / 900 + s.f)) * (1 - far * (amount ? .8 : .4)) * clear(s.x * w, s.y * h); dot(s.x * w, s.y * h, s.r); }
     for (const v of flakes) {
       if (!calm) v.y += v.r * (fall === 'lights' ? -9 : 17) * dt / h;
       if (!calm && lean) v.x = (v.x + lean * v.r * .35 * dt / w + 1) % 1;
       if (v.y > 1.03) { v.y = -.03; v.x = R(); } else if (v.y < -.03) { v.y = 1.03; v.x = R(); }
       const x = v.x * w + Math.sin(now / 1600 + v.f) * 14, y = v.y * h;
-      pen.fillStyle = v.c; pen.globalAlpha = Math.min(.9, .35 + v.r / 8);
+      pen.fillStyle = v.c; pen.globalAlpha = Math.min(.9, .35 + v.r / 8) * clear(x, y);
       if (fall === 'snow') { dot(x, y, v.r); continue; }
       if (fall === 'lights') { pen.globalAlpha *= .22; dot(x, y, v.r * 4); pen.globalAlpha *= 4; dot(x, y, v.r); continue; }
       pen.save(); pen.translate(x, y); pen.rotate(v.f + now / 1400 * (v.f > 3 ? 1 : -1));

@@ -29,7 +29,7 @@
   "symbols": "Dessins dans le texte",
   "theme": "Ambiance",
   "art": "Dessins",
-  "private": "Ton poème reste dans ce navigateur et dans le lien que tu partages. Il n’est enregistré nulle part.",
+  "private": "Ton poème est seulement sur cet appareil. Personne ne le voit avant que tu partages le lien.",
   "give": "Offrir le poème",
   "look": "Voir",
   "edit": "Continuer à écrire",
@@ -39,7 +39,6 @@
   "none": "Aucun",
   "emoji": "Ou un emoji",
   "use": "Utiliser",
-  "gift": "Prêt à offrir",
   "saveCode": "Enregistrer le QR code",
   "link": "Lien",
   "copy": "Copier le lien",
@@ -47,13 +46,11 @@
   "open": "Le voir",
   "inside": "Tout le poème est dans le lien. Si tu changes quelque chose, partage le nouveau lien.",
   "tooLong": "Ce poème est trop long pour un lien. Enregistre-le ci-dessous comme page web et envoie ce fichier.",
-  "files": "En fichier",
   "savePage": "Page web",
   "saveFile": "Poème à modifier plus tard",
   "copied": "Lien copié",
   "first": "Écris d’abord une ligne, ou commence avec l’exemple",
   "cleared": "Effacé.",
-  "replaced": "Ton poème précédent a été remplacé.",
   "back": "Récupérer",
   "wrong": "Ce n’est pas un fichier de poème",
   "long": "Trop long pour un QR code. Le lien fonctionne.",
@@ -150,7 +147,7 @@
     "Il n’y a pas de base de données. Ce que tu écris est dans ton navigateur et dans le lien que tu partages."
    ],
    [
-    "Gratuit, sans petites lignes",
+    "Gratuit, sans petits caractères",
     "Pas de compte, pas de pub, pas de cookies. Le code est dans le domaine public, chacun en fait ce qu’il veut."
    ],
    [
@@ -194,10 +191,10 @@
   "first1": "Écris ta première ligne ici",
   "rhymesWith": "Rime avec « {w} »",
   "rhymeOk": "« {a} » rime avec « {b} ». Joli.",
-  "rhymeFew": "Presque rien ne rime avec « {w} ». Termine plutôt par un autre mot.",
+  "rhymeFew": "Peu de mots riment avec « {w} ». Un autre mot à la fin rend la suite plus facile.",
   "rhymeMany": "{n} mots riment avec « {w} ». Bon choix.",
   "rhymeTip": "Termine ta ligne par un mot qui a beaucoup de rimes.",
-  "near": "Rime presque",
+  "near": "Presque une rime",
   "rhymeLoad": "Le dictionnaire de rimes arrive",
   "rhymeFail": "Le dictionnaire de rimes n’est pas encore là. Il faut internet une fois.",
   "more": "Voir plus",
@@ -215,7 +212,7 @@
   "fonts": {
    "book": "Livre",
    "hand": "Plume",
-   "play": "Joueuse",
+   "play": "Ludique",
    "fairy": "Conte de fées",
    "type": "Machine à écrire"
   },
@@ -270,23 +267,23 @@
   "giveTag": "Autocollant NFC",
   "giveFile": "Fichier",
   "printCode": "Imprimer le QR code",
-  "cardHow": "Imprime une feuille A4 à 100 %, sans marges. Plie la moitié du haut vers l’arrière, puis la moitié gauche vers l’arrière. La couverture est devant, le poème à l’intérieur et le QR code au dos.",
+  "cardHow": "Imprime une feuille A4 à 100 %, sans marges.",
   "saveCard": "Imprimer la carte",
   "cardLong": "Une carte contient {n} strophes. Le reste est derrière le QR code.",
   "pictureHow": "Tout le poème sur une longue image.",
-  "savePicture": "Garder l’image",
+  "savePicture": "Enregistrer l’image",
   "sendPicture": "Partager l’image",
   "filmHow": "On joue ton poème et on l’enregistre. Cela prend {n} secondes. Garde cet écran ouvert.",
   "makeFilm": "Créer le film",
   "filming": "Encore {n} secondes",
   "filmReady": "Ton film est prêt.",
-  "saveFilm": "Garder le film",
+  "saveFilm": "Enregistrer le film",
   "sendFilm": "Partager le film",
   "filmMusic": "Avec musique",
   "noFilm": "Ce navigateur ne sait pas enregistrer de film. Une version récente de Chrome, Edge, Firefox ou Safari le peut.",
   "stopFilm": "Arrêter",
   "tagHow": "Un autocollant NFC vide coûte quelques centimes. Touche le bouton et approche ton téléphone de l’autocollant.",
-  "writeTag": "Écrire l’autocollant",
+  "writeTag": "Écrire sur l’autocollant",
   "tagHold": "Approche maintenant l’autocollant du téléphone",
   "tagDone": "C’est fait. Approche un téléphone de l’autocollant pour essayer.",
   "tagFail": "Ça n’a pas marché. Le NFC est-il activé, et l’autocollant assez grand ? Ce poème demande {n} octets.",
@@ -307,7 +304,7 @@
   "appHead": "Mets-le avec tes applis",
   "appLead": "Il s’ouvre alors dans sa propre fenêtre et marche sans internet.",
   "appHow": {
-   "ready": "Une seule touche suffit.",
+   "ready": "Un seul appui suffit.",
    "ios": "Dans Safari, touche le bouton de partage et choisis « Sur l’écran d’accueil ».",
    "mac": "Dans Safari, choisis Fichier puis « Ajouter au Dock ».",
    "firefoxWin": "Dans Firefox, clique sur le bouton d’appli dans la barre d’adresse, à côté de l’étoile.",
@@ -329,7 +326,7 @@
    "voice": "Lire les poèmes à voix haute",
    "awake": "Garder l’écran allumé pendant la lecture",
    "float": "Aperçu dans une fenêtre à part",
-   "tag": "Écrire des autocollants NFC",
+   "tag": "Écrire sur des autocollants NFC",
    "install": "S’installer avec un bouton"
   },
   "yes": "Oui",
@@ -343,7 +340,6 @@
   "syllables": "{n} syllabes",
   "guess": "On ne connaît pas « {w} », mais ça sonne comme « {like} ».",
   "wordCopied": "« {w} » copié",
-  "wordAdded": "« {w} » est dans ton poème",
   "ideasHead": "Des idées pour commencer",
   "ideasLead": "Prends un poème entier et fais-le tien, ou choisis des strophes.",
   "loose": "Strophes à prendre",
@@ -353,12 +349,6 @@
   "whole": "Poèmes entiers",
   "float": "Fenêtre à part",
   "drop": "Lâche pour ouvrir",
-  "legend": "Ton poème sur un téléphone",
-  "sections": [
-   "Texte",
-   "Style",
-   "Dessins"
-  ],
   "tips": "Conseils",
   "verses": "Des vers à utiliser",
   "exampleHead": "Un exemple",
@@ -369,8 +359,70 @@
   "rhymeCta": "Fais-en un poème",
   "cardScan": "Scanne-moi et le poème prend vie",
   "filmFast": "Ton film durera {n} secondes. Le créer va souvent plus vite.",
-  "filmVoice": "Avec une voix qui le lit. La voix est téléchargée une fois, {n} Mo.",
-  "voiceLoad": "La voix répète ton poème"
+  "filmVoice": "La voix de lecture est téléchargée une fois, {n} Mo.",
+  "voiceLoad": "La voix répète ton poème",
+  "noNet": "Ça ne marche pas. As-tu internet ? Réessaie dans un instant.",
+  "full": "Ton navigateur ne peut rien enregistrer. Partage ton poème ou garde-le dans un fichier avant de fermer cette page.",
+  "kept": "Enregistré sur cet appareil",
+  "pasteIt": "Copié. Colle maintenant le lien dans ton message.",
+  "viewTitle": "Un poème pour toi 💌",
+  "viewDesc": "Touche pour le lire.",
+  "viewNo": "Active JavaScript pour lire ce poème.",
+  "cardSteps": [
+   "Plie le haut vers l’arrière",
+   "Plie la gauche vers l’arrière",
+   "Voilà, la couverture est devant"
+  ],
+  "greetsQuiet": [
+   "Avec tout notre amour,",
+   "Pour toujours dans nos cœurs,",
+   "Repose en paix,",
+   "De tout cœur avec vous,"
+  ],
+  "form": "Forme",
+  "forms": {
+   "free": "Libre",
+   "name": "Acrostiche",
+   "elf": "Onze mots",
+   "haiku": "Haïku",
+   "limerick": "Limerick"
+  },
+  "formHow": {
+   "name": "Chaque ligne commence par une lettre du prénom.",
+   "elf": "Onze mots sur cinq lignes : 1, 2, 3, 4 et encore 1. Pas besoin de rimes.",
+   "haiku": "Trois lignes de 5, 7 et 5 syllabes. Pas besoin de rimes.",
+   "limerick": "Cinq lignes. Les lignes 1, 2 et 5 riment, les lignes 3 et 4 aussi."
+  },
+  "formWord": "Prénom ou mot",
+  "ofWords": "{n} mots sur {max}",
+  "ofSyll": "{n} syllabes sur {max}",
+  "startsWith": "Ligne {n}, commence par {x}",
+  "withHead": "Écrire à plusieurs",
+  "withHow": "Envoie ce lien d’écriture aux autres. Chacun ajoute une strophe et renvoie son propre lien. Quand tu en ouvres un, les nouvelles strophes arrivent dans ton poème.",
+  "withMe": "Ton prénom",
+  "withMeHint": "Ton prénom apparaît en petit sous tes strophes. Tu peux le laisser vide.",
+  "withCopy": "Copier le lien d’écriture",
+  "withSend": "Envoyer le lien d’écriture",
+  "withJoin": "Écris avec nous. Ta strophe vient ici.",
+  "withBack": "Renvoyer ma strophe",
+  "withNew": "Nouvelles strophes : {n}.",
+  "withSame": "Il n’y a rien de nouveau dans ce lien.",
+  "withWrong": "Ce lien d’écriture ne s’ouvre pas. Demande qu’on te le renvoie.",
+  "withText": "Écris notre poème avec nous",
+  "filmWho": "Voix",
+  "voices": {
+   "none": "Aucune",
+   "read": "Voix de lecture",
+   "own": "Ma propre voix"
+  },
+  "ownHow": "Lis chaque écran à voix haute. Ton enregistrement reste sur cet appareil et ne va que dans le film.",
+  "ownRec": "Enregistrer ma voix",
+  "ownNow": "Lis maintenant : {n} sur {max}",
+  "ownNext": "Écran suivant",
+  "ownAgain": "Refaire",
+  "ownHear": "Écouter",
+  "ownNo": "Ton micro ne marche pas, ou cette page n’y a pas accès. Tu peux l’autoriser à côté de la barre d’adresse.",
+  "ownMissing": "Écrans sans voix : {n}. Ils restent muets."
  },
  "faq": [
   [
@@ -379,7 +431,7 @@
   ],
   [
    "Comment mettre un poème sur un cadeau ?",
-   "Choisis « Offrir ton poème » puis QR code. Imprime-le et colle-le sur le cadeau. Qui le scanne avec un téléphone voit le poème."
+   "Choisis « Offrir » puis QR code. Imprime-le et colle-le sur le cadeau. Qui le scanne avec un téléphone voit le poème."
   ],
   [
    "Comment marche le dictionnaire de rimes ?",
@@ -400,6 +452,14 @@
   [
    "Le poème peut-il être lu à voix haute ?",
    "Oui. Touche le bouton de lecture dans le poème. Ton téléphone le lit et tourne les pages, avec la boîte à musique en fond si tu veux."
+  ],
+  [
+   "Peut-on écrire un poème à plusieurs ?",
+   "Oui. Dans Offrir, sous le lien, ouvre « Écrire à plusieurs ». Chacun ajoute une strophe et renvoie le lien. Personne n’a besoin de compte."
+  ],
+  [
+   "Est-ce que ma propre voix peut aller dans le film ?",
+   "Oui. Dans Film, choisis « Ma propre voix » et lis chaque écran à voix haute. L’enregistrement reste sur ton téléphone et ne va que dans le film."
   ]
  ],
  "poems": [
@@ -623,8 +683,8 @@
     "Avec des cadeaux tout autour"
    ],
    [
-    "Il a ouvert son grand livre d’or",
-    "Ton nom y brille comme un trésor"
+    "Dans son grand livre tout en or",
+    "Ton nom brille comme un trésor"
    ],
    [
     "Mets une carotte dans ton soulier",

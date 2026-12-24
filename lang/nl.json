@@ -29,7 +29,7 @@
   "symbols": "Tekeningen in de tekst",
   "theme": "Sfeer",
   "art": "Tekeningen",
-  "private": "Je gedicht blijft in deze browser en in de link die je deelt. Het wordt nergens opgeslagen.",
+  "private": "Je gedicht staat alleen op dit apparaat. Niemand ziet het tot jij de link deelt.",
   "give": "Geef je gedicht",
   "look": "Bekijk",
   "edit": "Schrijf verder",
@@ -39,7 +39,6 @@
   "none": "Geen",
   "emoji": "Of een emoji",
   "use": "Gebruik",
-  "gift": "Klaar om te geven",
   "saveCode": "Bewaar QR-code",
   "link": "Link",
   "copy": "Kopieer link",
@@ -47,13 +46,11 @@
   "open": "Bekijk het",
   "inside": "Het hele gedicht zit in de link. Verander je iets, deel dan de nieuwe link.",
   "tooLong": "Dit gedicht is te lang voor een link. Bewaar het hieronder als webpagina en stuur dat bestand.",
-  "files": "Als bestand",
   "savePage": "Webpagina",
   "saveFile": "Gedicht om later te bewerken",
   "copied": "Link gekopieerd",
   "first": "Schrijf eerst een regel, of begin met het voorbeeld",
   "cleared": "Leeggemaakt.",
-  "replaced": "Je vorige gedicht is vervangen.",
   "back": "Terughalen",
   "wrong": "Dit is geen gedichtbestand",
   "long": "Te lang voor een QR-code. De link werkt wel.",
@@ -194,7 +191,7 @@
   "first1": "Schrijf hier je eerste regel",
   "rhymesWith": "Rijmt op “{w}”",
   "rhymeOk": "“{a}” rijmt op “{b}”. Mooi.",
-  "rhymeFew": "Op “{w}” rijmt bijna niets. Eindig liever op een ander woord.",
+  "rhymeFew": "Op “{w}” rijmt weinig. Met een ander woord aan het eind wordt het makkelijker.",
   "rhymeMany": "Op “{w}” rijmen {n} woorden. Goede keus.",
   "rhymeTip": "Eindig je regel op een woord waar veel op rijmt.",
   "near": "Bijna rijm",
@@ -270,7 +267,7 @@
   "giveTag": "NFC-sticker",
   "giveFile": "Bestand",
   "printCode": "Print QR-code",
-  "cardHow": "Print één A4 op 100%, zonder marges. Vouw de bovenste helft naar achteren, en daarna de linkerhelft naar achteren. De voorkant zit vooraan, het gedicht binnenin en de QR-code achterop.",
+  "cardHow": "Print één A4 op 100%, zonder marges.",
   "saveCard": "Print de kaart",
   "cardLong": "Er passen {n} verzen op een kaart. De rest staat achter de QR-code.",
   "pictureHow": "Het hele gedicht op één lange afbeelding.",
@@ -343,7 +340,6 @@
   "syllables": "{n} lettergrepen",
   "guess": "We kennen “{w}” niet, maar het klinkt als “{like}”.",
   "wordCopied": "“{w}” gekopieerd",
-  "wordAdded": "“{w}” staat in je gedicht",
   "ideasHead": "Ideeën om mee te beginnen",
   "ideasLead": "Kies een heel gedicht en maak het van jezelf, of pak losse verzen.",
   "loose": "Losse verzen",
@@ -353,12 +349,6 @@
   "whole": "Hele gedichten",
   "float": "Los venster",
   "drop": "Laat los om te openen",
-  "legend": "Je gedicht op een telefoon",
-  "sections": [
-   "Tekst",
-   "Uiterlijk",
-   "Tekeningen"
-  ],
   "tips": "Tips",
   "verses": "Verzen om te gebruiken",
   "exampleHead": "Een voorbeeld",
@@ -369,8 +359,70 @@
   "rhymeCta": "Maak er een gedicht mee",
   "cardScan": "Scan mij, dan komt het gedicht tot leven",
   "filmFast": "Je filmpje wordt {n} seconden lang. Het maken gaat meestal sneller.",
-  "filmVoice": "Met voorleesstem. De stem wordt één keer opgehaald, {n} MB.",
-  "voiceLoad": "De voorleesstem oefent je gedicht"
+  "filmVoice": "De voorleesstem wordt één keer opgehaald, {n} MB.",
+  "voiceLoad": "De voorleesstem oefent je gedicht",
+  "noNet": "Dat lukt nu niet. Heb je internet? Probeer het zo nog eens.",
+  "full": "Je browser kan niets bewaren. Deel je gedicht of bewaar het als bestand, voor je deze pagina sluit.",
+  "kept": "Bewaard op dit apparaat",
+  "pasteIt": "Gekopieerd. Plak de link nu in je berichtje.",
+  "viewTitle": "Een gedicht voor jou 💌",
+  "viewDesc": "Tik om het te lezen.",
+  "viewNo": "Zet JavaScript aan om dit gedicht te lezen.",
+  "cardSteps": [
+   "Vouw de bovenkant naar achteren",
+   "Vouw de linkerkant naar achteren",
+   "Klaar: de voorkant zit vooraan"
+  ],
+  "greetsQuiet": [
+   "In liefdevolle herinnering,",
+   "Voor altijd in ons hart,",
+   "Rust zacht,",
+   "Met veel sterkte van"
+  ],
+  "form": "Vorm",
+  "forms": {
+   "free": "Vrij",
+   "name": "Naamgedicht",
+   "elf": "Elfje",
+   "haiku": "Haiku",
+   "limerick": "Limerick"
+  },
+  "formHow": {
+   "name": "Elke regel begint met een letter van de naam.",
+   "elf": "Elf woorden op vijf regels: 1, 2, 3, 4 en weer 1. Rijmen hoeft niet.",
+   "haiku": "Drie regels met 5, 7 en 5 lettergrepen. Rijmen hoeft niet.",
+   "limerick": "Vijf regels. Regel 1, 2 en 5 rijmen op elkaar, en regel 3 en 4 ook."
+  },
+  "formWord": "Naam of woord",
+  "ofWords": "{n} van {max} woorden",
+  "ofSyll": "{n} van {max} lettergrepen",
+  "startsWith": "Regel {n}, begint met {x}",
+  "withHead": "Samen schrijven",
+  "withHow": "Stuur deze schrijflink naar de rest. Iedereen zet er een vers bij en stuurt zijn eigen schrijflink terug. Open je zo’n link, dan komen de nieuwe verzen vanzelf in jouw gedicht.",
+  "withMe": "Jouw naam",
+  "withMeHint": "Je naam komt klein onder jouw verzen. Leeg laten mag.",
+  "withCopy": "Kopieer schrijflink",
+  "withSend": "Verstuur schrijflink",
+  "withJoin": "Schrijf mee. Jouw vers komt hier.",
+  "withBack": "Stuur mijn vers terug",
+  "withNew": "Nieuwe verzen erbij: {n}.",
+  "withSame": "In deze link staat niets nieuws.",
+  "withWrong": "Deze schrijflink is niet te openen. Vraag of iemand hem nog een keer stuurt.",
+  "withText": "Schrijf mee aan ons gedicht",
+  "filmWho": "Stem",
+  "voices": {
+   "none": "Geen",
+   "read": "Voorleesstem",
+   "own": "Mijn eigen stem"
+  },
+  "ownHow": "Lees elk scherm voor. Je opname blijft op dit apparaat en zit alleen in het filmpje.",
+  "ownRec": "Neem op",
+  "ownNow": "Lees nu voor: {n} van {max}",
+  "ownNext": "Volgend scherm",
+  "ownAgain": "Opnieuw",
+  "ownHear": "Luister",
+  "ownNo": "Je microfoon doet het niet, of deze pagina mag hem niet gebruiken. Dat zet je aan naast de adresbalk.",
+  "ownMissing": "Schermen zonder stem: {n}. Die blijven stil."
  },
  "faq": [
   [
@@ -379,7 +431,7 @@
   ],
   [
    "Hoe zet ik een gedicht op een cadeau?",
-   "Kies “Geef je gedicht” en daarna QR-code. Print hem en plak hem op het cadeau. Wie hem scant met een telefoon, ziet het gedicht."
+   "Kies “Geven” en daarna QR-code. Print hem en plak hem op het cadeau. Wie hem scant met een telefoon, ziet het gedicht."
   ],
   [
    "Hoe werkt het rijmwoordenboek?",
@@ -400,6 +452,14 @@
   [
    "Kan het gedicht worden voorgelezen?",
    "Ja. Tik op de afspeelknop in het gedicht. Je telefoon leest het voor en bladert mee, met het speeldoosje op de achtergrond als je dat wilt."
+  ],
+  [
+   "Kunnen we samen een gedicht schrijven?",
+   "Ja. Open bij Geven, onder de link, “Samen schrijven”. Iedereen zet er een vers bij en stuurt de link terug. Niemand heeft een account nodig."
+  ],
+  [
+   "Kan mijn eigen stem in het filmpje?",
+   "Ja. Kies bij Filmpje “Mijn eigen stem” en lees elk scherm voor. De opname blijft op je eigen telefoon en zit alleen in het filmpje."
   ]
  ],
  "poems": [

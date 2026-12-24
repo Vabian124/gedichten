@@ -1,22 +1,23 @@
 // Ways to give a poem: link, QR code, printed card, picture, film, NFC sticker and files. Loaded when somebody gets there.
 let gift = null, way = 'link';
-const theLink = code => new URL(PAGE.up + 'g/#' + code, location.href).href;
+// The page for shared poems exists in every language, so the preview in a message is in the language of the poem.
+const theLink = (code, l) => new URL(`${PAGE.up}g/${l === 'nl' ? '' : l + '/'}#${code}`, location.href).href;
 const canSend = f => reading(() => navigator.canShare({ files: [f] }));
 
 async function give() {
   const p = tidy(current()), key = JSON.stringify(p);
   if (!gift || gift.key !== key) {
-    const code = await toLink(p), url = theLink(code);
+    const code = await toLink(p), url = theLink(code, p.lang);
     gift = { key, p, url, linked: code.length <= MAX_LINK, scan: url.length < 2300, bytes: url.length + 12 };
     if (film) { film.stop = true; film = null; }
-    $('link').value = url; $('open').href = url; $('send').hidden = !navigator.share;
+    $('link').value = url; $('open').href = url; $('me').value = shelf.me;
     $('link-set').hidden = !gift.linked; document.querySelector('.too-long').hidden = gift.linked;
   }
   $('tab-tag').hidden = !('NDEFReader' in window) || !gift.linked; $('tab-code').hidden = !gift.scan;
   open_(($('tab-' + way) || {}).hidden ? 'link' : way);
 }
 function open_(name) {
-  way = name;
+  way = name; hush();
   document.querySelectorAll('[data-way]').forEach(b => { b.setAttribute('aria-selected', String(b.dataset.way === name)); b.tabIndex = b.dataset.way === name ? 0 : -1; });
   document.querySelectorAll('[role=tabpanel]').forEach(x => x.hidden = x.id !== 'way-' + name);
   ({ code: drawCode, card: drawCard, picture: drawPicture, film: filmForm })[name]?.();
@@ -29,7 +30,9 @@ document.querySelector('.ways').addEventListener('keydown', e => {
 });
 
 /* ---------- Link and QR code ---------- */
-$('copy').onclick = async () => { await copy($('link').value); $('copy').textContent = w.copied; if (navigator.vibrate) navigator.vibrate(15); setTimeout(() => $('copy').textContent = w.copy, 2500); };
+// On a phone sending comes first, on a computer copying.
+$('send').hidden = !navigator.share; $(mobile ? 'copy' : 'send').classList.add('line'); if (!mobile) $('copy').after($('send'));
+$('copy').onclick = async () => { await copy($('link').value); $('copy').textContent = w.copied; note(w.pasteIt); if (navigator.vibrate) navigator.vibrate(15); setTimeout(() => $('copy').textContent = w.copy, 2500); };
 $('link').onfocus = e => e.target.select();
 $('send').onclick = () => navigator.share({ title: heading(gift.p), url: gift.url }).catch(() => {});
 const codeSize = m => Math.max(3, Math.ceil(m.length * .06 + .5));
@@ -46,23 +49,24 @@ function onPaper(html) { $('paper').innerHTML = html; const done = () => { $('pa
 $('print-code').onclick = () => { const m = qr(gift.url), size = codeSize(m) + 1; onPaper(`<div class="slip"><div style="width:${size}cm">${codeSvg(m)}</div><p>${esc(gift.p.to ? put(WORDS[gift.p.lang].to + ' {to}', { to: gift.p.to }) : heading(gift.p))}</p></div>`); };
 
 /* ---------- Card: one sheet, folded twice ---------- */
-function card() {
+const foldLine = (v, l) => { const x = esc(l); return `<span>${v.letters ? x.replace(/^([^\p{L}\p{N}&]*)([\p{L}\p{N}])/u, '$1<b class="first">$2</b>') : x}</span>`; };
+function folded() {
   const p = gift.p, t = THEMES[p.theme], W = WORDS[p.lang], lines = p.verses.map(v => v.lines.length + .8);
   // Up to eight lines fit on the right page, with a drawing on the left. More goes on both pages.
   let sum = 0, fits = lines.findIndex(n => (sum += n) > 27); if (fits < 0) fits = lines.length;
   const total = lines.slice(0, fits).reduce((a, b) => a + b, 0), both = total > 11, end = p.closing || p.name ? `<p class="end">${esc(p.closing).replace(/\n/g, '<br>')} <b>${esc(p.name)}</b></p>` : '';
   let half = fits; if (both) { let n = 0; half = lines.findIndex(x => (n += x) >= total / 2) + 1; }
-  const verse = v => `<p>${v.lines.map(l => `<span>${esc(l)}</span>`).join('')}</p>`, longest = Math.max(...p.verses.slice(0, fits).flatMap(v => v.lines.map(l => l.length)));
-  size = (Math.min(both ? 5 : 6.4, 178 / Math.max(26, longest)) * FONTS[p.font].size).toFixed(2);
+  const names = signed(p), verse = v => `<p${p.letters ? ' class="letters"' : ''}>${v.lines.map(l => foldLine(p, l)).join('')}${names && v.by ? `<i>${esc(v.by)}</i>` : ''}</p>`, longest = Math.max(...p.verses.slice(0, fits).flatMap(v => v.lines.map(l => l.length)));
+  const size = (Math.min(both ? 5 : 6.4, 178 / Math.max(26, longest)) * FONTS[p.font].size).toFixed(2);
   const left = both ? p.verses.slice(0, half).map(verse).join('') : `<div class="one">${p.verses[0].drawing ? picture(p.verses[0].drawing, 'card') : ''}</div>`;
   const right = (both ? p.verses.slice(half, fits) : p.verses.slice(0, fits)).map(verse).join('') + end;
   return { left: fits, html: `<div class="sheet" style="--poem:Gedicht${p.font},${esc(FONTS[p.font].rest)};--line:${size}mm">
 <div class="leaf flip"><div class="text">${right}</div></div><div class="leaf flip"><div class="text">${left}</div></div>
 <div class="leaf back">${gift.scan ? `<div class="scan">${codeSvg(qr(gift.url))}</div><p>${esc(w.cardScan)}</p>` : ''}</div>
-<div class="leaf cover"><i style="background:radial-gradient(circle at 42% 38%,${t.moon})"><svg viewBox="0 0 320 330">${FACE[t.face]}</svg></i><h1>${esc(heading(p))}</h1>${p.to ? `<p>${W.to} ${esc(p.to)}</p>` : ''}</div></div>` };
+<div class="leaf cover"><i style="background:radial-gradient(circle at 42% 38%,${t.moon})"><svg viewBox="0 0 320 330">${FACE[t.face]}</svg></i><h1>${esc(cover(p))}</h1>${p.to ? `<p>${W.to} ${esc(p.to)}</p>` : ''}</div></div>` };
 }
-function drawCard() { const c = card(); $('card-show').innerHTML = c.html; $('card-long').textContent = c.left < gift.p.verses.length ? put(w.cardLong, { n: c.left }) : ''; }
-$('print-card').onclick = () => onPaper(card().html);
+function drawCard() { const c = folded(); $('card-show').innerHTML = c.html; $('card-long').textContent = c.left < gift.p.verses.length ? put(w.cardLong, { n: c.left }) : ''; }
+$('print-card').onclick = () => onPaper(folded().html);
 
 /* ---------- Drawing the poem on a canvas, for the picture and the film ---------- */
 const mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - f) + parseInt(b.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('');
@@ -113,9 +117,11 @@ function moon(pen, a, x, y, r, time) {
 // One screen of the poem in a box of W by H. time: seconds since it came into view.
 function drawScreen(pen, a, W, H, i, time) {
   const { p, t, f } = a, mid = W / 2, base = Math.min(W, H * .62), show = k => ease((time - k) / .8);
-  const write = (block, y, colour, k) => { pen.textAlign = 'center'; pen.textBaseline = 'alphabetic'; for (const r of block.rows.flat()) { y += block.size * 1.2; pen.globalAlpha = show(k); pen.fillStyle = colour; pen.fillText(r, mid, y - block.size * .28 + (1 - show(k)) * H * .025); } pen.globalAlpha = 1; return y; };
+  // The glow in the colour of the sky keeps snow away from the letters.
+  const row = (r, y, left, other) => { if (left === null) return pen.fillText(r, mid, y); pen.textAlign = 'left'; if (!other) return pen.fillText(r, left, y); const [, a_, b] = r.match(/^([^\p{L}\p{N}]*[\p{L}\p{N}])(.*)$/u) || [0, '', r], own = pen.fillStyle; pen.fillStyle = other; pen.fillText(a_, left, y); const w = pen.measureText(a_).width; pen.fillStyle = own; pen.fillText(b, left + w, y); };
+  const write = (block, y, colour, k, left = null, first = '') => { pen.save(); pen.textAlign = 'center'; pen.textBaseline = 'alphabetic'; pen.shadowColor = a.back || t.sky[2]; for (const [n, r] of block.rows.flat().entries()) { y += block.size * 1.2; pen.globalAlpha = show(k); pen.fillStyle = colour; for (const blur of [.5, .16]) { pen.shadowBlur = block.size * blur; row(r, y - block.size * .28 + (1 - show(k)) * H * .025, left, n ? '' : first); } } pen.restore(); return y; };
   if (i === 0) {
-    const title = fitText(pen, [heading(p)], s => `${f.weight} ${s}px ${a.family}`, base * .16 * f.size, W * .84, H * .26), r = base * .33;
+    const title = fitText(pen, [cover(p)], s => `${f.weight} ${s}px ${a.family}`, base * .16 * f.size, W * .84, H * .26), r = base * .33;
     let y = (H - r * 2 - base * .14 - title.tall - (p.to ? base * .14 : 0)) / 2; moon(pen, a, mid, y + r, r * (.9 + .1 * spring(time / .9)), time); y += r * 2 + base * .12;
     pen.font = `${f.weight} ${title.size}px ${a.family}`; y = write(title, y, t.ink, .2);
     if (p.to) { const s = Math.min(base * .1, W * .84 / Math.max(8, p.to.length) * 1.5); pen.font = `700 ${s}px Gedichthand,cursive`; write({ rows: [[`${WORDS[p.lang].to} ${p.to}`]], size: s }, y + s * .2, t.accent, .6); }
@@ -128,12 +134,14 @@ function drawScreen(pen, a, W, H, i, time) {
     if (p.name) { const c = fitText(pen, [p.name], s => `700 ${s}px Gedichthand,cursive`, base * .2, W * .84, H * .2); pen.font = `700 ${c.size}px Gedichthand,cursive`; write(c, y + base * .05, t.accent, .5); }
     return;
   }
-  const v = p.verses[i - 1], art = v.drawing ? base * .62 : 0, room = H * .9 - art, half = Math.ceil(v.lines.length / 2);
+  const v = p.verses[i - 1], art = v.drawing ? base * .62 : 0, sign = v.by && signed(p) ? base * .11 : 0, room = H * .9 - art - sign, half = Math.ceil(v.lines.length / 2);
   const text = fitText(pen, v.lines, s => `${f.text} ${s}px ${a.family}`, base * .095 * f.size, W * .86, room * .92);
-  let y = (H - art - text.tall - (art ? base * .06 : 0)) / 2;
+  let y = (H - art - text.tall - sign - (art ? base * .06 : 0)) / 2;
   if (art) { const k = spring(time / .8); pen.save(); pen.globalAlpha = ease(time / .4); pen.translate(mid, y + art / 2 + Math.sin(time * 1.3) * base * .008); pen.scale(.8 + .2 * k, .8 + .2 * k); pen.rotate((1 - k) * -.1 + Math.sin(time * 1.1) * .012); paintArt(pen, a, v.drawing, 0, 0, art); pen.restore(); y += art + base * .06; }
   pen.font = `${f.text} ${text.size}px ${a.family}`;
-  text.rows.forEach((r, n) => { if (n === half && text.rows.length > 1) y += text.size * .5; y = write({ rows: [r], size: text.size }, y, n >= half && v.lines.length > 1 && text.size > W * .034 ? t.accent : t.ink, .25 + n * .35); });
+  const left = p.letters ? mid - Math.max(...text.rows.flat().map(r => pen.measureText(r).width)) / 2 : null;
+  text.rows.forEach((r, n) => { if (n === half && text.rows.length > 1 && !p.letters) y += text.size * .5; y = write({ rows: [r], size: text.size }, y, !p.letters && n >= half && v.lines.length > 1 && text.size > W * .034 ? t.accent : t.ink, .25 + n * .35, left, p.letters ? t.accent : ''); });
+  if (sign) { pen.font = `700 ${sign * .62}px Gedichthand,cursive`; write({ rows: [[v.by]], size: sign * .62 }, y + sign * .2, t.ink, .5 + text.rows.length * .35); }
 }
 function air(pen, a, W, H, time, far) {
   const u = W / 400, kind = a.t.fall;
@@ -156,39 +164,110 @@ function air(pen, a, W, H, time, far) {
 let drawn = '';
 async function drawPicture() {
   const g = gift; if (drawn === g.key) return; drawn = g.key;
-  const a = await artist(g.p), n = g.p.verses.length, W = 1080, start = 1250, end = 900, each = v => v.drawing ? 700 + v.lines.length * 95 : 160 + v.lines.length * 130;
+  const a = await artist(g.p).catch(() => null); if (!a) { drawn = ''; return note(w.noNet); }
+  const n = g.p.verses.length, W = 1080, start = 1250, end = 900, each = v => v.drawing ? 700 + v.lines.length * 95 : 160 + v.lines.length * 130;
   const all = start + end + g.p.verses.reduce((x, v) => x + each(v), 0), scale = Math.min(1, 15000 / all, Math.sqrt(16e6 / (all * W))), c = $('picture'), pen = c.getContext('2d');
   if (drawn !== g.key) return;
   c.width = Math.round(W * scale); c.height = Math.round(all * scale); pen.setTransform(scale, 0, 0, scale, 0, 0);
   const sky = pen.createLinearGradient(0, 0, 0, all); a.t.sky.forEach((x, i) => sky.addColorStop(i / 4, x)); pen.fillStyle = sky; pen.fillRect(0, 0, W, all);
   for (let y = 0, k = 0; y < all; y += 1900, k++) { pen.save(); pen.beginPath(); pen.rect(0, y, W, 1900); pen.clip(); pen.translate(0, y); air(pen, a, W, 1900, k * 9, y / all); pen.restore(); }
-  let y = 0; for (let i = 0; i <= n + 1; i++) { const h = i === 0 ? start : i > n ? end : each(g.p.verses[i - 1]); pen.save(); pen.translate(0, y); drawScreen(pen, a, W, h, i, 9); pen.restore(); y += h; }
+  let y = 0; for (let i = 0; i <= n + 1; i++) { const h = i === 0 ? start : i > n ? end : each(g.p.verses[i - 1]); pen.save(); pen.translate(0, y); a.back = along(a.t.sky, (y + h * .75) / all); drawScreen(pen, a, W, h, i, 9); pen.restore(); y += h; }
   c.toBlob(b => { g.picture = b && new File([b], fileName(g.p) + '.png', { type: 'image/png' }); $('send-picture').hidden = !g.picture || !canSend(g.picture); }, 'image/png');
 }
 $('save-picture').onclick = () => $('picture').toBlob(b => save(fileName(gift.p) + '.png', b), 'image/png');
 $('send-picture').onclick = () => navigator.share({ files: [gift.picture] }).catch(() => {});
 
 /* ---------- Film ---------- */
-let film = null, filmFor = '';
-const say = p => [heading(p) + (p.to ? `. ${WORDS[p.lang].to} ${p.to}` : ''), ...p.verses.map(v => v.lines.join('. ')), [p.closing, p.name].filter(Boolean).join(' ')];
+let film = null, filmFor = '', voiceWay = 'none';
+const say = p => [cover(p) + (p.to ? `. ${WORDS[p.lang].to} ${p.to}` : ''), ...p.verses.map(v => v.lines.join('. ')), [p.closing, p.name].filter(Boolean).join(' ')];
 const lengths = (p, voices) => say(p).map((t, i) => Math.max(i ? 2.6 : 3, 1.5 + t.length * .052, voices && voices[i] ? voices[i].duration + 1.3 : 0));
 function filmForm() {
   if (filmFor === gift.key) return; filmFor = gift.key;
   const box = $('film-set'), fast = !!window.VideoEncoder, seconds = Math.round(lengths(gift.p).reduce((a, b) => a + b, 0));
   if (!fast && !(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream)) { $('film-how').textContent = w.noFilm; box.replaceChildren(); return; }
   $('film-how').textContent = put(fast ? w.filmFast : w.filmHow, { n: seconds });
-  const music = el('input', { type: 'checkbox', checked: true }), voice = el('input', { type: 'checkbox' }), hear = el('label', { className: 'check' }, voice, el('span', { textContent: put(w.filmVoice, { n: 49 }) }));
-  // Only when the voices are there: they are not part of the code on GitHub.
-  hear.hidden = true; if (window.Worker && window.WebAssembly) fetch(`${PAGE.up}voices/${gift.p.lang}.json`).then(a => { hear.hidden = !a.ok; }).catch(() => {});
-  box.replaceChildren(el('label', { className: 'check' }, music, el('span', { textContent: w.filmMusic })), hear, el('div', { className: 'act' }, el('button', { type: 'button', className: 'button', textContent: w.makeFilm, onclick: () => shoot(music.checked, voice.checked) })));
+  const music = el('input', { type: 'checkbox', checked: true }), about = el('div'), pick = {};
+  const make = el('button', { type: 'button', className: 'button', textContent: w.makeFilm, onclick: () => shoot(music.checked, voiceWay) });
+  const choose_ = kind => { hush(); voiceWay = kind; about.replaceChildren(); make.hidden = false; if (kind === 'read') about.append(el('p', { className: 'hint', textContent: put(w.filmVoice, { n: 49 }) })); if (kind === 'own') studio(about, make); };
+  const who = el('fieldset', { className: 'segments' }, el('legend', { textContent: w.filmWho }), ...['none', 'read', 'own'].map(k => pick[k] = el('label', {}, el('input', { type: 'radio', name: 'voice', value: k, checked: k === voiceWay, onchange: () => choose_(k) }), el('span', { textContent: w.voices[k] }))));
+  // The reading voice only when it is there: the voices are not part of the code on GitHub.
+  pick.own.hidden = !canRecord(); pick.read.hidden = true; who.hidden = pick.own.hidden; if (voiceWay === 'read') { voiceWay = 'none'; pick.none.firstChild.checked = true; }
+  if (window.Worker && window.WebAssembly) fetch(`${PAGE.up}voices/${gift.p.lang}.json`).then(a => { pick.read.hidden = !a.ok; who.hidden = pick.own.hidden && !a.ok; }).catch(() => {});
+  box.replaceChildren(el('label', { className: 'check' }, music, el('span', { textContent: w.filmMusic })), who, about, el('div', { className: 'act' }, make));
+  choose_(voiceWay);
 }
+
+/* ---------- Your own voice in the film ---------- */
+// The recordings stay in memory, by the text that was read. After a change in the poem only the changed screens need reading again.
+const takes = new Map(); let mic = null;
+const hush = () => { if (mic) mic(); };
+const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.AudioContext);
+const aloud = p => [[cover(p), p.to ? `${WORDS[p.lang].to} ${p.to}` : ''], ...p.verses.map(v => v.lines), [p.closing, p.name]].map(x => x.filter(Boolean).join('\n'));
+// Cuts the silence off both ends and makes every recording about as loud. Nothing to hear: null.
+function trim(sound) {
+  const n = sound.length, d = new Float32Array(n), rate = sound.sampleRate; let top = 0, a = 0, b = n - 1;
+  for (let c = 0; c < sound.numberOfChannels; c++) { const x = sound.getChannelData(c); for (let i = 0; i < n; i++) d[i] += x[i] / sound.numberOfChannels; }
+  for (const x of d) top = Math.max(top, Math.abs(x));
+  if (top < .008) return null;
+  const edge = top * .06; while (a < n && Math.abs(d[a]) < edge) a++; while (b > a && Math.abs(d[b]) < edge) b--;
+  a = Math.max(0, Math.floor(a - rate * .12)); b = Math.min(n, Math.ceil(b + rate * .3));
+  const out = new AudioBuffer({ length: b - a, sampleRate: rate, numberOfChannels: 1 }), o = out.getChannelData(0), loud = Math.min(6, .85 / top);
+  for (let i = 0; i < o.length; i++) o[i] = d[a + i] * loud;
+  return out;
+}
+let heard = null;
+function listen(sound) { if (heard) heard.close().catch(() => {}); const x = heard = new AudioContext(), b = x.createBufferSource(); b.buffer = sound; b.connect(x.destination); b.onended = () => { x.close().catch(() => {}); if (heard === x) heard = null; }; b.start(); }
+// What has been read so far, with a button for each screen.
+function studio(box, make, problem) {
+  const lines = aloud(gift.p), keys = say(gift.p), all = lines.map((x, i) => i).filter(i => lines[i]), left = all.filter(i => !takes.has(keys[i])), some = left.length < all.length;
+  const go_ = which => () => record_(box, make, which);
+  make.hidden = !some;
+  box.replaceChildren(el('p', { className: 'hint', textContent: w.ownHow }));
+  if (problem) box.append(el('p', { className: 'hint strong', role: 'alert', textContent: problem }));
+  if (!some) return box.append(el('div', { className: 'act' }, el('button', { type: 'button', className: 'button', textContent: w.ownRec, onclick: go_(all) })));
+  box.append(el('ol', { className: 'takes' }, ...all.map(i => {
+    const t = takes.get(keys[i]), name = lines[i].split('\n')[0], b = (label, run) => { const x = el('button', { type: 'button', className: 'chip', textContent: label, onclick: run }); x.setAttribute('aria-label', `${label}: ${name}`); return x; };
+    return el('li', {}, el('span', { textContent: name }), ...(t ? [b(w.ownHear, () => listen(t))] : []), b(t ? w.ownAgain : w.ownRec, go_([i])));
+  })));
+  if (left.length) box.append(el('p', { className: 'hint strong', textContent: put(w.ownMissing, { n: left.length }) }));
+}
+// Reads the screens in turn: one recording for each, all from the same open microphone.
+async function record_(box, make, which) {
+  const lines = aloud(gift.p), keys = say(gift.p); let stream = null, ctx = null, r = null, k = -1, beat = 0, limit = 0, over = false; const saving = [];
+  if (heard) { heard.close().catch(() => {}); heard = null; } hush(); make.hidden = true;
+  const end = mic = async () => {
+    if (over) return; over = true; if (mic === end) mic = null; cancelAnimationFrame(beat); clearTimeout(limit);
+    if (r && r.state !== 'inactive') r.stop(); await Promise.all(saving);
+    if (stream) stream.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => {});
+    if (box.isConnected && voiceWay === 'own') { studio(box, make); (make.hidden ? box.querySelector('button') : make).focus(); }
+  };
+  try { ctx = new AudioContext(); stream = await navigator.mediaDevices.getUserMedia({ audio: true }); if (ctx.state === 'suspended') ctx.resume().catch(() => {}); }
+  catch { over = true; if (mic === end) mic = null; if (ctx) ctx.close().catch(() => {}); return studio(box, make, w.ownNo); }
+  if (over) { stream.getTracks().forEach(t => t.stop()); ctx.close().catch(() => {}); return; }
+  const ear = ctx.createAnalyser(), wave = new Float32Array(ear.fftSize), level = el('progress', { max: 1, value: 0 }), count = el('p', { className: 'hint strong' }), text = el('p', { className: 'aloud', lang: gift.p.lang });
+  ctx.createMediaStreamSource(stream).connect(ear); level.setAttribute('aria-hidden', 'true'); count.setAttribute('role', 'status');
+  const next = () => {
+    if (r && r.state !== 'inactive') r.stop(); clearTimeout(limit); if (++k >= which.length) return end();
+    const bits = [], key = keys[which[k]], here = r = new MediaRecorder(stream);
+    here.ondataavailable = e => { if (e.data.size) bits.push(e.data); };
+    saving.push(new Promise(ok => { here.onstop = async () => { try { const t = trim(await ctx.decodeAudioData(await new Blob(bits, { type: here.mimeType }).arrayBuffer())); if (t) takes.set(key, t); } catch {} ok(); }; }));
+    here.start(); limit = setTimeout(end, 90000);
+    count.textContent = put(w.ownNow, { n: k + 1, max: which.length }); text.textContent = lines[which[k]]; on.textContent = k === which.length - 1 ? w.done : w.ownNext;
+  };
+  const on = el('button', { type: 'button', className: 'button', onclick: next });
+  box.replaceChildren(count, text, level, el('div', { className: 'act' }, on, el('button', { type: 'button', className: 'button line', textContent: w.stopFilm, onclick: end })));
+  next(); on.focus({ preventScroll: true }); box.scrollIntoView({ block: matchMedia('(max-width: 899px)').matches ? 'start' : 'nearest' });
+  const look = () => { ear.getFloatTimeDomainData(wave); let sum = 0; for (const x of wave) sum += x * x; level.value = Math.min(1, Math.sqrt(sum / wave.length) * 5); beat = requestAnimationFrame(look); }; look();
+}
+addEventListener('hashchange', hush); addEventListener('pagehide', hush);
 async function shoot(music, voice) {
   const g = gift, me = film = { stop: false }, box = $('film-set'), show = el('canvas', { width: 720, height: 1280 }), bar = el('progress', { max: 1, value: 0 }), text = el('p', { className: 'hint strong', textContent: ' ' }); text.setAttribute('role', 'status'); bar.setAttribute('aria-label', w.makeFilm);
   box.replaceChildren(show, bar, text, el('div', { className: 'act' }, el('button', { type: 'button', className: 'button line', textContent: w.stopFilm, onclick: () => { me.stop = true; filmFor = ''; filmForm(); } })));
   let awake; try { awake = await navigator.wakeLock.request('screen'); } catch {}
   try {
     let voices = null;
-    if (voice) { text.textContent = w.voiceLoad; await need('voice'); voices = await speak(say(g.p), g.p.lang, f => { bar.value = f; }, () => me.stop); if (me.stop) return; }
+    if (voice === 'own') { voices = say(g.p).map(t => takes.get(t) || null); if (!voices.some(Boolean)) voices = null; }
+    if (voice === 'read') { text.textContent = w.voiceLoad; await need('voice'); voices = await speak(say(g.p), g.p.lang, f => { bar.value = f; }, () => me.stop); if (me.stop) return; }
     const a = await artist(g.p), parts = lengths(g.p, voices), total = parts.reduce((x, y) => x + y, 0), sound = music || voices ? await track(g.p, parts, total, music, voices) : null;
     const tick = (f, left) => { bar.value = f; text.textContent = put(w.filming, { n: Math.max(1, Math.ceil(left)) }); };
     const blob = await (window.VideoEncoder ? encode(show, a, parts, total, sound, tick, me).catch(e => { if (me.stop || !window.MediaRecorder) throw e; return record(show, a, parts, total, sound, tick, me); }) : record(show, a, parts, total, sound, tick, me));
@@ -205,7 +284,7 @@ function frame(pen, a, W, H, parts, time) {
   let i = 0, from = 0; while (i < parts.length - 1 && time >= from + parts[i]) from += parts[i++];
   const move = .7, here = time - from, late = i < parts.length - 1 ? ease((here - parts[i] + move) / move) ** 1.6 : 0, n = parts.length - 1, far = (i + late) / n;
   const g = pen.createLinearGradient(0, 0, 0, H); g.addColorStop(0, along(a.t.sky, far * .8)); g.addColorStop(1, along(a.t.sky, far * .8 + .2)); pen.fillStyle = g; pen.fillRect(0, 0, W, H);
-  air(pen, a, W, H, time, far);
+  air(pen, a, W, H, time, far); a.back = along(a.t.sky, far * .8 + .14);
   pen.save(); pen.translate(0, -late * H); drawScreen(pen, a, W, H, i, here + (i ? .55 : 0)); pen.restore();
   if (late) { pen.save(); pen.translate(0, (1 - late) * H); drawScreen(pen, a, W, H, i + 1, here - parts[i] + .55); pen.restore(); }
 }
@@ -224,15 +303,17 @@ async function track(p, parts, total, music, voices) {
   if (top > .92) for (let c = 0; c < 2; c++) { const d = out.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= .92 / top; }
   return out;
 }
+// The whole film is in memory while it is made, so a long one gets fewer bits: never more than about 45 MB.
+const filmRate = total => Math.max(9e5, Math.min(3.2e6, 45e6 * 8 / total));
 // The quick way: WebCodecs makes the film as fast as the phone can.
 async function encode(c, a, parts, total, sound, tick, me) {
   await need('mp4');
-  const K = FilmKit, pen = c.getContext('2d'), fps = 30, count = Math.round(total * fps), picture = { bitrate: 3.2e6, width: 720, height: 1280 };
+  const K = FilmKit, pen = c.getContext('2d'), fps = 30, count = Math.round(total * fps), rate = Math.round(filmRate(total)), picture = { bitrate: rate, width: 720, height: 1280 };
   let codec = await K.canEncodeVideo('avc', picture) ? 'avc' : null, webm = false;
   const aac = sound && codec && await K.canEncodeAudio('aac', { numberOfChannels: 2, sampleRate: 48000, bitrate: 128000 });
   if (!codec) { codec = await K.getFirstEncodableVideoCodec(['vp9', 'vp8'], picture); webm = true; if (!codec) throw new Error('no codec'); }
   const out = new K.Output({ format: webm ? new K.WebMOutputFormat() : new K.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new K.BufferTarget() });
-  const v = new K.CanvasSource(c, { codec, bitrate: 3.2e6 }); out.addVideoTrack(v, { frameRate: fps });
+  const v = new K.CanvasSource(c, { codec, bitrate: rate }); out.addVideoTrack(v, { frameRate: fps });
   let s = null; if (sound) { const kind = aac ? 'aac' : 'opus'; if (aac || await K.canEncodeAudio('opus', { numberOfChannels: 2, sampleRate: 48000, bitrate: 128000 })) { s = new K.AudioBufferSource({ codec: kind, bitrate: 128000 }); out.addAudioTrack(s); } }
   await out.start(); if (s) { await s.add(sound); s.close(); }
   const t0 = performance.now(); let rest = t0;
@@ -248,7 +329,7 @@ async function encode(c, a, parts, total, sound, tick, me) {
 async function record(c, a, parts, total, sound, tick, me) {
   const pen = c.getContext('2d'), stream = c.captureStream(30); let ctx, node;
   if (sound) { ctx = new AudioContext(); const d = ctx.createMediaStreamDestination(); node = ctx.createBufferSource(); node.buffer = sound; node.connect(d); await ctx.resume(); d.stream.getAudioTracks().forEach(t => stream.addTrack(t)); }
-  const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)), r = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: 3.5e6 }), bits = [];
+  const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)), r = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: filmRate(total) }), bits = [];
   r.ondataavailable = e => { if (e.data.size) bits.push(e.data); };
   frame(pen, a, 720, 1280, parts, 0);
   await new Promise((yes, no) => {

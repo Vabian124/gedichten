@@ -61,6 +61,13 @@ LINE = {
     'bin': '<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5"/>', 'eye': '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
     'check': '<path d="M5 12.500l4.500 4.500L19 7.500"/>', 'window': '<rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M12 11h8.500v8H12z"/>', 'copy': '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1"/>',
 }
+# How the card is folded: the sheet with the front on it, the half, and the card.
+def folds(texts):
+    heart = lambda x, y, k: f'<path class="on" d="M{x} {y}c-{4 * k}-{3 * k}-{6 * k}-{5 * k}-{6 * k}-{8 * k} 0-{4 * k} {5 * k}-{4 * k} {6 * k}-{k} {k}-{3 * k} {6 * k}-{3 * k} {6 * k} {k} 0 {3 * k}-{2 * k} {5 * k}-{6 * k} {8 * k}z"/>'
+    art = ['<path d="M34 16h52v74H34z"/><path class="cut" d="M34 53h52"/><path class="go" d="M60 26c0-22 42-22 42 4v14M95 37l7 8 7-8"/>' + heart(73, 80, 1.1),
+           '<path d="M26 38h68v46H26z"/><path class="cut" d="M60 38v46"/><path class="go" d="M40 60c-22 0-24-36 4-36h14M51 17l8 7-8 7"/>' + heart(77, 69, 1.2),
+           '<path d="M42 24h40v56H42z"/><path d="M42 24l-8 5v56l8-5M42 80l-8 5h38l10-5"/>' + heart(62, 60, 1.6)]
+    return '<ol class="folds">' + ''.join(f'<li><svg viewBox="0 0 120 100" aria-hidden="true">{a}</svg><span>{e(x)}</span></li>' for a, x in zip(art, texts)) + '</ol>'
 icon = lambda n: f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">{LINE[n]}</svg>'
 GIVES = ['link', 'code', 'card', 'film', 'picture', 'tag']
 HILLS = '<svg class="hills" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 96c180-70 330-60 520-6s420 40 680-50v220H0z" fill="var(--h0)"/><path d="M0 176c240-80 470-62 660-26s360 26 540-26v136H0z" fill="var(--h1)"/><path d="M0 226c300-52 620-56 1200-12v46H0z" fill="var(--h2)"/><path d="M0 250c260-26 760-20 1200-14v26H0z" fill="var(--s0)"/></svg>'
@@ -198,6 +205,7 @@ def app_page(lang, t):
 <div class="worktop">
   <ol class="stepper">{''.join(f'<li><a href="#make-{s}" data-go="{s}"><b>{i + 1}</b><span>{e(u["steps"][i])}</span></a></li>' for i, s in enumerate(steps))}</ol>
   <div class="modes"><a href="#make-write" data-mode="steps">{e(u['stepBy'])}</a><a href="#make-all" data-mode="all">{e(u['allAt'])}</a></div>
+  <a id="kept" href="#poems" aria-label="{e(u['kept'])}">{icon('check')}<span class="long">{e(u['kept'])}</span><span class="short">{e(u['tabMine'])}</span></a>
 </div>
 <div class="desk">
 <form id="form" autocomplete="off">
@@ -206,12 +214,16 @@ def app_page(lang, t):
     <div class="field">{label('to')}<input id="to" maxlength="60" enterkeyhint="next" autocapitalize="words"></div>
     <div class="field">{label('name')}<input id="name" maxlength="60" enterkeyhint="next" autocapitalize="words"></div><p class="hint">{e(u['s2hint'])}</p></section>
   <section data-step="write"><h2>{e(u['s3'])}</h2>
+    <p class="hint strong" id="shape-how" hidden></p>
+    <div class="field" id="shape-word" hidden><label for="word">{e(u['formWord'])}</label><input id="word" maxlength="40" autocapitalize="words" autocomplete="off" enterkeyhint="next"></div>
     <ol id="strip"></ol>
-    <div id="scene"><button type="button" id="scene-art" aria-label="{e(u['pick'])}"></button><div id="lines"></div>
+    <div id="scene"><button type="button" id="scene-art" aria-label="{e(u['pick'])}"></button><div id="lines"></div><p id="scene-by"></p>
       <div class="tools"><button type="button" id="earlier" class="round" aria-label="{e(u['earlier'])}" title="{e(u['earlier'])}">{icon('back')}</button><button type="button" id="later" class="round" aria-label="{e(u['later'])}" title="{e(u['later'])}">{icon('next')}</button><button type="button" id="remove" class="round" aria-label="{e(u['remove'])}" title="{e(u['remove'])}">{icon('bin')}</button></div></div>
     <div class="rhymes" data-rhymes></div>
+    <div id="joined" class="joined" hidden><div class="field"><label for="me2">{e(u['withMe'])}</label><input id="me2" maxlength="24" autocapitalize="words" autocomplete="off"></div><button type="button" class="button" id="with-back">{e(u['withSend'])}</button></div>
     <fieldset class="arts"><legend>{e(u['drawing'])}</legend><div id="arts"></div></fieldset>
-    <div class="pair even"><fieldset id="per" class="segments"><legend>{e(u['per'])}</legend>{''.join(f'<label><input type="radio" name="per" value="{n}"><span>{e(u["counts"][i])}</span></label>' for i, n in enumerate((1, 2, 4)))}</fieldset>
+    <div class="pair even"><div class="shape"><label for="shape">{e(u['form'])}</label><select id="shape">{''.join(f'<option value="{"" if k == "free" else k}">{e(v)}</option>' for k, v in u['forms'].items())}</select></div>
+    <fieldset id="per" class="segments"><legend>{e(u['per'])}</legend>{''.join(f'<label><input type="radio" name="per" value="{n}"><span>{e(u["counts"][i])}</span></label>' for i, n in enumerate((1, 2, 4)))}</fieldset>
     <fieldset class="stuck"><legend>{e(u['stuck'])}</legend><button type="button" class="chip" id="opener">{e(u['opener'])}</button><button type="button" class="chip" id="couplet">{e(u['couplet'])}</button><button type="button" class="chip" data-ai>{e(u['ai'])}</button></fieldset></div>
   </section>
   <section data-step="text"><h2>{e(u['poem'])}</h2>
@@ -225,16 +237,18 @@ def app_page(lang, t):
     <div class="field">{label('title')}<input id="title" maxlength="120"><div class="chips" id="titles"></div></div>
     <div class="field">{label('closing')}<textarea id="closing" rows="2" maxlength="400"></textarea><div class="chips" id="greets"></div></div>
     <fieldset><legend>{e(u['font'])}</legend><div id="fonts" class="fonts">{''.join(f'<label data-font="{k}"><input type="radio" name="font" value="{k}"><b aria-hidden="true">Aa</b><span>{e(v)}</span></label>' for k, v in u['fonts'].items())}</div></fieldset>
-    <fieldset class="checks"><legend>{e(u['extras'])}</legend>{check('wrap')}{check('music')}{check('symbols')}{check('caps')}{check('signs')}</fieldset>
+    <fieldset class="checks"><legend>{e(u['extras'])}</legend>{check('wrap')}{check('music')}{check('symbols')}</fieldset>
+    <details class="extra"><summary>{e(u['auto'])}</summary><div>{check('caps')}{check('signs')}</div></details>
   </section>
   <section data-step="art"><h2>{e(u['art'])}</h2><ol id="verses"></ol></section>
   <section data-step="give" id="gift"><h2>{e(u['s5'])}</h2>
     <div class="ways" role="tablist" aria-label="{e(u['s5'])}">{''.join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="way-{k}" data-way="{k}"{" hidden" if k == "tag" else ""}>{icon(i)}<span>{e(u[t_])}</span></button>' for k, i, t_ in ways)}</div>
     <div role="tabpanel" id="way-link" aria-labelledby="tab-link"><div id="link-set">{label('link')}<input id="link" readonly>
-      <div class="act"><button type="button" class="button" id="copy">{e(u['copy'])}</button><button type="button" class="button line" id="send" hidden>{e(u['send'])}</button><a id="open" class="button line" target="_blank" rel="noopener">{e(u['open'])}</a></div><p class="hint">{e(u['inside'])}</p></div>
-      <p class="too-long" hidden>{e(u['tooLong'])}</p></div>
+      <div class="act"><button type="button" class="button" id="send" hidden>{e(u['send'])}</button><button type="button" class="button" id="copy">{e(u['copy'])}</button><a id="open" class="button line" target="_blank" rel="noopener">{e(u['open'])}</a></div><p class="hint">{e(u['inside'])}</p></div>
+      <p class="too-long" hidden>{e(u['tooLong'])}</p>
+      <details class="extra"><summary>{e(u['withHead'])}</summary><div><p class="hint">{e(u['withHow'])}</p><div class="field"><label for="me">{e(u['withMe'])}</label><input id="me" maxlength="24" autocapitalize="words" autocomplete="off" aria-describedby="me-hint"><p class="hint" id="me-hint">{e(u['withMeHint'])}</p></div><div class="act"><button type="button" class="button" id="with-send">{e(u['withSend'])}</button><button type="button" class="button" id="with-copy">{e(u['withCopy'])}</button></div></div></details></div>
     <div role="tabpanel" id="way-code" aria-labelledby="tab-code" hidden><canvas id="code" width="720" height="720" role="img" aria-label="{e(u['scan'])}"></canvas><p class="hint" id="size"></p><div class="act"><button type="button" class="button" id="print-code">{e(u['printCode'])}</button><button type="button" class="button line" id="save-code">{e(u['saveCode'])}</button></div></div>
-    <div role="tabpanel" id="way-card" aria-labelledby="tab-card" hidden><div id="card-show"></div><p class="hint">{e(u['cardHow'])}</p><p class="hint strong" id="card-long"></p><div class="act"><button type="button" class="button" id="print-card">{e(u['saveCard'])}</button></div></div>
+    <div role="tabpanel" id="way-card" aria-labelledby="tab-card" hidden><div id="card-show"></div>{folds(u['cardSteps'])}<p class="hint">{e(u['cardHow'])}</p><p class="hint strong" id="card-long"></p><div class="act"><button type="button" class="button" id="print-card">{e(u['saveCard'])}</button></div></div>
     <div role="tabpanel" id="way-film" aria-labelledby="tab-film" hidden><p class="hint" id="film-how"></p><div id="film-set"></div></div>
     <div role="tabpanel" id="way-picture" aria-labelledby="tab-picture" hidden><p class="hint">{e(u['pictureHow'])}</p><canvas id="picture" role="img" aria-label="{e(u['givePicture'])}"></canvas><div class="act"><button type="button" class="button" id="save-picture">{e(u['savePicture'])}</button><button type="button" class="button line" id="send-picture" hidden>{e(u['sendPicture'])}</button></div></div>
     <div role="tabpanel" id="way-tag" aria-labelledby="tab-tag" hidden><p class="hint">{e(u['tagHow'])}</p><div class="act"><button type="button" class="button" id="write-tag">{e(u['writeTag'])}</button></div><p class="hint strong" id="tag-note" role="status"></p></div>
@@ -244,7 +258,7 @@ def app_page(lang, t):
 </form>
 <aside id="stage"><div class="phone"><iframe id="view" title="{e(u['preview'])}"></iframe></div><button type="button" class="chip" id="float" hidden>{icon('window')}<span>{e(u['float'])}</span></button></aside>
 </div>
-<div class="bar"><button type="button" id="prev" class="button line">{e(u['prev'])}</button><button type="button" id="look" class="button line" aria-expanded="false">{e(u['look'])}</button><button type="button" id="done" class="button line">{e(u['done'])}</button><button type="button" id="next" class="button">{e(u['next'])}</button></div>
+<div class="bar"><button type="button" id="prev" class="button line" aria-label="{e(u['prev'])}">{icon('back')}<span>{e(u['prev'])}</span></button><button type="button" id="look" class="button line" aria-expanded="false" aria-label="{e(u['look'])}">{icon('eye')}<span>{e(u['look'])}</span></button><button type="button" id="done" class="button line">{e(u['done'])}</button><button type="button" id="next" class="button">{e(u['next'])}</button></div>
 </div>
 
 <div class="view" id="v-ideas" data-view="ideas"><section class="wide"><h2 class="title">{e(u['ideasHead'])}</h2><p class="lead">{e(u['ideasLead'])}</p>
@@ -348,28 +362,32 @@ def rhyme_page(lang, t):
 </html>
 '''
 
-VIEWER = lambda: f'''<!DOCTYPE html>
-<html lang="nl">
+# g/ is the Dutch one, and speaks the language of the reader when something is wrong. The others are there for the preview of a link in a message.
+def viewer(lang):
+    u, up = LANGS[lang]['ui'], '../' if lang == 'nl' else '../../'
+    return f'''<!DOCTYPE html>
+<html lang="{lang}" data-up="{up}"{'' if lang == 'nl' else f' data-lang="{lang}"'}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Een gedicht voor jou 💌</title>
-<meta name="description" content="Tik om het te lezen. Tap to read your poem.">
-<meta property="og:title" content="Een gedicht voor jou 💌">
-<meta property="og:description" content="Tik om het te lezen. Tap to read your poem.">
+<title>{e(u['viewTitle'])}</title>
+<meta name="description" content="{e(u['viewDesc'])}">
+<meta property="og:title" content="{e(u['viewTitle'])}">
+<meta property="og:description" content="{e(u['viewDesc'])}">
+<meta property="og:locale" content="{LANGS[lang]['locale']}">
 <meta property="og:image" content="{SITE}img/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../img/icon-180.png">
-<link rel="preload" href="../fonts/book.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{up}img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}img/icon-180.png">
+<link rel="preload" href="{up}fonts/book.woff2" as="font" type="font/woff2" crossorigin>
 <style id="look">body{{margin:0;min-height:100vh;display:grid;place-content:center;padding:1.5rem;text-align:center;background:#081522;color:#fff4dc;font:1.4rem/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}}a{{color:#f6bd4f}}</style>
 </head>
 <body>
-<noscript>Zet JavaScript aan om dit gedicht te lezen. Turn on JavaScript to read this poem.</noscript>
-{chr(10).join(f'<script src="../{asset(f"app/{n}.js")}"></script>' for n in ('drawings', 'engine', 'guard', 'show'))}
+<noscript>{e(u['viewNo'])}{'' if lang == 'en' else ' ' + e(LANGS['en']['ui']['viewNo'])}</noscript>
+{chr(10).join(f'<script src="{up}{asset(f"app/{n}.js")}"></script>' for n in ('drawings', 'engine', 'guard', 'show'))}
 </body>
 </html>
 '''
@@ -423,7 +441,7 @@ for lang, t in LANGS.items():
     write(t['path'] + 'manifest.webmanifest', manifest(lang, t))
     write(t['path'] + t['rhyme']['slug'] + '/index.html', rhyme_page(lang, t))
     for m in MOODS: write(t['path'] + t['occasions'][m]['slug'] + '/index.html', occasion_page(lang, t, m))
-write('g/index.html', VIEWER())
+for lang in CODES: write('g/index.html' if lang == 'nl' else f'g/{lang}/index.html', viewer(lang))
 groups = [({k: x['path'] for k, x in LANGS.items()}, 'img/share.png'), ({k: x['path'] + x['rhyme']['slug'] + '/' for k, x in LANGS.items()}, '')] + [({k: x['path'] + x['occasions'][m]['slug'] + '/' for k, x in LANGS.items()}, f'img/og-{m}.jpg') for m in MOODS]
 entry = lambda p, g, i: f'<url><loc>{SITE}{p}</loc>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{x}"/>' for k, x in g.items()) + (f'<image:image><image:loc>{SITE}{i}</image:loc></image:image>' if i else '') + '</url>\n'
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
@@ -436,4 +454,4 @@ pages = [t['path'] for t in LANGS.values()]
 sw = (ROOT / 'tools' / 'sw.js').read_text('utf-8')
 total = hashlib.sha256(''.join(sorted(FILES.values()) + [stamp(p + 'index.html') for p in pages] + [sw]).encode()).hexdigest()[:10]
 write('sw.js', sw.replace("'VERSION'", f"'{total}'").replace('[/*FILES*/]', json.dumps(sorted(v for k, v in FILES.items()))))
-print('Made', sum(2 + len(MOODS) for _ in LANGS), 'pages for', SITE)
+print('Made', sum(3 + len(MOODS) for _ in LANGS), 'pages for', SITE)

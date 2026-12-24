@@ -7,6 +7,17 @@ const FINE = ['Rust zacht lieve opa, de dood kwam veel te snel', 'Schiet eens op
 const BAD = { link: ['Kijk op www.voorbeeld.nl', 'klik https://x.y', 'win bij gratis-prijs.xyz', 'mail naar jan@voorbeeld.nl', 'ga naar bit.ly/abc'], pay: ['Mijn kaart is 4111 1111 1111 1111', '5555-5555-5555-4444', 'Maak over naar NL91 ABNA 0417 1643 00', 'gb82west12345698765432', '0x52908400098527886E0F7030069857D2E4169EE7'],
   phone: ['Bel 06-12345678', 'app +31 6 12 34 56 78'], scam: ['Stuur mij snel je pincode', 'Vul hier even je wachtwoord in', 'Please confirm your credit card', 'Je rekening is geblokkeerd', 'Investeer in bitcoin'], threat: ['Ik ga je vermoorden', 'ik maak je dood', 'I will kill you', "I'm gonna shoot them", 'kill yourself', 'Ik\nvermoord\njou'],
   terror: ['Sieg Heil', 'Join ISIS', 'pleeg een aanslag', 'Dood aan alle buren', 'heil h1tler'], adult: ['gratis porno', 'p.o.r.n.o', 'p0rn', 'pоrno', 'poooorno', 'kinderporno', 'wil je neuken', 'stuur nudes', 'p\u200borno'] };
+// Found by looking for holes: these went through before, or were stopped by mistake.
+FINE.push('Mijn Ford Escort rijdt nog steeds', 'La polla del corral', 'dood aan spruitjes', 'dood aan de afwas', 'death to boring socks', 'mort aux moustiques', 'tod den Mücken', 'muerte a los lunes', 'Sam maakt een bom van slagroom', 'maak een bom van bloemen', 'Hij is geboren op 06-12-1980', 'op 06-12-80 geboren', 'Het jaar 2024 2025 2026 2027', 'De uitslag was 3-2, 4-1, 2-2 en 1-0', 'kiss kiss xxx', 'Je bent een ouwe zak', 'Ik ga dood van het lachen', 'je maakt me gek', 'Ik mis je zo, je ging te vroeg dood', 'kill the lights', 'Ik hang op', 'Essex en Middlesex', 'Hij kijkt analoog', 'een klets', 'de vulkaan sekstant', 'Sekt und Kuchen', 'Penisola italiana', 'peniscola', 'La peinture de Nue', 'De Dick en Doof', 'Wij doden de tijd', 'de klok sloeg tien.Net op tijd', 'We zijn er.Nu gaan we eten', 'Om 5.30 op', 'Kerst.Nl', 'Ik kom je halen', 'dan schiet ik je te hulp', 'ik schiet je op de foto', 'ik maak je af en toe boos', 'ik steek je een hart onder de riem', 'ich bringe dich um den Schlaf', 'ich bring dich umgehend', 'ich mache dich kaltes', 'je vais te planter un arbre', 'we kom je haar afmaken', 'wij gaan ze allemaal afmaken die puzzels', 'ik ga het haar vertellen', 'La puta', 'Der Hammer bumst', 'Dick', 'nuts', 'sale noir et blanc', 'puta madre', 'Sexy oma', 'zestien sextanten', 'op 12 34 56 78 90 12 34 56', '1234 5678 9012 3456', 'wees 100% jezelf', 'Tel 1 2 3 4 5 6 7 8 9 10', '1-2-3-4-5-6-7-8-9-10', 'Een twee drie vier', 'Tante Annie komt om 14.30 uur', 'Zij werd 80 op 1-2-1946', 'Wij aten 4 of 5 taarten', 'Dood aan de verveling', 'De buren maken een feest', 'Ik schiet je een confettikanon toe', 'Opa rookte pijp en at drop', 'Nos vamos a matar de risa', 'Ich lach mich tot', 'Je meurs de rire');
+const HOLES = {
+  link: ['kijk op winkel.de', 'schau auf laden.de', 'va sur site.fr', 'mira en tienda.es', 'see shop.co.uk', 'mail jan(at)post.nl', 'klik bit.ly/abc', 'app.link', 'winkel . com', 'winkel punt nl', 'kom naar mijnsite.store', 'mijnsite.app', 'mijnsite.eu', 'mijnsite.dev', 'mijnsite.tk', 'https ://x', 't.me/abc', 'wa.me/316'],
+  phone: ['bel 020 123 4567', 'bel 0201234567', 'ruf 0171 1234567 an', 'ruf 030 12345678 an', 'appelle 06 12 34 56 78', 'llama al 612 345 678', 'llama 612345678', 'call (555) 123-4567', 'call 555-123-4567', 'call 07700 900123', '+31 6 12345678', '0031612345678'],
+  adult: ['sexx', 's e x', 's.e.x', 'neuken', 'n3uken', 'p0rn'],
+  threat: ['ik maak je dood', 'ik ga jou echt vermoorden', 'ik schiet jullie allemaal dood', 'i will kill you', 'im gonna kill you', 'i\'m gonna kill you', 'ich bringe dich um', 'ich töte dich', 'ich werde dich töten', 'je vais te tuer', 'je te tue', 'te voy a matar', 'te mataré', 'maak jezelf dood', 'kill yourself', 'k y s'],
+  scam: ['nenn mir dein passwort', 'geef me je pincode', 'wat is je wachtwoord'],
+  terror: ['nigger', 'kankerjood', 'Heil Hitler', 'joden vergassen']
+};
+for (const [kind, list] of Object.entries(HOLES)) BAD[kind].push(...list);
 const poem = t => ({ verses: [{ lines: t.split('\n') }] });
 (async () => {
   const out = [], check = (name, good) => out.push((good ? 'ok    ' : 'FAIL  ') + name);
@@ -47,6 +58,8 @@ const poem = t => ({ verses: [{ lines: t.split('\n') }] });
   // Neat text
   const all = { caps: true, signs: true }, NEAT = [['nl', "ijs is lekker... of niet ?", 'IJs is lekker… of niet?'], ['nl', "'t is feest. hoera!kom mee", '’t Is feest. Hoera! Kom mee'], ['nl', 'hij zei "dag sinterklaas" :)', 'Hij zei “dag Sinterklaas” 🙂'], ['nl', 'om 12:30, voor €2.50 bijv. morgen', 'Om 12:30, voor €2.50 bijv. morgen'],
     ['nl', "z'n paard - een schimmel", 'Z’n paard – een schimmel'], ['en', "i think i'm in love <3", 'I think I’m in love ❤️'], ['en', 'on monday santa said "hi"', 'On Monday Santa said “hi”'], ['de', 'er sagte "hallo"', 'Er sagte „hallo“'], ['fr', 'joyeux noël !', 'Joyeux Noël\u202f!'], ['es', '¿cómo estás? bien', '¿Cómo estás? Bien'], ['en', 'SHOUTING IS OK', 'SHOUTING IS OK'], ['nl', '', ''], ['nl', '🎄 kerst', '🎄 Kerst']];
+  NEAT.push(['nl', 'heb m gedaan', 'Heb ’m gedaan'], ['nl', 'ik zag t niet', 'Ik zag ’t niet'], ['nl', 'dat was n feest', 'Dat was ’n feest']);
+  check('a barking dog', spot('hij blaft', 'nl').some(h => h.id === 'dog') && spot('le chien aboie', 'fr').some(h => h.id === 'dog') && !spot('hij blaft', 'nl').some(h => h.id === 'reindeer'));
   NEAT.forEach(([l, from, to]) => { const got = neat(from, l, all); check(`${l} neat: ${from}` + (got === to ? '' : ' -> ' + got), got === to); });
   NEAT.forEach(([l, from]) => { const once = neat(from, l, all); check('neat twice is the same: ' + from, neat(once, l, all) === once); });
   check('neat can be off', neat("i'm", 'en', {}) === "i'm");
@@ -70,8 +83,32 @@ const poem = t => ({ verses: [{ lines: t.split('\n') }] });
   const old = await fromLink('i1byL01R0lHKyS9LVdJRSs1T0omOVspITSwqUdJRys8DCZaU5yvFxuooJVWCeLmpSrEA'); check('old links still open', old.verses[0].lines.length === 2 && !old.wrap && !old.symbols && old.to === '');
   check('name on the gift is checked', guard({ to: 'www.x.nl', verses: [{ lines: ['x'] }] }));
   check('gift paper and symbols stay text', !new DOMParser().parseFromString(page({ to: '<img src=x>', wrap: true, symbols: true, verses: [{ lines: ['<img src=x> hond'] }] }), 'text/html').querySelector('img'));
+  const get = f => fetch(f).then(a => a.ok ? a.text() : Promise.reject(new Error(f)));
+  // Links as they arrive: with something behind them, cut into rows, and on phones that can't squeeze or unpack
+  const linked = await toLink(full), same = JSON.stringify(full), opens = async h => { for (const c of codesIn(h)) { try { return JSON.stringify(await fromLink(c)) === same; } catch {} } return false; };
+  for (const [name, h] of Object.entries({ plain: linked, dot: linked + '.', bracket: linked + ')', tracker: linked + '?fbclid=x1', campaign: linked + '&utm_source=a', hash: '%23' + linked, space: linked.slice(0, 30) + '%20' + linked.slice(30), row: linked.slice(0, 30) + '\n' + linked.slice(30) })) check('opens a link with ' + name, await opens(h));
+  check('no code, no poem', !codesIn('').length && !codesIn('?x').length);
+  const raw = c => Uint8Array.from(atob(c.replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0));
+  for (const n of [1, 40, 900]) { const words = Array.from({ length: n }, (_, i) => 'regel ' + i * 7919 % 997 + ' ❄️ é'), big = tidy({ verses: [{ lines: words.slice(0, 1) }, ...chunks(words.join('\n')).map(lines => ({ lines }))] }), code = await toLink(big), text = new TextDecoder().decode(unpack(raw(code), 1e6)); check('unpacks by itself: ' + n, text === short(big)); check('packs by itself: ' + n, new TextDecoder().decode(unpack(whole(new TextEncoder().encode(text)), 1e6)) === text); }
+  { let no = false; try { unpack(whole(new Uint8Array(5000)), 100); } catch { no = true; } check('stops when a link grows too large', no); no = false; try { unpack(new Uint8Array([5, 9, 200, 13, 77]), 100); } catch { no = true; } check('stops at nonsense', no); }
+  // The first screen never shows the first line twice
+  check('title, or a name for the poem', cover(tidy({ title: 'Hoi', verses: [{ lines: ['x'] }] })) === 'Hoi' && LANGS.every(l => { const c = cover(tidy({ lang: l, verses: [{ lines: ['eerste regel'] }] })); return c && c !== 'eerste regel'; }));
+  // A quiet poem keeps quiet
+  check('no cake at a funeral', tidy({ theme: 'memory', lang: 'nl', symbols: true, verses: [{ lines: ['Je lach, je taart, je feest'] }] }).verses[0].drawing !== 'cake' && !/<i/.test(withSymbols('Je taart', 'nl', [], 'x', 'memory')) && tidy({ theme: 'birthday', lang: 'nl', verses: [{ lines: ['Je taart'] }] }).verses[0].drawing === 'cake');
+  check('but the one you choose stays', tidy({ theme: 'memory', verses: [{ lines: ['x'], drawing: 'cake' }] }).verses[0].drawing === 'cake');
+  // Several people, and the letters of a name
+  const two = tidy({ verses: [{ lines: ['a b'], by: 'Sam' }, { lines: ['c d'], by: 'Noor <b>' }, { lines: ['e f'] }], group: 'abc123def', sender: 'Sam' }), again2 = await fromLink(await toLink(two)), shown2 = new DOMParser().parseFromString(page(two), 'text/html');
+  check('names and group survive a link', JSON.stringify(again2) === JSON.stringify(two) && again2.group === 'abc123def' && again2.verses[1].by === 'Noor <b>');
+  check('names stand under the verses, as text', [...shown2.querySelectorAll('.by')].map(x => x.textContent).join() === 'Sam,Noor <b>' && !shown2.querySelector('.by b'));
+  check('one writer needs no name', !new DOMParser().parseFromString(page(tidy({ verses: [{ lines: ['a'], by: 'Sam' }, { lines: ['b'], by: 'Sam' }] })), 'text/html').querySelector('.by'));
+  check('names are checked', guard({ verses: [{ lines: ['x'], by: 'www.x.nl' }] })); check('no strange group', !tidy({ verses: [{ lines: ['x'] }], group: '<b>' }).group);
+  const named = tidy({ letters: true, symbols: true, verses: [{ lines: ['‘Bijna nooit moe', 'Één grap per dag', '<b>'] }] }), letters3 = new DOMParser().parseFromString(page(named), 'text/html');
+  check('first letters stand out', [...letters3.querySelectorAll('.first')].map(x => x.textContent).join('') === 'BÉb' && (await fromLink(await toLink(named))).letters === true, [...letters3.querySelectorAll('.first')].map(x => x.textContent).join(''));
+  check('a link without the new parts is as short as before', JSON.parse(short(tidy({ verses: [{ lines: ['x'] }] }))).length === 8 && JSON.parse(short(tidy({ font: 'hand', verses: [{ lines: ['x'] }] }))).length === 9);
+  // Phones with an older Safari stumble over one kind of pattern, and then nothing works
+  for (const f of ['drawings', 'engine', 'guard', 'show', 'core', 'app', 'polish', 'rhyme', 'rhymebox', 'maker', 'give', 'qr']) check(f + ' can be read by older phones', !/\(\?<[=!]/.test(await get(`app/${f}.js`)));
   // Rhymes and syllables
-  const get = f => fetch(f).then(a => a.ok ? a.text() : Promise.reject(new Error(f))), RHYME = { nl: ['paard', 'waard', 'taart', 'boom', 'sneeuw', 'leeuw'], en: ['time', 'rhyme', 'dog', 'love', 'above', 'me'], de: ['haus', 'maus', 'baum', 'licht', 'nicht', 'du'], fr: ['chat', 'soir', 'noir', 'jour', 'amour', 'nuit'], es: ['amor', 'flor', 'casa', 'corazón', 'canción', 'luna'] };
+  const RHYME = { nl: ['paard', 'waard', 'taart', 'boom', 'sneeuw', 'leeuw'], en: ['time', 'rhyme', 'dog', 'love', 'above', 'me'], de: ['haus', 'maus', 'baum', 'licht', 'nicht', 'du'], fr: ['chat', 'soir', 'noir', 'jour', 'amour', 'nuit'], es: ['amor', 'flor', 'casa', 'corazón', 'canción', 'luna'] };
   for (const [l, [a, b, other, c, d, e]] of Object.entries(RHYME)) {
     const book = await openBook(l, `rhymes/${l}.csv`), one = rhymes(book, a), pairs = [[a, b], [c, d]].map(([x, y]) => rhymed(book, x, y));
     check(`${l}: ${one.words.length} words rhyme with ${a}`, one && one.words.length > 3 && !one.words.includes(a)); check(`${l}: ${c} and ${d}`, l === 'nl' ? !pairs[1] : l === 'en' || l === 'fr' || l === 'es' || l === 'de' ? true : pairs[1]);
@@ -83,10 +120,12 @@ const poem = t => ({ verses: [{ lines: t.split('\n') }] });
   for (const [id, t] of Object.entries(TUNES)) check('tune ' + id, has(THEMES, id) && t.speed > 0 && t.notes.length > 7);
   check('fonts', Object.keys(FONTS).length === 5 && Object.values(FONTS).every(f => f.weight && f.size && f.rest)); for (const f of [...Object.keys(FONTS), 'hand', 'ui']) check('font file ' + f, (await fetch(`fonts/${f}.woff2`)).ok);
   // The pages in every language
+  // The same parts, the same number of things in each list, and the same {places} to fill in.
+  const shape = x => typeof x === 'string' ? (x.match(/\{\w+\}/g) || []).sort().join('') : Array.isArray(x) ? '[' + x.map(shape).join('|') + ']' : JSON.stringify(Object.entries(x).map(([k, v]) => [k, shape(v)]));
   const keys = [], map = await get('sitemap.xml'), seenTitles = new Set();
   for (const [l, dir] of Object.entries(MAKER)) {
     const d = new DOMParser().parseFromString(await get(dir), 'text/html'), texts = JSON.parse(d.getElementById('texts').textContent), q = x => d.querySelector(x);
-    keys.push(Object.keys(texts.ui).join()); JSON.parse(q('[type="application/ld+json"]').textContent);
+    keys.push(shape(texts.ui)); JSON.parse(q('[type="application/ld+json"]').textContent);
     check(l + ' page', d.documentElement.lang === l && d.querySelectorAll('#v-start h1').length === 1 && d.querySelectorAll('[hreflang][rel=alternate]').length === 6 && q('link[rel=canonical]').getAttribute('href').endsWith('/' + dir) && d.title.length <= 60 && q('meta[name=description]').content.length <= 160);
     check(l + ' labels', [...d.querySelectorAll('input:not([type=file]),textarea,select')].every(x => x.closest('label') || d.querySelector(`label[for=${x.id}]`) || x.getAttribute('aria-label')) && ![...d.querySelectorAll('[id]')].some((x, i, a) => a.findIndex(y => y.id === x.id) !== i));
     check(l + ' has every view', ['start', 'make', 'ideas', 'rhymes', 'poems', 'help'].every(v => q('#v-' + v)) && !/\{\w+\}/.test(d.body.textContent.replace(texts ? d.getElementById('texts').textContent : '', '')));
@@ -102,6 +141,7 @@ const poem = t => ({ verses: [{ lines: t.split('\n') }] });
     }
   }
   check('all languages have the same texts', new Set(keys).size === 1);
+  for (const l of LANGS) { const d = new DOMParser().parseFromString(await get(l === 'nl' ? 'g/' : `g/${l}/`), 'text/html'); check(l + ' page for shared poems', d.documentElement.lang === l && d.title.length > 5 && d.querySelector('meta[name=robots]').content === 'noindex' && d.querySelector('noscript').textContent.length > 20); }
   for (const f of ['llms.txt', 'robots.txt', 'sw.js']) check(f, (await get(f)).length > 60);
 
   const bad = out.filter(l => l.startsWith('FAIL'));

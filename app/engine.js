@@ -2,12 +2,12 @@
 const FACE = {
   santa: '<path d="M74 150C78 82 124 34 178 34c42 0 66 24 74 62-26-14-40-8-44 10l34 44z" fill="#d93a2b"/><path d="M208 106c4-18 18-24 44-10-10-30-34-44-60-46 14 14 20 32 16 56z" fill="#a82318"/><g class="pom"><circle cx="254" cy="108" r="21" fill="#fff4dc"/><circle cx="248" cy="102" r="8" fill="#fff"/></g><ellipse cx="160" cy="194" rx="80" ry="62" fill="#f4bd93"/><circle cx="106" cy="206" r="15" fill="#ea8d70" opacity=".6"/><circle cx="214" cy="206" r="15" fill="#ea8d70" opacity=".6"/><g class="beard"><path d="M80 182c-18 16-26 40-16 58-10 20 2 44 24 48 6 20 30 30 48 20 14 14 34 14 48 0 18 10 42 0 48-20 22-4 34-28 24-48 10-18 2-42-16-58-6 26-34 38-80 38s-74-12-80-38z" fill="#fff4dc"/><path d="M104 258c4 16 14 24 26 26M160 262v30M216 258c-4 16-14 24-26 26" fill="none" stroke="#e6d3ad" stroke-width="5" stroke-linecap="round"/></g><path d="M142 236q18 15 36 0" fill="#8f1d14"/><path d="M160 222c-10-16-40-18-58 6 20 14 48 12 58 0 10 12 38 14 58 0-18-24-48-22-58-6z" fill="#fff"/><circle cx="160" cy="208" r="14" fill="#e58264"/><circle cx="155" cy="203" r="4" fill="#fff" opacity=".6"/><circle class="eye" cx="130" cy="188" r="7" fill="#26170f"/><circle class="eye" cx="190" cy="188" r="7" fill="#26170f"/><rect x="62" y="138" width="196" height="38" rx="19" fill="#fff4dc"/>',
   sint: '<path d="M92 150c-14 40-10 96 12 128h112c22-32 26-88 12-128z" fill="#fff"/><path d="M96 142C78 96 118 48 160 8c42 40 82 88 64 134z" fill="#d93a2b"/><path d="M160 8c42 40 82 88 64 134h-30c10-44-6-94-34-134z" fill="#a82318"/><path d="M160 46v78M134 80h52" stroke="#f6bd4f" stroke-width="13" stroke-linecap="round"/><ellipse cx="160" cy="194" rx="62" ry="52" fill="#f4bd93"/><circle cx="116" cy="206" r="13" fill="#ea8d70" opacity=".6"/><circle cx="204" cy="206" r="13" fill="#ea8d70" opacity=".6"/><g class="beard"><path d="M96 200c-10 60 12 106 64 128 52-22 74-68 64-128-10 22-34 28-64 28s-54-6-64-28z" fill="#fff"/><path d="M128 256q4 30 20 46M192 256q-4 30-20 46M160 262v44" fill="none" stroke="#dfe3e6" stroke-width="5" stroke-linecap="round"/></g><path d="M144 236q16 13 32 0" fill="#8f1d14"/><path d="M160 222c-10-14-34-14-48 6 18 10 40 10 48 0 8 10 30 10 48 0-14-20-38-20-48-6z" fill="#fff"/><circle cx="160" cy="208" r="11" fill="#e58264"/><circle class="eye" cx="134" cy="188" r="7" fill="#26170f"/><circle class="eye" cx="186" cy="188" r="7" fill="#26170f"/><path d="M120 172q12-9 24-2M200 172q-12-9-24-2" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="84" y="132" width="152" height="26" rx="8" fill="#f6bd4f"/><g fill="#fff4dc"><circle cx="112" cy="145" r="5"/><circle cx="208" cy="145" r="5"/></g><circle cx="160" cy="145" r="7" fill="#d93a2b"/>',
-  cake: '<ellipse cx="160" cy="292" rx="118" ry="16" fill="#fff"/><g class="glow" fill="#ff9d2e"><path d="M112 74c-16-18-2-30 0-46 12 16 18 30 0 46zM160 60c-16-18-2-30 0-46 12 16 18 30 0 46zM208 74c-16-18-2-30 0-46 12 16 18 30 0 46z"/></g><path d="M112 82v60M160 68v74M208 82v60" stroke="#3aa99b" stroke-width="13" stroke-linecap="round"/><rect x="64" y="136" width="192" height="154" rx="20" fill="#ef7f9b"/><path d="M64 160c0-16 10-24 24-24h144c14 0 24 8 24 24v14c0 24-28 24-30 0-2 30-34 30-36 0-2 20-28 20-30 0-2 30-34 30-36 0-2 20-28 20-30 0 0 18-30 18-30 0z" fill="#fff"/><circle class="eye" cx="128" cy="222" r="9" fill="#26170f"/><circle class="eye" cx="192" cy="222" r="9" fill="#26170f"/><circle cx="104" cy="240" r="12" fill="#d5476c" opacity=".6"/><circle cx="216" cy="240" r="12" fill="#d5476c" opacity=".6"/><path d="M138 240q22 28 44 0z" fill="#8f1d3a"/>',
+  cake: '<ellipse cx="160" cy="292" rx="118" ry="16" fill="#fff"/><g class="flame" fill="#ff9d2e"><path d="M112 74c-16-18-2-30 0-46 12 16 18 30 0 46zM160 60c-16-18-2-30 0-46 12 16 18 30 0 46zM208 74c-16-18-2-30 0-46 12 16 18 30 0 46z"/></g><path d="M112 82v60M160 68v74M208 82v60" stroke="#3aa99b" stroke-width="13" stroke-linecap="round"/><rect x="64" y="136" width="192" height="154" rx="20" fill="#ef7f9b"/><path d="M64 160c0-16 10-24 24-24h144c14 0 24 8 24 24v14c0 24-28 24-30 0-2 30-34 30-36 0-2 20-28 20-30 0-2 30-34 30-36 0-2 20-28 20-30 0 0 18-30 18-30 0z" fill="#fff"/><circle class="eye" cx="128" cy="222" r="9" fill="#26170f"/><circle class="eye" cx="192" cy="222" r="9" fill="#26170f"/><circle cx="104" cy="240" r="12" fill="#d5476c" opacity=".6"/><circle cx="216" cy="240" r="12" fill="#d5476c" opacity=".6"/><path d="M138 240q22 28 44 0z" fill="#8f1d3a"/>',
   heart: '<path class="beat" d="M160 284C46 202 28 146 38 104 54 44 128 38 160 98c32-60 106-54 122 6 10 42-8 98-122 180z" fill="#d8314a"/><path d="M72 114c4-24 20-36 40-36" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".55"/><circle class="eye" cx="126" cy="150" r="9" fill="#2a0a1c"/><circle class="eye" cx="194" cy="150" r="9" fill="#2a0a1c"/><circle cx="100" cy="172" r="14" fill="#ff8c9c" opacity=".6"/><circle cx="220" cy="172" r="14" fill="#ff8c9c" opacity=".6"/><path d="M138 172q22 26 44 0" fill="none" stroke="#2a0a1c" stroke-width="8" stroke-linecap="round"/>',
   moon: '<g fill="#c9d2ea" opacity=".55"><circle cx="252" cy="236" r="18"/><circle cx="62" cy="206" r="12"/><circle cx="226" cy="280" r="10"/></g><path d="M52 116C70 40 150 4 226 30c44 16 66 50 72 92-18-22-38-28-56-26l18 26z" fill="#4766b8"/><path d="M240 96c18-4 40 4 58 26-4-28-14-52-34-72 0 20-6 34-24 46z" fill="#33498c"/><g class="pom"><circle cx="292" cy="134" r="19" fill="#fff"/></g><rect x="38" y="102" width="232" height="34" rx="17" fill="#fff"/><path d="M96 184q18 16 36 0M188 184q18 16 36 0" fill="none" stroke="#25315c" stroke-width="8" stroke-linecap="round"/><circle cx="94" cy="214" r="16" fill="#f0a6b4" opacity=".6"/><circle cx="226" cy="214" r="16" fill="#f0a6b4" opacity=".6"/><path d="M144 224q16 14 32 0" fill="none" stroke="#25315c" stroke-width="8" stroke-linecap="round"/>',
   flower: '<g fill="#fff"><ellipse cx="160" cy="76" rx="38" ry="56"/><ellipse cx="160" cy="254" rx="38" ry="56"/><ellipse cx="71" cy="165" rx="56" ry="38"/><ellipse cx="249" cy="165" rx="56" ry="38"/></g><g fill="#fbd3dd"><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(45 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(135 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(225 160 165)"/><ellipse cx="160" cy="76" rx="38" ry="56" transform="rotate(315 160 165)"/></g><circle cx="160" cy="165" r="68" fill="#f3a93c"/><circle class="eye" cx="136" cy="154" r="8" fill="#26170f"/><circle class="eye" cx="184" cy="154" r="8" fill="#26170f"/><circle cx="116" cy="176" r="12" fill="#e2653f" opacity=".55"/><circle cx="204" cy="176" r="12" fill="#e2653f" opacity=".55"/><path d="M138 178q22 24 44 0z" fill="#7d2a16"/>',
   clock: '<path d="M160 2l52 84H108z" fill="#ef5f86"/><path d="M160 2l18 29-44 15 10-18zM125 60l63-13 13 21-90 18z" fill="#ffd75e"/><circle cx="160" cy="8" r="13" fill="#7fd0c4"/><circle cx="160" cy="194" r="116" fill="#4766b8"/><circle cx="160" cy="194" r="94" fill="#fff"/><g stroke="#25315c" stroke-width="8" stroke-linecap="round"><path d="M160 112v12M160 264v12M78 194h12M230 194h12"/></g><path class="tick" d="M160 194V130M160 194l-10-46" stroke="#d93a2b" stroke-width="9" stroke-linecap="round"/><circle class="eye" cx="128" cy="184" r="9" fill="#25315c"/><circle class="eye" cx="192" cy="184" r="9" fill="#25315c"/><circle cx="106" cy="206" r="12" fill="#f0a6b4" opacity=".7"/><circle cx="214" cy="206" r="12" fill="#f0a6b4" opacity=".7"/><path d="M134 212q26 34 52 0z" fill="#8f1d3a"/>',
-  candle: '<path d="M112 160h96v128q-48 18-96 0z" fill="#fff"/><path d="M176 160h32v128q-16 6-32 9z" fill="#ece3cf"/><ellipse cx="160" cy="160" rx="48" ry="14" fill="#fffaf0"/><path d="M112 160c0 26 4 52 14 52s6-24 16-24 6 40 16 40 6-46 18-50" fill="#fffaf0"/><path d="M160 160v-24" stroke="#3a3f4a" stroke-width="6" stroke-linecap="round"/><g class="glow"><path d="M160 34c40 44 40 104 0 108-40-4-40-64 0-108z" fill="#f08a3c"/><path d="M160 76c20 24 20 60 0 64-20-4-20-40 0-64z" fill="#ffe08a"/></g>'
+  candle: '<path d="M112 160h96v128q-48 18-96 0z" fill="#fff"/><path d="M176 160h32v128q-16 6-32 9z" fill="#ece3cf"/><ellipse cx="160" cy="160" rx="48" ry="14" fill="#fffaf0"/><path d="M112 160c0 26 4 52 14 52s6-24 16-24 6 40 16 40 6-46 18-50" fill="#fffaf0"/><path d="M160 160v-24" stroke="#3a3f4a" stroke-width="6" stroke-linecap="round"/><g class="flame"><path d="M160 34c40 44 40 104 0 108-40-4-40-64 0-108z" fill="#f08a3c"/><path d="M160 76c20 24 20 60 0 64-20-4-20-40 0-64z" fill="#ffe08a"/></g>'
 };
 
 const pine = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-40 0L0-96 40 0zM-32-36L0-120 32-36z"/></g>`;
@@ -62,7 +62,9 @@ const FONTS = {
 };
 // One @font-face for each font a poem needs. where turns a name into an address.
 const faces = (names, where) => names.map(n => `@font-face{font-family:Gedicht${n};src:url(${where(n)}) format("woff2");font-weight:${FONTS[n].range};font-display:swap}`).join('\n');
-const fontsOf = p => [...new Set([p.font, ...(p.name || p.to ? ['hand'] : [])])];
+const fontsOf = p => [...new Set([p.font, ...(p.name || p.to || signed(p) ? ['hand'] : [])])];
+// Names stand under the verses as soon as more than one person wrote them.
+const signed = p => new Set(p.verses.map(v => v.by || '')).size > 1;
 
 // A music box tune for each mood, all in the public domain: notes with their length in beats, one chord for each bar.
 const TUNES = {
@@ -85,11 +87,11 @@ const TUNES = {
 };
 
 const WORDS = {
-  nl: { read: 'Lees het gedicht', bite: 'Neem een hap van de burger', again: 'Op! Nog een burger', make: 'Maak zelf een gedicht', by: 'Geschreven door een bezoeker, niet door deze site.', title: 'Een gedicht', to: 'Voor', unwrap: 'Tik om uit te pakken', play: 'Lees voor', pause: 'Stop met voorlezen', back: 'Stuur een gedicht terug', music: 'Speeldoosje aan', hush: 'Speeldoosje uit' },
-  en: { read: 'Read the poem', bite: 'Take a bite of the burger', again: 'All gone! Another burger', make: 'Make your own poem', by: 'Written by a visitor, not by this site.', title: 'A poem', to: 'For', unwrap: 'Tap to unwrap', play: 'Read aloud', pause: 'Stop reading', back: 'Send a poem back', music: 'Music box on', hush: 'Music box off' },
-  de: { read: 'Gedicht lesen', bite: 'Beiß in den Burger', again: 'Alles weg! Noch ein Burger', make: 'Mach dein eigenes Gedicht', by: 'Von einem Besucher geschrieben, nicht von dieser Website.', title: 'Ein Gedicht', to: 'Für', unwrap: 'Tippe zum Auspacken', play: 'Vorlesen', pause: 'Vorlesen beenden', back: 'Schick ein Gedicht zurück', music: 'Spieluhr an', hush: 'Spieluhr aus' },
-  fr: { read: 'Lire le poème', bite: 'Croque dans le burger', again: 'Tout mangé ! Encore un burger', make: 'Crée ton propre poème', by: 'Écrit par un visiteur, pas par ce site.', title: 'Un poème', to: 'Pour', unwrap: 'Touche pour déballer', play: 'Lire à voix haute', pause: 'Arrêter la lecture', back: 'Réponds par un poème', music: 'Boîte à musique', hush: 'Couper la musique' },
-  es: { read: 'Leer el poema', bite: 'Dale un mordisco a la hamburguesa', again: '¡Se acabó! Otra hamburguesa', make: 'Crea tu propio poema', by: 'Escrito por un visitante, no por este sitio.', title: 'Un poema', to: 'Para', unwrap: 'Toca para desenvolver', play: 'Leer en voz alta', pause: 'Dejar de leer', back: 'Responde con un poema', music: 'Caja de música', hush: 'Parar la música' }
+  nl: { read: 'Lees het gedicht', bite: 'Neem een hap van de burger', again: 'Op! Nog een burger', make: 'Maak zelf een gedicht', by: 'Geschreven door een bezoeker, niet door deze site.', title: 'Een gedicht', you: 'Een gedicht voor jou', to: 'Voor', unwrap: 'Tik om uit te pakken', play: 'Lees voor', pause: 'Stop met voorlezen', back: 'Stuur een gedicht terug', music: 'Speeldoosje aan', hush: 'Speeldoosje uit' },
+  en: { read: 'Read the poem', bite: 'Take a bite of the burger', again: 'All gone! Another burger', make: 'Make your own poem', by: 'Written by a visitor, not by this site.', title: 'A poem', you: 'A poem for you', to: 'For', unwrap: 'Tap to unwrap', play: 'Read aloud', pause: 'Stop reading', back: 'Send a poem back', music: 'Music box on', hush: 'Music box off' },
+  de: { read: 'Gedicht lesen', bite: 'Beiß in den Burger', again: 'Alles weg! Noch ein Burger', make: 'Mach dein eigenes Gedicht', by: 'Von einem Besucher geschrieben, nicht von dieser Website.', title: 'Ein Gedicht', you: 'Ein Gedicht für dich', to: 'Für', unwrap: 'Tippe zum Auspacken', play: 'Vorlesen', pause: 'Vorlesen beenden', back: 'Schick ein Gedicht zurück', music: 'Spieluhr an', hush: 'Spieluhr aus' },
+  fr: { read: 'Lire le poème', bite: 'Croque dans le burger', again: 'Tout mangé ! Encore un burger', make: 'Crée ton propre poème', by: 'Écrit par un visiteur, pas par ce site.', title: 'Un poème', you: 'Un poème pour toi', to: 'Pour', unwrap: 'Touche pour déballer', play: 'Lire à voix haute', pause: 'Arrêter la lecture', back: 'Réponds par un poème', music: 'Boîte à musique', hush: 'Couper la musique' },
+  es: { read: 'Leer el poema', bite: 'Dale un mordisco a la hamburguesa', again: '¡Se acabó! Otra hamburguesa', make: 'Crea tu propio poema', by: 'Escrito por un visitante, no por este sitio.', title: 'Un poema', you: 'Un poema para ti', to: 'Para', unwrap: 'Toca para desenvolver', play: 'Leer en voz alta', pause: 'Dejar de leer', back: 'Responde con un poema', music: 'Caja de música', hush: 'Parar la música' }
 };
 // Where the maker lives in each language, seen from the main folder.
 const MAKER = { nl: 'maak/', en: 'en/', de: 'de/', fr: 'fr/', es: 'es/' };
@@ -132,9 +134,12 @@ function spot(line, lang) {
   }
   return found;
 }
+// In a poem for somebody who died no cake or fireworks turn up by themselves. Somebody who wants them can still pick them.
+const LOUD = ['cake', 'balloons', 'champagne', 'fireworks', 'present', 'burger', 'fries', 'pizza', 'lollipop', 'candycane', 'trophy', 'coins', 'game', 'skate', 'unicorn'];
+const fitting = (id, theme) => theme !== 'memory' || !LOUD.includes(id);
 // The unused drawing with the longest matching word, as long words say most. Otherwise the next one that suits the theme.
 function suggest(lines, theme, used, lang) {
-  const hits = l => lines.flatMap(x => spot(x, l)).sort((a, b) => b.size - a.size).map(h => h.id), mine = hits(lang), draw = THEMES[theme].draw;
+  const hits = l => lines.flatMap(x => spot(x, l)).filter(h => fitting(h.id, theme)).sort((a, b) => b.size - a.size).map(h => h.id), mine = hits(lang), draw = THEMES[theme].draw;
   return mine.find(n => !used.includes(n)) || draw.find(n => !used.includes(n)) || mine[0] || draw[used.length % draw.length];
 }
 
@@ -152,9 +157,12 @@ function tidy(raw) {
     if (drawing && !has(DRAWINGS, drawing) && (!/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(drawing) || /[\p{L}\p{N}\p{P}<>]/u.test(drawing))) drawing = null;
     if (drawing === null) drawing = suggest(lines, theme, used, lang);
     if (drawing) used.push(drawing);
-    return { lines, drawing };
+    const by = v ? text(v.by, 24) : '';
+    return { lines, drawing, ...(by ? { by } : {}) };
   }).filter(v => v.lines.length);
-  return { title: text(p.title, 120), theme, lang, verses, closing: text(p.closing, 400), name: text(p.name, 60), to: text(p.to, 60), wrap: p.wrap === true, symbols: p.symbols === true, font: has(FONTS, p.font) ? p.font : 'book', music: p.music === true };
+  return { title: text(p.title, 120), theme, lang, verses, closing: text(p.closing, 400), name: text(p.name, 60), to: text(p.to, 60), wrap: p.wrap === true, symbols: p.symbols === true, font: has(FONTS, p.font) ? p.font : 'book', music: p.music === true,
+    // Only when they are used: a poem made from the letters of a name, and what a poem by several people needs to find its way back.
+    ...(p.letters === true ? { letters: true } : {}), ...(typeof p.group === 'string' && /^[a-z0-9]{6,20}$/.test(p.group) ? { group: p.group, sender: text(p.sender, 24) } : {}) };
 }
 
 function picture(name, id) {
@@ -164,36 +172,41 @@ function picture(name, id) {
 }
 
 // Puts a small drawing behind the words that have one: one in each line, and none twice in a verse.
-function withSymbols(line, lang, used, id) {
-  const s = spot(line, lang).sort((a, b) => b.size - a.size).find(x => !used.includes(x.id));
+function withSymbols(line, lang, used, id, theme) {
+  const s = spot(line, lang).sort((a, b) => b.size - a.size).find(x => !used.includes(x.id) && fitting(x.id, theme));
   if (!s) return esc(line);
   used.push(s.id);
   const after = s.end + line.slice(s.end).match(/^\u202f?[.,!?…;:”“’»)]*/)[0].length;
   return `${esc(line.slice(0, s.at))}<b class="near">${esc(line.slice(s.at, after))}<i class="sym" aria-hidden="true">${picture(s.id, id)}</i></b>${esc(line.slice(after))}`;
 }
 
+// What a poem is called in a list, and what stands on its first screen: without a title the first line would come twice in a row there.
+// In a poem from the letters of a name the first letter of each line stands out.
+const bigFirst = html => html.replace(/^((?:<[^>]*>|&[a-z#0-9]+;|[^\p{L}\p{N}<&])*)([\p{L}\p{N}])/u, '$1<b class="first">$2</b>');
+
 const heading = p => p.title || (p.verses[0] ? p.verses[0].lines[0] : WORDS[p.lang].title);
+const cover = p => p.title || WORDS[p.lang][p.to ? 'title' : 'you'];
 
 function body(p, credit) {
-  const t = THEMES[p.theme], w = WORDS[p.lang];
+  const t = THEMES[p.theme], w = WORDS[p.lang], names = signed(p), first = p.letters ? bigFirst : x => x;
   const verses = p.verses.map((v, i) => {
     const half = Math.ceil(v.lines.length / 2), letters = v.lines.join('').length;
     const drawn = [v.drawing];
     const size = v.lines.length > 6 || letters > 260 ? ' small' : v.lines.length > 3 || letters > 130 ? ' medium' : '';
-    const lines = v.lines.map((l, n) => `<span${v.lines.length > 1 && n >= half ? ` class="second${n === half ? ' gap' : ''}"` : ''}>${p.symbols ? withSymbols(l, p.lang, drawn, `s${i}-${n}`) : esc(l)}</span>`).join('');
+    const lines = v.lines.map((l, n) => `<span${v.lines.length > 1 && n >= half ? ` class="second${n === half ? ' gap' : ''}"` : ''}>${first(p.symbols ? withSymbols(l, p.lang, drawn, `s${i}-${n}`, p.theme) : esc(l))}</span>`).join('') + (names && v.by ? `<span class="by">${esc(v.by)}</span>` : '');
     const art = !v.drawing ? '' : v.drawing === 'burger'
       ? `<button class="art burger" type="button" aria-label="${w.bite}" data-again="${w.again}">${picture('burger', i)}</button>`
       : `<div class="art" aria-hidden="true">${picture(v.drawing, i)}</div>`;
-    return `<section class="verse${size}${art ? '' : ' bare'}${i % 2 ? ' flip' : ''}"${i ? '' : ' id="poem"'}>${art}<p>${lines}</p></section>`;
+    return `<section class="verse${size}${art ? '' : ' bare'}${i % 2 ? ' flip' : ''}${p.letters ? ' letters' : ''}"${i ? '' : ' id="poem"'}>${art}<p>${lines}</p></section>`;
   }).join('\n');
   const closing = p.closing || p.name ? `<p>${esc(p.closing).replace(/\n/g, '<br>')}${p.name ? ` <span class="name">${esc(p.name)}</span>` : ''}</p>` : '';
-  const link = credit ? `<div class="credit">${credit.visitor ? w.by + ' ' : ''}<a href="${esc(credit.href)}">${credit.visitor && p.name ? w.back : w.make}</a></div>` : '';
+  const link = credit ? `<div class="credit">${credit.visitor ? `<span>${w.by}</span> ` : ''}<a href="${esc(credit.href)}">${credit.visitor && p.name ? w.back : w.make}</a></div>` : '';
   const wrap = p.wrap ? `<div id="wrap"><button type="button"><svg class="float" viewBox="0 0 320 180" aria-hidden="true"><path d="M160 92C104-24-10 6 16 78c14 40 92 34 144 14zM160 92C216-24 330 6 304 78c-14 40-92 34-144 14z" fill="${t.accent}"/><path d="M160 90C130 34 62 20 50 56c-6 24 60 38 110 34zM160 90c30-56 98-70 110-34 6 24-60 38-110 34z" fill="#000" opacity=".18"/><path d="M150 96L104 176l34-10 14 14 14-80zM170 96l46 80-34-10-14 14-14-80z" fill="${t.accent}"/><rect x="134" y="66" width="52" height="46" rx="16" fill="${t.accent}"/><rect x="134" y="66" width="52" height="46" rx="16" fill="#fff" opacity=".3"/></svg><strong>${p.to ? `${w.to} ${esc(p.to)}` : w.title}</strong><span>${w.unwrap}</span></button></div>
 ` : '';
   return `${wrap}<canvas id="air" aria-hidden="true" data-fall="${t.fall}" data-stars="${t.stars ? 1 : ''}"></canvas>
 <main>
 <header class="start"><div class="moon" aria-hidden="true"><svg viewBox="0 0 320 330">${FACE[t.face]}</svg></div>
-<h1>${esc(heading(p))}</h1>${p.to ? `
+<h1>${esc(cover(p))}</h1>${p.to ? `
 <p class="to">${w.to} ${esc(p.to)}</p>` : ''}${credit && credit.top ? `
 <a class="top" href="${esc(credit.href)}">${w.make}</a>` : ''}
 ${verses ? `<a class="more" href="#poem" aria-label="${w.read}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>` : ''}</header>
@@ -227,6 +240,8 @@ h1{margin:3.4rem 0 0;max-width:15em;font-weight:${f.weight};font-size:clamp(${bi
 .verse p{margin:0;max-width:17em;text-align:center;font-size:clamp(${big(1.75)}rem,${big(7.6)}vw,${big(3.4)}rem);line-height:1.2;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:anywhere}
 /* Smaller letters need more contrast. */.small .second{color:inherit}.medium p{font-size:clamp(${big(1.5)}rem,${big(6)}vw,${big(2.5)}rem);max-width:20em}.small p{font-size:clamp(${big(1.2)}rem,${big(4.8)}vw,${big(1.75)}rem);max-width:26em;line-height:1.35}
 .verse span{display:block}.second{color:var(--accent)}.gap{margin-top:.5em}
+.by{margin-top:.55em;font:700 max(1.35rem,.72em)/1.2 var(--hand)}
+.letters p{text-align:left}.letters .gap{margin-top:0}.letters .second{color:inherit}.first{color:var(--accent);font-size:1.35em;font-weight:${f.weight};line-height:1}
 .art{width:min(76vw,42vh,24rem);width:min(76vw,42svh,24rem)}
 button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:2rem;-webkit-tap-highlight-color:transparent}
 @media(min-width:820px){.verse{grid-template-columns:1fr 1.25fr;align-items:center;gap:5rem}.verse p{text-align:left}.flip{grid-template-columns:1.25fr 1fr}.flip .art{order:2}.bare{grid-template-columns:1fr}.bare p{text-align:center}}
@@ -234,9 +249,10 @@ button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:
 .end p{margin:0 auto;max-width:22em;font-size:clamp(${big(1.35)}rem,${big(5.2)}vw,${big(2)}rem);line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
 .name{display:block;margin-top:.3em;color:var(--accent);font:700 clamp(2rem,11.5vw,6rem)/1.3 var(--hand);transform:rotate(-4deg)}
 .long-name .name{font-size:clamp(1.6rem,7vw,3.6rem)}
-.land{margin:1rem -1.5rem 0}.land svg{height:clamp(13rem,36vw,27rem);overflow:hidden}
-.credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(1.5rem + env(safe-area-inset-bottom));background:var(--ground);color:${light ? '#17382c' : t.ink};font-size:1.05rem}
-.credit a{display:inline-block;padding:.6rem .2rem;color:inherit;font-weight:700;text-underline-offset:.2em}
+.land{margin:1rem -1.5rem 0}.land svg{height:clamp(13rem,35vw,86vh);overflow:hidden}
+/* Room for the round buttons, so they never lie on top of the last words. */
+.credit{position:relative;margin:-2px -1.5rem 0;padding:0 1.5rem calc(5.25rem + env(safe-area-inset-bottom));text-wrap:balance;background:var(--ground);color:${light ? '#17382c' : t.ink};font-size:1.05rem}
+.credit span{display:block}.credit a{display:inline-block;padding:.6rem .2rem;color:inherit;font-weight:700;text-underline-offset:.2em}
 .to{margin:.9rem 0 0;color:var(--accent);font:700 clamp(1.5rem,6.5vw,2.8rem)/1.3 var(--hand);overflow-wrap:anywhere}
 .top{position:absolute;top:calc(.6rem + env(safe-area-inset-top));right:1rem;padding:.7rem .4rem;color:inherit;font-size:1.05rem;text-underline-offset:.25em}
 .near{font-weight:inherit;white-space:nowrap}.sym{display:inline-block;width:1.15em;margin:0 .08em 0 .22em;vertical-align:-.18em}.sym *{animation:none!important}
@@ -253,7 +269,7 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #wrap span{padding:.2rem 1.6rem 1rem;background:#fffaf0;color:#1c2430;border-radius:0 0 .8rem .8rem;font-size:1.1rem;width:min(84vw,20rem);box-sizing:border-box;margin-top:-1px}
 #wrap.open::before{transform:translateX(-102%)}#wrap.open::after{transform:translateX(102%)}#wrap.open button{opacity:0;transform:scale(1.5)}
 .wrapped{overflow:hidden}.wrapped #play,.wrapped #tune{visibility:hidden}
-#tune{position:fixed;z-index:3;right:calc(1rem + env(safe-area-inset-right));bottom:calc(5rem + env(safe-area-inset-bottom));width:3.25rem;height:3.25rem;padding:.8rem;border:2px solid var(--accent);border-radius:50%;background:${t.sky[1]};color:var(--accent);cursor:pointer;display:none}
+#tune{position:fixed;z-index:3;right:calc(5rem + env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));width:3.25rem;height:3.25rem;padding:.8rem;border:2px solid var(--accent);border-radius:50%;background:${t.sky[1]};color:var(--accent);cursor:pointer;display:none}
 .js #tune,.preview #tune{display:block}#tune .cut{display:none}#tune[aria-pressed=true] .cut{display:inline}
 .bite{opacity:0}.b1 .bite1,.b2 .bite1,.b2 .bite2,.b3 .bite1,.b3 .bite2,.b3 .bite3{opacity:1}
 @media(prefers-reduced-motion:no-preference){
@@ -264,7 +280,7 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .more svg{animation:dip 2.2s ease-in-out infinite}.bob{animation:dip 3s ease-in-out infinite}.float{animation:float 6s ease-in-out infinite}
 .shake{animation:shake 3.2s infinite}.shake:nth-child(2){animation-delay:.5s}.shake:nth-child(3){animation-delay:1s}
 .spark{animation:spark 3s ease-out infinite}.spark:nth-of-type(2){animation-delay:1s}.spark:nth-of-type(3){animation-delay:1.9s}
-.glow{animation:glow 4s ease-in-out infinite}button.art{transition:transform .18s}button.art:active{transform:scale(.95) rotate(-2deg)}
+.glow{animation:glow 4s ease-in-out infinite}.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame 2.4s ease-in-out infinite}button.art{transition:transform .18s}button.art:active{transform:scale(.95) rotate(-2deg)}
 .js .art,.js .verse span,.js .end p{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .art{transform:translateY(40px) scale(.86) rotate(-5deg)}.js .second{transition-delay:.4s}
 .js .in .art,.js .in span,.js .end.in p{opacity:1;transform:none}.js .end.in .name{transform:rotate(-4deg)}}
@@ -279,11 +295,12 @@ div.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.05)}}
 @keyframes shake{0%,12%,100%{transform:none}3%,9%{transform:rotate(-3deg)}6%{transform:rotate(3deg)}}
 @keyframes spark{0%{transform:scale(.1);opacity:0}15%{opacity:1}60%,100%{transform:scale(1.12);opacity:0}}
-@keyframes glow{50%{opacity:.72}}`;
+@keyframes glow{50%{opacity:.72}}
+@keyframes flame{25%{transform:scale(.96,1.04) skewX(1.5deg)}60%{transform:scale(1.03,.95) skewX(-1.5deg)}}`;
 }
 
 // Long titles and names get smaller letters.
-const classes = p => [heading(p).length > 48 ? 'long' : '', p.name.length > 14 ? 'long-name' : ''].join(' ').trim();
+const classes = p => [cover(p).length > 48 ? 'long' : '', p.name.length > 14 ? 'long-name' : ''].join(' ').trim();
 
 // These two run inside the poem page. They get copied into downloaded pages, so they may not use anything from outside themselves.
 // ring plays the tune once and gives back how long it takes.
@@ -397,7 +414,10 @@ function start(still, ring) {
   const amount = !colours.length ? 0 : fall === 'snow' ? 110 : 46, small = innerWidth < 700;
   const stars = Array.from({ length: sheet.dataset.stars ? (amount ? 70 : 170) : 0 }, () => ({ x: R(), y: R(), r: .5 + R() * (amount ? 1.1 : 1.6), f: R() * 6.28 }));
   const flakes = Array.from({ length: small ? amount / 2 : amount }, () => { const z = R(); return { x: R(), y: R(), r: 1 + z * z * 3.4, f: R() * 6.28, c: colours[Math.floor(R() * colours.length)] }; });
-  let w, h, last = 0, lean = 0;
+  let w, h, last = 0, lean = 0, turns = 0, words = [];
+  // What falls gets faint behind words, so it never looks like a dot on a letter.
+  const written = [...document.querySelectorAll('h1,.to,.verse p,.end p')], look2 = () => { words = written.map(x => x.getBoundingClientRect()).filter(b => b.bottom > 0 && b.top < h); };
+  const clear = (x, y) => { let near = 1; for (const b of words) { const d = Math.max(b.left - x, x - b.right, b.top - y, y - b.bottom, 0); near = Math.min(near, .12 + d / 36); } return near; };
   // On phones that tell how they are held, the snow drifts along.
   const tilt = e => { if (e.gamma !== null) lean += (Math.max(-40, Math.min(40, e.gamma)) - lean) * .08; };
   if (!calm && !still) addEventListener('deviceorientation', tilt);
@@ -409,16 +429,16 @@ function start(still, ring) {
   const draw = now => {
     if (!alive) return;
     const dt = Math.min(now - last, 50) / 1000; last = now;
-    pen.clearRect(0, 0, w, h);
+    pen.clearRect(0, 0, w, h); if (turns++ % 4 === 0) look2();
     const far = scrollY / Math.max(1, document.documentElement.scrollHeight - h);
     pen.fillStyle = '#fff4dc';
-    for (const s of stars) { pen.globalAlpha = (.35 + .3 * Math.sin(now / 900 + s.f)) * (1 - far * (amount ? .8 : .4)); dot(s.x * w, s.y * h, s.r); }
+    for (const s of stars) { pen.globalAlpha = (.35 + .3 * Math.sin(now / 900 + s.f)) * (1 - far * (amount ? .8 : .4)) * clear(s.x * w, s.y * h); dot(s.x * w, s.y * h, s.r); }
     for (const v of flakes) {
       if (!calm) v.y += v.r * (fall === 'lights' ? -9 : 17) * dt / h;
       if (!calm && lean) v.x = (v.x + lean * v.r * .35 * dt / w + 1) % 1;
       if (v.y > 1.03) { v.y = -.03; v.x = R(); } else if (v.y < -.03) { v.y = 1.03; v.x = R(); }
       const x = v.x * w + Math.sin(now / 1600 + v.f) * 14, y = v.y * h;
-      pen.fillStyle = v.c; pen.globalAlpha = Math.min(.9, .35 + v.r / 8);
+      pen.fillStyle = v.c; pen.globalAlpha = Math.min(.9, .35 + v.r / 8) * clear(x, y);
       if (fall === 'snow') { dot(x, y, v.r); continue; }
       if (fall === 'lights') { pen.globalAlpha *= .22; dot(x, y, v.r * 4); pen.globalAlpha *= 4; dot(x, y, v.r); continue; }
       pen.save(); pen.translate(x, y); pen.rotate(v.f + now / 1400 * (v.f > 3 ? 1 : -1));
@@ -480,7 +500,11 @@ ${body(p, credit)}
 
 // A shared link holds the whole poem, squeezed together, after the #. Browsers never send that part to a server.
 const MAX_LINK = 20000, MAX_POEM = 100000;
-const short = p => JSON.stringify([p.title, p.theme, p.lang, p.verses.map(v => [v.drawing, ...v.lines]), p.closing, p.name, p.to, (p.wrap ? 1 : 0) + (p.symbols ? 2 : 0) + (p.music ? 4 : 0), ...(p.font === 'book' ? [] : [p.font])]);
+function short(p) {
+  const by = p.verses.map(v => v.by || ''), more = [p.font, by.some(Boolean) ? by : 0, p.group || 0, p.sender || 0];
+  while (more.length && (!more[more.length - 1] || more.length === 1 && p.font === 'book')) more.pop();
+  return JSON.stringify([p.title, p.theme, p.lang, p.verses.map(v => [v.drawing, ...v.lines]), p.closing, p.name, p.to, (p.wrap ? 1 : 0) + (p.symbols ? 2 : 0) + (p.music ? 4 : 0) + (p.letters ? 8 : 0), ...more]);
+}
 async function pour(bytes, stream, max) {
   const reader = new Blob([bytes]).stream().pipeThrough(stream).getReader(), parts = []; let size = 0;
   for (;;) {
@@ -490,16 +514,51 @@ async function pour(bytes, stream, max) {
   }
   return new Uint8Array(await new Blob(parts).arrayBuffer());
 }
+// Older browsers can't squeeze. There the poem goes in as it is: a longer link, that opens everywhere.
+const whole = bytes => { const n = bytes.length, out = new Uint8Array(n + 5 * Math.ceil(n / 65535)); for (let i = 0, at = 0; i < n; i += 65535) { const k = Math.min(65535, n - i); out.set([i + k >= n ? 1 : 0, k & 255, k >> 8, ~k & 255, ~k >> 8 & 255], at); out.set(bytes.subarray(i, i + k), at + 5); at += k + 5; } return out; };
+const tool = kind => { try { return new window[kind]('deflate-raw'); } catch { return null; } };
 async function toLink(raw) {
-  const bytes = await pour(new TextEncoder().encode(short(tidy(raw))), new CompressionStream('deflate-raw'), MAX_POEM);
+  const text = new TextEncoder().encode(short(tidy(raw))), press = tool('CompressionStream'), bytes = press ? await pour(text, press, MAX_POEM) : whole(text);
   let s = ''; bytes.forEach(b => s += String.fromCharCode(b));
   return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+// Unpacks what was squeezed, for browsers that can't do it themselves (RFC 1951).
+function unpack(d, max) {
+  const out = [], bad = () => { throw new Error('broken'); }; let at = 0, bit = 0, last;
+  const get = n => { let v = 0; for (let i = 0; i < n; i++) { if (at >= d.length) bad(); v |= (d[at] >> bit & 1) << i; if (++bit === 8) { bit = 0; at++; } } return v; };
+  const tree = sizes => { const count = Array(16).fill(0), from = [0, 0], list = []; sizes.forEach(n => { if (n) count[n]++; }); for (let i = 1; i < 15; i++) from[i + 1] = from[i] + count[i]; sizes.forEach((n, i) => { if (n) list[from[n]++] = i; }); return { count, list }; };
+  const read = t => { let code = 0, first = 0, base = 0; for (let n = 1; n < 16; n++) { code |= get(1); const c = t.count[n]; if (code - c < first) return t.list[base + code - first]; base += c; first = first + c << 1; code <<= 1; } return bad(); };
+  const LONG = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], FAR = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  do {
+    last = get(1); const kind = get(2); let words, back;
+    if (kind === 0) { if (bit) { bit = 0; at++; } const n = d[at] | d[at + 1] << 8; at += 4; if (at + n > d.length || out.length + n > max) bad(); for (let i = 0; i < n; i++) out.push(d[at++]); continue; }
+    if (kind === 1) { words = tree(Array.from({ length: 288 }, (_, i) => i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8)); back = tree(Array(30).fill(5)); }
+    else if (kind === 2) {
+      const a = get(5) + 257, b = get(5) + 1, n = get(4) + 4, order = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15], small = Array(19).fill(0), all = [];
+      for (let i = 0; i < n; i++) small[order[i]] = get(3);
+      const t = tree(small); while (all.length < a + b) { const k = read(t); if (k < 16) all.push(k); else { const v = k === 16 ? all[all.length - 1] : 0; for (let i = k === 16 ? 3 + get(2) : k === 17 ? 3 + get(3) : 11 + get(7); i > 0; i--) all.push(v); } }
+      words = tree(all.slice(0, a)); back = tree(all.slice(a, a + b));
+    } else bad();
+    for (let k; (k = read(words)) !== 256;) {
+      if (k < 256) out.push(k);
+      else { k -= 257; if (k > 28) bad(); const n = LONG[k] + get(k < 8 || k === 28 ? 0 : (k >> 2) - 1), f = read(back), far = FAR[f] + get(f < 4 ? 0 : (f >> 1) - 1); if (!(far <= out.length)) bad(); for (let i = 0; i < n; i++) out.push(out[out.length - far]); }
+      if (out.length > max) bad();
+    }
+  } while (!last);
+  return Uint8Array.from(out);
+}
+// Messages and mail put things behind a link, or cut it into rows. This gives the codes it could have been, the likeliest first.
+function codesIn(hash) {
+  let t = hash; try { t = decodeURIComponent(t); } catch {}
+  const runs = [t.replace(/\s+/g, ''), t].map(x => (x.match(/[\w-]{8,}/) || [''])[0]);
+  return [...new Set(runs)].filter(Boolean);
 }
 async function fromLink(code) {
   if (!/^[\w-]+$/.test(code) || code.length > MAX_LINK) throw new Error('not a poem');
   const bytes = Uint8Array.from(atob(code.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-  const a = JSON.parse(new TextDecoder().decode(await pour(bytes, new DecompressionStream('deflate-raw'), MAX_POEM)));
-  const p = tidy({ title: a[0], theme: a[1], lang: a[2], verses: a[3].map(v => ({ drawing: v[0], lines: v.slice(1) })), closing: a[4], name: a[5], to: a[6], wrap: (a[7] & 1) === 1, symbols: (a[7] & 2) === 2, music: (a[7] & 4) === 4, font: a[8] });
+  const press = tool('DecompressionStream'), a = JSON.parse(new TextDecoder().decode(press ? await pour(bytes, press, MAX_POEM) : unpack(bytes, MAX_POEM)));
+  const p = tidy({ title: a[0], theme: a[1], lang: a[2], verses: a[3].map((v, i) => ({ drawing: v[0], lines: v.slice(1), by: Array.isArray(a[9]) ? a[9][i] : '' })), closing: a[4], name: a[5], to: a[6],
+    wrap: (a[7] & 1) === 1, symbols: (a[7] & 2) === 2, music: (a[7] & 4) === 4, letters: (a[7] & 8) === 8, font: a[8], group: a[10], sender: a[11] });
   if (!p.verses.length) throw new Error('empty');
   return p;
 }

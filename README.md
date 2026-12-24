@@ -14,6 +14,8 @@ Turn a poem into a page that moves: every verse gets its own screen, its own dra
 **Writing**
 - **Step by step, or all at once.** One, two or four lines on each screen. Pick a drawing, press Enter for the next line.
 - **Rhymes while you write**, from rhyming dictionaries in five languages that look at sound and not at spelling. It counts syllables too, and offers a first line when you're stuck.
+- **Together.** Send a writing link around. Everybody adds a verse and sends their own link back, and the maker puts the verses in the right poem, with the names underneath. No server is needed for it: everything is in the links.
+- **Other forms:** a poem from the letters of a name, a haiku, a limerick or an *elfje* (eleven words). It counts words or syllables with you and knows which lines should rhyme.
 - **Drawings and mood come from your words.** Write "dog" and there sits a dog, write "birthday" and it turns into a party. There are 80 drawings and 8 moods, and you can use any emoji.
 - **Tidies up:** capitals, quotes, dashes and smileys. Each can be switched off, and your own text stays as you typed it.
 - **Keeps all your poems** in your own browser, without a save button.
@@ -21,7 +23,7 @@ Turn a poem into a page that moves: every verse gets its own screen, its own dra
 **Giving**
 - **Link or QR code.** The whole poem is packed inside the link, after the `#`. Browsers never send that part to a website, so nobody stores your poem.
 - **Card:** print one A4, fold it twice.
-- **Film:** an MP4 with music, made in the browser, with a voice that reads the poem if you like.
+- **Film:** an MP4 with music, made in the browser. Read the poem in your own voice, screen by screen, or let a voice do it. Recordings never leave the device.
 - **Picture, web page, NFC sticker.**
 - **Gift wrap and a music box.** The reader taps to tear the paper open.
 
@@ -66,16 +68,18 @@ Put a file in `poems/` and it has its own short address: `poems/birthday.json` i
 
 | Field | What to fill in |
 | --- | --- |
-| `title` | Shown on the first screen. Without it, the first line is used. |
+| `title` | Shown on the first screen. Without it, that says “a poem”. |
 | `theme` | `christmas`, `sinterklaas`, `birthday`, `love`, `night`, `spring`, `newyear` or `memory` |
 | `lang` | `nl`, `en`, `de`, `fr` or `es`, for the buttons, the voice and the drawings |
 | `verses` | Each verse is one screen, with its `lines` |
+| `by` | Who wrote this verse. Shown when a poem has more than one writer. |
 | `drawing` | Leave it out to have one picked. Or a name from [app/drawings.js](app/drawings.js), an emoji, or `""` for none. |
 | `closing`, `name` | The greeting, and who it is from |
 | `to` | Who it is for |
 | `wrap` | `true` wraps it as a present |
 | `symbols` | `true` puts small drawings between the words |
 | `music` | `true` adds the music box of the mood |
+| `letters` | `true` makes the first letter of every line stand out, for a poem from the letters of a name |
 | `font` | `book`, `hand`, `play`, `fairy` or `type` |
 
 The maker saves and opens the same files.
@@ -102,12 +106,12 @@ It is a simple word filter. It knows Dutch and English best and only the basics 
 | `app/rhyme.js`, `rhymes/` | Rhymes, syllables and the dictionaries |
 | `app/voice.js`, `app/speaker.js`, `voices/` | The voice for films. Optional: [voices/README.md](voices/README.md) |
 | `app/guard.js` | The filter |
-| `app/show.js`, `g/` | Shows a shared poem |
+| `app/show.js`, `g/` | Shows a shared poem. There is one page for each language, so the preview in a message is in the right one. |
 | `app/maker.css` | How it looks. The colours come from the moods in `engine.js`. |
 | `test.html` | Open it on a web server to check the code |
-| `tools/check.py` | Checks the whole site in Chromium, Firefox and WebKit: using it, offline, contrast, screen sizes |
+| `tools/check.py` | Checks the whole site in Chromium, Firefox and WebKit: using it, two tabs, a full browser, writing together, recording, offline, contrast, screen sizes. Run it after each change: the scripts share one space, and it warns when two of them use the same name. |
 
-An address can open the maker with something in it: `en/#text=…&title=…&to=…&theme=birthday` fills in a poem, `en/#use=love` opens an example, `en/#mood=night` starts with a mood. AI assistants find this in `llms.txt`, and browsers with WebMCP can call `write_poem` and `find_rhymes`.
+An address can open the maker with something in it: `en/#text=…&title=…&to=…&theme=birthday` fills in a poem, `en/#use=love` opens an example, `en/#mood=night` starts with a mood. `en/#join=…` is a writing link for a poem by several people. AI assistants find this in `llms.txt`, and browsers with WebMCP can call `write_poem` and `find_rhymes`.
 
 New drawings, moods and languages are very welcome. A drawing is one entry in `app/drawings.js`: its words in five languages and an SVG of 320 by 300. A `*` after a word means any ending is fine.
 
