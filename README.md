@@ -104,7 +104,8 @@ It is a simple word filter. It knows Dutch and English best and only the basics 
 | `app/guard.js` | The filter |
 | `app/show.js`, `g/` | Shows a shared poem |
 | `app/maker.css` | How it looks. The colours come from the moods in `engine.js`. |
-| `test.html` | Open it on a web server to run all checks |
+| `test.html` | Open it on a web server to check the code |
+| `tools/check.py` | Checks the whole site in Chromium, Firefox and WebKit: using it, offline, contrast, screen sizes |
 
 An address can open the maker with something in it: `en/#text=…&title=…&to=…&theme=birthday` fills in a poem, `en/#use=love` opens an example, `en/#mood=night` starts with a mood. AI assistants find this in `llms.txt`, and browsers with WebMCP can call `write_poem` and `find_rhymes`.
 
