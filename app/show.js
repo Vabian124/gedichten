@@ -18,6 +18,13 @@ function show(raw, credit, still) {
   if (still) scrollTo({ top: at, behavior: 'instant' });
 }
 
+const plainLook = document.getElementById('look').textContent;
+function refuse(why) {
+  if (stop) stop();
+  stop = null; document.title = 'Een gedicht'; place.className = ''; document.getElementById('look').textContent = plainLook;
+  place.innerHTML = `<main><p>${why}</p><p><a href="../maak/">Maak zelf een gedicht / Make your own</a></p></main>`;
+}
+
 async function open() {
   const file = new URLSearchParams(location.search).get('p');
   try {
@@ -26,9 +33,13 @@ async function open() {
       const answer = await fetch('../poems/' + file + '.json');
       if (!answer.ok) throw new Error('no such poem');
       show(await answer.json(), { href: '../maak/' });
-    } else show(await fromLink(location.hash.slice(1)), { href: '../maak/', visitor: true });
+    } else {
+      const code = location.hash.slice(1), poem = await fromLink(code);
+      if (blockedLink(code) || guard(poem)) return refuse('Dit gedicht laten we niet zien, omdat er iets in staat dat hier niet mag. Vertrouw je de afzender niet? Vul dan nergens gegevens in.<br>We don’t show this poem, because it has something in it that is not allowed here.');
+      show(poem, { href: '../maak/', visitor: true });
+    }
   } catch {
-    place.innerHTML = '<p>Dit gedicht is niet te openen. Misschien is de link niet helemaal meegekomen.<br>This poem won’t open. The link may have been cut off.</p><p><a href="../maak/">Maak zelf een gedicht / Make your own</a></p>';
+    refuse('Dit gedicht is niet te openen. Misschien is de link niet helemaal meegekomen.<br>This poem won’t open. The link may have been cut off.');
   }
 }
 

@@ -15,7 +15,7 @@ const cottage = (wall, roof, door) => `<path d="M548 236h110v90H548z" fill="${wa
 // sky: top to bottom. moon: the disc behind the face. fall: what comes down. land: the last screen.
 const THEMES = {
   christmas: { nl: 'Kerst', en: 'Christmas', icon: '🎅', face: 'santa', ink: '#fff4dc', accent: '#f6bd4f',
-    sky: ['#081522', '#0c2738', '#123d49', '#1a544f', '#1f6156'], moon: ['#ffeec2', '#f7cf7d', '#e9ae52'], fall: 'snow', stars: true,
+    sky: ['#081522', '#0c2738', '#123d49', '#1a544f', '#1b5a50'], moon: ['#ffeec2', '#f7cf7d', '#e9ae52'], fall: 'snow', stars: true,
     hills: ['#8fb6b8', '#dbe9e4', '#ffffff'], draw: ['tree', 'present', 'snowman', 'star', 'house'],
     land: pine(370, 268, 1, '#0e3a38') + pine(846, 262, 1.1, '#0e3a38') + pine(750, 276, .75, '#0e3a38'), front: cottage('#7b3a24', '#fff', '#d93a2b') },
   sinterklaas: { nl: 'Sinterklaas', en: 'Saint Nicholas', icon: '🎁', face: 'sint', ink: '#fff4dc', accent: '#ffc65c',
@@ -23,26 +23,26 @@ const THEMES = {
     hills: ['#3f7fa6', '#2b5f84', '#1b4463'], draw: ['present', 'boat', 'clog', 'house', 'book'],
     land: '', front: '<g transform="translate(440 86)"><g class="sail"><g fill="#fff4dc" opacity=".6"><circle cx="196" cy="42" r="15"/><circle cx="224" cy="22" r="20"/><circle cx="262" cy="8" r="25"/></g><rect x="172" y="62" width="40" height="70" fill="#d93a2b"/><rect x="172" y="74" width="40" height="14" fill="#fff4dc"/><rect x="84" y="112" width="156" height="66" rx="6" fill="#fff4dc"/><g class="glow" fill="#f6bd4f"><circle cx="114" cy="146" r="13"/><circle cx="160" cy="146" r="13"/><circle cx="206" cy="146" r="13"/></g><path d="M20 172h280c-6 50-26 88-54 96H82c-34-8-56-46-62-96z" fill="#a82318"/><path d="M20 172h280l-3 20H23z" fill="#f6bd4f"/></g></g>' },
   birthday: { nl: 'Verjaardag', en: 'Birthday', icon: '🎂', face: 'cake', ink: '#fff6e6', accent: '#ffd75e',
-    sky: ['#1b1147', '#34196b', '#5c2280', '#7c2a7c', '#8e2f6d'], moon: ['#fff1d0', '#ffd9a0', '#ffbe85'], fall: 'confetti', stars: false,
-    hills: ['#4fa89d', '#37877f', '#246862'], draw: ['cake', 'balloons', 'present', 'heart', 'cup'],
+    sky: ['#1b1147', '#34196b', '#5c2280', '#7c2a7c', '#892c69'], moon: ['#fff1d0', '#ffd9a0', '#ffbe85'], fall: 'confetti', stars: false,
+    hills: ['#4fa89d', '#37877f', '#1d5a55'], draw: ['cake', 'balloons', 'present', 'heart', 'cup'],
     land: '<g fill="none" stroke="#fff6e6" stroke-width="3" opacity=".8"><path d="M330 262q-8-50 0-84M880 262q8-60 0-100M910 262q-4-40 6-60"/></g><ellipse cx="330" cy="146" rx="30" ry="37" fill="#ff7d9c"/><ellipse cx="880" cy="128" rx="32" ry="40" fill="#ffd75e"/><ellipse cx="920" cy="172" rx="26" ry="32" fill="#7fd0c4"/>', front: cottage('#fff0d8', '#d5476c', '#4766b8') },
   love: { nl: 'Liefde', en: 'Love', icon: '❤️', face: 'heart', ink: '#fff0ea', accent: '#ffc4b3',
-    sky: ['#2a0a1c', '#4a1029', '#6d1a36', '#872841', '#93304a'], moon: ['#ffe9de', '#ffcdbd', '#f7ab9c'], fall: 'hearts', stars: true,
+    sky: ['#2a0a1c', '#4a1029', '#6d1a36', '#832740', '#8a2b45'], moon: ['#ffe9de', '#ffcdbd', '#f7ab9c'], fall: 'hearts', stars: true,
     hills: ['#b9596a', '#8c3a50', '#5e2138'], draw: ['heart', 'flowers', 'star', 'cup', 'house'],
     land: round(350, 268, 1, '#e58a93') + round(410, 262, .7, '#f3a9ab') + round(850, 268, 1.1, '#e58a93'), front: cottage('#ffe2d6', '#5e2138', '#d8314a') },
   night: { nl: 'Sterrennacht', en: 'Starry night', icon: '🌙', face: 'moon', ink: '#f1f4ff', accent: '#a9c8ff',
     sky: ['#05060f', '#0b1230', '#14214b', '#1f3163', '#2a3f74'], moon: ['#ffffff', '#e6ebf8', '#c6d0ea'], fall: 'none', stars: true,
     hills: ['#1d2f5c', '#152449', '#0d1834'], draw: ['star', 'house', 'cup', 'book', 'heart'],
     land: pine(340, 264, 1.1, '#101d3f') + pine(420, 262, .7, '#101d3f') + pine(860, 262, 1, '#101d3f'), front: cottage('#33498c', '#0d1834', '#0d1834') },
-  spring: { nl: 'Lente', en: 'Spring', icon: '🌷', face: 'flower', ink: '#17382c', accent: '#a32a48',
-    sky: ['#a9dcf5', '#bfe6f4', '#d5efec', '#e6f5dd', '#eff7cf'], moon: ['#fff3b0', '#ffe07a', '#ffd053'], fall: 'petals', stars: false,
-    hills: ['#a5d18a', '#7dbb6c', '#579f54'], draw: ['flowers', 'bike', 'cup', 'heart', 'house'],
+  spring: { nl: 'Lente', en: 'Spring', icon: '🌷', face: 'flower', ink: '#17382c', accent: '#7a1832',
+    sky: ['#bce5f9', '#c8eaf5', '#d5efec', '#e6f5dd', '#eff7cf'], moon: ['#fff3b0', '#ffe07a', '#ffd053'], fall: 'petals', stars: false,
+    hills: ['#7dbb6c', '#9ccf86', '#b9e09f'], draw: ['flowers', 'bike', 'cup', 'heart', 'house'],
     land: round(350, 270, 1, '#f4a9bd') + round(420, 264, .7, '#f8c3cf') + round(860, 270, 1.1, '#f4a9bd'), front: cottage('#fffaf0', '#d95f43', '#3f7fa6') }
 };
 
 const WORDS = {
-  nl: { read: 'Lees het gedicht', bite: 'Neem een hap van de burger', again: 'Op! Nog een burger', make: 'Maak zelf een gedicht', by: 'Geschreven door een bezoeker.', title: 'Een gedicht' },
-  en: { read: 'Read the poem', bite: 'Take a bite of the burger', again: 'All gone! Another burger', make: 'Make your own poem', by: 'Written by a visitor.', title: 'A poem' }
+  nl: { read: 'Lees het gedicht', bite: 'Neem een hap van de burger', again: 'Op! Nog een burger', make: 'Maak zelf een gedicht', by: 'Geschreven door een bezoeker, niet door deze site.', title: 'Een gedicht' },
+  en: { read: 'Read the poem', bite: 'Take a bite of the burger', again: 'All gone! Another burger', make: 'Make your own poem', by: 'Written by a visitor, not by this site.', title: 'A poem' }
 };
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -66,6 +66,8 @@ function tidy(raw) {
   const verses = (Array.isArray(p.verses) ? p.verses : []).slice(0, 60).map(v => {
     const lines = (Array.isArray(v && v.lines) ? v.lines : []).slice(0, 30).map(l => text(l, 300)).filter(Boolean);
     let drawing = v && typeof v.drawing === 'string' ? text(v.drawing, 16) : null;
+    // Besides our own drawings only an emoji, so no text can hide here.
+    if (drawing && !has(DRAWINGS, drawing) && (!/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(drawing) || /[\p{L}\p{N}\p{P}<>]/u.test(drawing))) drawing = null;
     if (drawing === null) drawing = suggest(lines, theme, used);
     if (drawing) used.push(drawing);
     return { lines, drawing };
@@ -125,7 +127,7 @@ h1{margin:3.4rem 0 0;max-width:15em;font-weight:700;font-size:clamp(2.5rem,10.5v
 :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .verse{max-width:68rem;margin:0 auto;padding:3.5rem 1.5rem;min-height:86vh;min-height:86svh;display:grid;align-content:center;justify-items:center;gap:2.25rem}
 .verse p{margin:0;max-width:17em;text-align:center;font-size:clamp(1.75rem,7.6vw,3.4rem);line-height:1.2;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:anywhere}
-.medium p{font-size:clamp(1.45rem,6vw,2.5rem);max-width:20em}.small p{font-size:clamp(1.2rem,4.8vw,1.75rem);max-width:26em;line-height:1.35}
+/* Smaller letters need more contrast. */.small .second{color:inherit}.medium p{font-size:clamp(1.5rem,6vw,2.5rem);max-width:20em}.small p{font-size:clamp(1.2rem,4.8vw,1.75rem);max-width:26em;line-height:1.35}
 .verse span{display:block}.second{color:var(--accent)}.gap{margin-top:.5em}
 .art{width:min(76vw,42vh,24rem);width:min(76vw,42svh,24rem)}
 button.art{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:2rem;-webkit-tap-highlight-color:transparent}

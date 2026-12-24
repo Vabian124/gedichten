@@ -5,7 +5,8 @@ const TEXT = {
     private: 'Je gedicht blijft in deze browser en in de link die je deelt. Het wordt nergens opgeslagen.', give: 'Geef je gedicht', look: 'Bekijk', edit: 'Schrijf verder',
     pick: 'Kies een tekening', none: 'Geen', emoji: 'Of een emoji', use: 'Gebruik', gift: 'Klaar om te geven', saveCode: 'Bewaar QR-code', link: 'Link', copy: 'Kopieer link', send: 'Verstuur',
     open: 'Bekijk het', inside: 'Het hele gedicht zit in de link. Verander je iets, deel dan de nieuwe link.', files: 'Als bestand', savePage: 'Webpagina', saveFile: 'Gedicht om later te bewerken',
-    copied: 'Link gekopieerd', first: 'Schrijf eerst een regel, of begin met het voorbeeld', cleared: 'Leeggemaakt.', back: 'Terughalen', wrong: 'Dit is geen gedichtbestand', long: 'Te lang voor een QR-code. De link werkt wel.', change: 'Wijzig', scan: 'QR-code met je gedicht', close: 'Sluit', preview: 'Voorbeeld van je gedicht', from: 'kerstman'
+    copied: 'Link gekopieerd', first: 'Schrijf eerst een regel, of begin met het voorbeeld', cleared: 'Leeggemaakt.', back: 'Terughalen', wrong: 'Dit is geen gedichtbestand', long: 'Te lang voor een QR-code. De link werkt wel.', change: 'Wijzig', scan: 'QR-code met je gedicht', close: 'Sluit', preview: 'Voorbeeld van je gedicht', from: 'kerstman',
+    stop: { link: 'Een link of mailadres kan niet in een gedicht', pay: 'Een kaart- of rekeningnummer kan niet in een gedicht', phone: 'Een telefoonnummer kan niet in een gedicht', scam: 'Dit lijkt op oplichting', threat: 'Een bedreiging kan niet in een gedicht', terror: 'Haat en geweld kunnen niet in een gedicht', adult: '18+ kan niet in een gedicht' }, alter: 'Verander dat stukje, dan kun je het delen.', big: n => `Print hem minstens ${n} cm breed, dan leest elke telefoon hem.`
   },
   en: {
     head: 'Make a poem to give away', poem: 'Your poem', hint: 'Leave a line empty for a new screen. The drawings and the mood pick themselves from your words.',
@@ -13,7 +14,8 @@ const TEXT = {
     private: 'Your poem stays in this browser and in the link you share. It is not stored anywhere.', give: 'Give your poem', look: 'Look', edit: 'Keep writing',
     pick: 'Choose a drawing', none: 'None', emoji: 'Or an emoji', use: 'Use', gift: 'Ready to give', saveCode: 'Save QR code', link: 'Link', copy: 'Copy link', send: 'Send',
     open: 'Look at it', inside: 'The whole poem is inside the link. If you change something, share the new link.', files: 'As a file', savePage: 'Web page', saveFile: 'Poem to edit later',
-    copied: 'Link copied', first: 'Write a line first, or start with the example', cleared: 'Cleared.', back: 'Bring back', wrong: 'This is not a poem file', long: 'Too long for a QR code. The link does work.', change: 'Change', scan: 'QR code with your poem', close: 'Close', preview: 'Preview of your poem', from: 'santa'
+    copied: 'Link copied', first: 'Write a line first, or start with the example', cleared: 'Cleared.', back: 'Bring back', wrong: 'This is not a poem file', long: 'Too long for a QR code. The link does work.', change: 'Change', scan: 'QR code with your poem', close: 'Close', preview: 'Preview of your poem', from: 'santa',
+    stop: { link: 'A link or email address can’t be in a poem', pay: 'A card or account number can’t be in a poem', phone: 'A phone number can’t be in a poem', scam: 'This looks like a scam', threat: 'A threat can’t be in a poem', terror: 'Hate and violence can’t be in a poem', adult: 'Adult content can’t be in a poem' }, alter: 'Change that bit and you can share it.', big: n => `Print it at least ${n} cm wide, so every phone can read it.`
   }
 };
 // Words that give away the occasion. The mood follows them until somebody picks one.
@@ -99,7 +101,7 @@ function paint() {
     if (thumb.dataset.is !== v.drawing) { thumb.dataset.is = v.drawing; thumb.innerHTML = v.drawing ? picture(v.drawing, 'row' + i) : ''; }
     text.textContent = v.lines[0]; change.textContent = w.change;
   });
-  tell({ poem: p });
+  tell({ poem: p }); warn();
   try { localStorage.setItem(KEY, JSON.stringify({ ...s, lang })); } catch {}
 }
 const soon = () => { clearTimeout(timer); timer = setTimeout(paint, 200); };
@@ -133,17 +135,26 @@ function save(name, blob) {
 }
 const fileName = p => heading(p).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'gedicht';
 
+// Says what can't be shared, while typing and before giving.
+function warn() {
+  const bad = own() && guard(current()), w = TEXT[lang], text = bad ? `${w.stop[bad.kind]}: “${bad.found}”. ${w.alter}` : '';
+  if ($('stop').textContent !== text) $('stop').textContent = text;
+  return bad;
+}
+
 async function give() {
   if (!own()) { note(TEXT[lang].first); $('poem').focus(); return; }
   clearTimeout(timer); paint();
+  if (warn()) { $('stop').scrollIntoView({ block: 'center' }); $('poem').focus({ preventScroll: true }); return; }
   const p = tidy(current()), url = new URL('../g/#' + await toLink(p), location.href).href, c = $('code'), pen = c.getContext('2d');
   $('link').value = url; $('open').href = url; $('send').hidden = !navigator.share;
   pen.fillStyle = '#fff'; pen.fillRect(0, 0, c.width, c.height);
-  let fits = url.length < 2300;
+  const fits = url.length < 2300; $('size').textContent = '';
   if (fits) {
     const m = qr(url), dot = Math.max(4, Math.floor(900 / (m.length + 8)));
     c.width = c.height = dot * (m.length + 8);
     pen.fillStyle = '#fff'; pen.fillRect(0, 0, c.width, c.height); pen.fillStyle = '#081522';
+    $('size').textContent = TEXT[lang].big(Math.max(3, Math.ceil(m.length * .06 + .5)));
     m.forEach((r, y) => r.forEach((on, x) => { if (on) pen.fillRect((x + 4) * dot, (y + 4) * dot, dot, dot); }));
   }
   c.hidden = $('save-code').hidden = !fits;

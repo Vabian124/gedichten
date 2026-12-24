@@ -10,7 +10,7 @@
 <meta property="og:description" content="Typ een gedicht en geef het als bewegende pagina, met een link of een QR-code voor op het cadeau.">
 <meta name="theme-color" content="#081522">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
-<link rel="stylesheet" href="../app/maker.css">
+<link rel="stylesheet" href="../app/maker.css?v=2">
 </head>
 <body>
 <div class="desk">
@@ -24,6 +24,7 @@
       <label for="poem" data-t="poem"></label>
       <textarea id="poem" rows="9" maxlength="20000" aria-describedby="poem-hint"></textarea>
       <p class="hint" id="poem-hint" data-t="hint"></p>
+      <p id="stop" role="alert"></p>
       <div class="links"><button type="button" id="example" data-t="example"></button><button type="button" id="load" data-t="load"></button><button type="button" id="clear" data-t="clear"></button></div>
       <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
@@ -54,7 +55,7 @@
 <dialog id="gift" aria-labelledby="gift-head">
   <div class="top"><h2 id="gift-head" data-t="gift"></h2><button type="button" class="close" data-close>×</button></div>
   <div class="give">
-    <div><canvas id="code" width="720" height="720" role="img"></canvas><button type="button" class="plain" id="save-code" data-t="saveCode"></button></div>
+    <div><canvas id="code" width="720" height="720" role="img"></canvas><p class="hint" id="size"></p><button type="button" class="plain" id="save-code" data-t="saveCode"></button></div>
     <div>
       <label for="link" data-t="link"></label><input id="link" readonly>
       <button type="button" id="copy" data-t="copy"></button>
@@ -67,9 +68,10 @@
     </div>
   </div>
 </dialog>
-<script src="../app/drawings.js"></script>
-<script src="../app/engine.js"></script>
-<script src="../app/qr.js"></script>
-<script src="../app/maker.js"></script>
+<script src="../app/drawings.js?v=2"></script>
+<script src="../app/engine.js?v=2"></script>
+<script src="../app/guard.js?v=2"></script>
+<script src="../app/qr.js?v=2"></script>
+<script src="../app/maker.js?v=2"></script>
 </body>
 </html>

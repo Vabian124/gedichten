@@ -15,6 +15,7 @@ Nederlands? De maker is er ook in het Nederlands. Typ je gedicht, laat een regel
 - **No server, no accounts, no tracking.** The whole poem is packed inside the link, after the `#`. Browsers never send that part to a website, so nobody stores your poem.
 - **QR codes** are made in your browser too.
 - **Save as one web page** that works anywhere, even without internet.
+- **Readable for everyone:** text contrast meets WCAG AAA, buttons are thumb-sized, everything works with a keyboard, and nothing moves for people who turned animations off.
 - Tap the burger.
 
 ## Run it yourself
@@ -56,6 +57,14 @@ Put a file in `poems/` and it has its own short address: `poems/birthday.json` i
 
 The maker saves and opens the same files.
 
+## Keeping it friendly
+
+Anyone can put text in a link, so `app/guard.js` checks each poem twice: in the maker, and again when a shared link is opened. It stops links, email addresses, phone numbers, card, account and crypto numbers, requests for passwords or codes, threats, hate and adult content, also when the words are disguised a little. Sad poems and silly insults are fine.
+
+It is a simple word filter for Dutch and English, and will miss things. To take one shared poem down on your own site, add the last 40 characters of its link to `BLOCKED` in that file. Did it stop a normal poem? Please open an issue.
+
+`test.html` runs all the checks.
+
 ## How it fits together
 
 | File | What it does |
@@ -64,6 +73,7 @@ The maker saves and opens the same files.
 | `app/drawings.js` | The drawings, and the words that call for them |
 | `app/maker.js`, `maak/` | The maker |
 | `app/show.js`, `g/` | Shows a shared poem |
+| `app/guard.js` | The filter |
 | `app/qr.js` | Makes QR codes |
 | `index.html` | The poem on aalsmeer.lol, saved from the maker |
 
